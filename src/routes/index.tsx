@@ -1,23 +1,25 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { BananflueApp } from "@/features/kryss/BananflueApp";
+import { oversett, parseLang } from "@/i18n";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  validateSearch: (search: Record<string, unknown>): { lang?: "nb" | "nn" } =>
+    search["lang"] === "nn" || search["lang"] === "nb" ? { lang: search["lang"] } : {},
+  head: ({ match }) => {
+    const lang = parseLang(match.search.lang);
+    return {
+      meta: [
+        { title: oversett(lang, "app.tittel") },
+        { name: "description", content: oversett(lang, "app.ingress") },
+        { property: "og:title", content: oversett(lang, "app.tittel") },
+        { property: "og:description", content: oversett(lang, "app.ingress") },
+      ],
+    };
+  },
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  const { lang } = Route.useSearch();
+  return <BananflueApp lang={parseLang(lang)} />;
 }

@@ -5,7 +5,7 @@
 
 ```
 Prosjekt: Bananfluer
-Formål (én setning):
+Formål (én setning): Elevene krysser bananfluer og utforsker arv av fire egenskaper (portert fra johanrei78/bananflueweb).
 Fag og kompetansemål (LK20):
 Målgruppe:
 Ansvarlig hos NDLA (godkjenner avvik):

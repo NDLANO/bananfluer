@@ -1,0 +1,392 @@
+import { useState } from "react";
+import {
+  Alert,
+  AlertDescription,
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardTitle,
+  Checkbox,
+  RadioGroup,
+  RadioGroupItem,
+} from "@/design-system/ndla-designsystem-2be42c";
+import { oversett, type Key, type Lang } from "@/i18n";
+import {
+  bildekode,
+  fenotype,
+  grupper,
+  kanLeggeTil,
+  kryss,
+  lagPForelder,
+  tilfeldigFra,
+  type Fenotype,
+  type Individ,
+  type Kjonn,
+} from "./genetikk";
+
+type Side = "velg" | "krysning" | "resultater" | "oppsummering";
+const SIDER: Side[] = ["velg", "krysning", "resultater", "oppsummering"];
+type Melding = { tekst: string; type: "ok" | "feil"; id: number } | null;
+
+const STANDARD: Fenotype = { ant: "Normal", oye: "Rød", kropp: "Grå", vinge: "Normal" };
+
+const FELT = [
+  { id: "antenner", key: "ant", label: "felt.antenner", valg: ["Normal", "Aristapedia"] },
+  { id: "oyefarge", key: "oye", label: "felt.oyefarge", valg: ["Rød", "Hvit"] },
+  { id: "kropp", key: "kropp", label: "felt.kropp", valg: ["Grå", "Sort"] },
+  { id: "vinger", key: "vinge", label: "felt.vinger", valg: ["Normal", "Redusert"] },
+] as const;
+
+export function BananflueApp({ lang }: { lang: Lang }) {
+  const t = (k: Key, p?: Record<string, string | number>) => oversett(lang, k, p);
+  const beskriv = (f: Fenotype) =>
+    t("beskr.mal", {
+      ant: t(`beskr.ant.${f.ant}` as Key),
+      oye: t(`beskr.oye.${f.oye}` as Key),
+      vinge: t(`beskr.vinge.${f.vinge}` as Key),
+      kropp: t(`beskr.kropp.${f.kropp}` as Key),
+    });
+
+  const [side, setSide] = useState<Side>("velg");
+  const [valg, setValg] = useState<Fenotype>(STANDARD);
+  const [kjonn, setKjonn] = useState<Kjonn>("Hunn");
+  const [pForeldre, setPForeldre] = useState<Individ[]>([]);
+  const [neste, setNeste] = useState<Individ[]>([]);
+  const [alleKryss, setAlleKryss] = useState<{ foreldre: [Individ, Individ]; avkom: Individ[] }[]>([]);
+  const [aktiv, setAktiv] = useState(0);
+  const [ignorerKjonn, setIgnorerKjonn] = useState(false);
+  const [melding, setMelding] = useState<Melding>(null);
+
+  const vis = (tekst: string, type: "ok" | "feil") =>
+    setMelding({ tekst: t(type === "ok" ? "melding.ok" : "melding.feil", { tekst }), type, id: Date.now() });
+
+  const gåTil = (s: Side) => {
+    setMelding(null);
+    setSide(s);
+  };
+
+  const leggTil = () => {
+    const feil = kanLeggeTil(pForeldre, kjonn);
+    if (feil) return vis(t(feil === "fullt" ? "melding.bareTo" : "melding.motsattP"), "feil");
+    const ny = [...pForeldre, lagPForelder(valg, kjonn)];
+    setPForeldre(ny);
+    if (ny.length === 2) setNeste(ny);
+    vis(t("melding.lagtTil"), "ok");
+  };
+
+  const tilbakestill = () => {
+    setPForeldre([]);
+    setNeste([]);
+    setAlleKryss([]);
+    setAktiv(0);
+    setValg(STANDARD);
+    setKjonn("Hunn");
+    vis(t("melding.tilbakestilt"), "ok");
+  };
+
+  const utfør = () => {
+    if (neste.length !== 2) return vis(t("melding.manglerForeldre"), "feil");
+    const foreldre: [Individ, Individ] = [neste[0]!, neste[1]!];
+    const ny = [...alleKryss, { foreldre, avkom: kryss(foreldre[0], foreldre[1]) }];
+    setAlleKryss(ny);
+    setAktiv(ny.length - 1);
+    setNeste([]);
+    vis(t("melding.kryssFerdig", { nr: ny.length }), "ok");
+  };
+
+  const velgNeste = (ind: Individ) => {
+    const feil = kanLeggeTil(neste, ind.kjonn);
+    if (feil) return vis(t(feil === "fullt" ? "melding.harTo" : "melding.motsatt"), "feil");
+    setNeste([...neste, ind]);
+    vis(t("melding.valgtNeste", { kjonn: t(`kjonn.${ind.kjonn}` as Key) }), "ok");
+  };
+
+  const symbol = (k: Kjonn) => (k === "Hunn" ? "♀" : "♂");
+
+  const Flue = ({ f, størrelse = "w-32" }: { f: Fenotype; størrelse?: string }) => (
+    <img
+      src={`/images/${bildekode(f)}.webp`}
+      alt={t("bilde.alt", { beskrivelse: beskriv(f) })}
+      width={320}
+      height={320}
+      loading="lazy"
+      className={`${størrelse} aspect-square h-auto`}
+    />
+  );
+
+  const ForelderKort = ({ ind, nr, children }: { ind: Individ; nr: number; children?: React.ReactNode }) => {
+    const f = fenotype(ind);
+    return (
+      <Card>
+        <CardContent className="flex flex-col items-center gap-3 p-5 text-center">
+          <h4 className="font-display text-base font-semibold">
+            {t("forelder.nr", { nr })} <span aria-hidden="true">{symbol(ind.kjonn)}</span>
+            <span className="sr-only">({t(`kjonn.${ind.kjonn}` as Key)})</span>
+          </h4>
+          <Flue f={f} />
+          <p className="text-sm text-muted-foreground">{beskriv(f)}</p>
+          {children}
+        </CardContent>
+      </Card>
+    );
+  };
+
+  const Kryssvelger = () => (
+    <div role="group" aria-label={t("resultater.velgKryss")} className="flex flex-wrap gap-2">
+      {alleKryss.map((_, i) => (
+        <Button
+          key={i}
+          size="sm"
+          variant={i === aktiv ? "default" : "outline"}
+          aria-pressed={i === aktiv}
+          onClick={() => setAktiv(i)}
+        >
+          {t("resultater.kryss", { nr: i + 1 })}
+        </Button>
+      ))}
+    </div>
+  );
+
+  const prosent = (n: number, tot: number) => `${((n * 100) / tot).toFixed(1).replace(".", ",")} %`;
+  const gjeldende = alleKryss[aktiv];
+
+  return (
+    <div className="mx-auto flex min-h-screen max-w-5xl flex-col gap-6 px-4 py-6 sm:px-6">
+      <header className="flex flex-col gap-4">
+        <div className="flex flex-col gap-1">
+          <h1 className="font-display text-3xl font-bold sm:text-4xl">{t("app.tittel")}</h1>
+          <p className="text-muted-foreground">{t("app.ingress")}</p>
+        </div>
+        <nav aria-label={t("nav.label")} className="flex flex-wrap gap-2">
+          {SIDER.map((s) => (
+            <Button
+              key={s}
+              variant={s === side ? "default" : "ghost"}
+              aria-current={s === side ? "page" : undefined}
+              onClick={() => gåTil(s)}
+            >
+              {t(`nav.${s}` as Key)}
+            </Button>
+          ))}
+        </nav>
+      </header>
+
+      <main className="flex flex-col gap-6">
+        <div aria-live="polite">
+          {melding && (
+            <Alert key={melding.id} variant={melding.type === "ok" ? "success" : "destructive"}>
+              <AlertDescription>{melding.tekst}</AlertDescription>
+            </Alert>
+          )}
+        </div>
+
+        {side === "velg" && (
+          <section className="flex flex-col gap-5" aria-labelledby="h-velg">
+            <div>
+              <h2 id="h-velg" className="font-display text-2xl font-semibold">{t("velg.tittel")}</h2>
+              <p className="text-muted-foreground">{t("velg.ingress")}</p>
+            </div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {FELT.map((felt) => (
+                <div key={felt.id} className="flex flex-col gap-1.5">
+                  <label htmlFor={felt.id} className="text-sm font-semibold">{t(felt.label)}</label>
+                  <select
+                    id={felt.id}
+                    value={valg[felt.key]}
+                    onChange={(e) => setValg({ ...valg, [felt.key]: e.target.value })}
+                    className="h-11 rounded-md border border-input bg-card px-3 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    {felt.valg.map((v) => (
+                      <option key={v} value={v}>{t(`valg.${felt.key}.${v}` as Key)}</option>
+                    ))}
+                  </select>
+                </div>
+              ))}
+            </div>
+            <fieldset className="flex flex-col gap-2">
+              <legend className="mb-1 text-sm font-semibold">{t("felt.kjonn")}</legend>
+              <RadioGroup value={kjonn} onValueChange={(v) => setKjonn(v as Kjonn)} className="flex gap-6">
+                {(["Hunn", "Hann"] as const).map((k) => (
+                  <label key={k} className="flex min-h-6 cursor-pointer items-center gap-2">
+                    <RadioGroupItem value={k} /> {t(`kjonn.${k}` as Key)} <span aria-hidden="true">{symbol(k)}</span>
+                  </label>
+                ))}
+              </RadioGroup>
+            </fieldset>
+            <div className="flex flex-wrap gap-3">
+              <Button onClick={leggTil}>{t("velg.leggTil")}</Button>
+              <Button variant="outline" onClick={tilbakestill}>{t("velg.tilbakestill")}</Button>
+            </div>
+            <h3 className="font-display text-xl font-semibold">{t("velg.valgte")}</h3>
+            {pForeldre.length === 0 ? (
+              <p className="text-muted-foreground">{t("velg.ingen")}</p>
+            ) : (
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {pForeldre.map((p, i) => <ForelderKort key={i} ind={p} nr={i + 1} />)}
+              </div>
+            )}
+          </section>
+        )}
+
+        {side === "krysning" && (
+          <section className="flex flex-col gap-5" aria-labelledby="h-krysning">
+            <h2 id="h-krysning" className="font-display text-2xl font-semibold">{t("krysning.tittel")}</h2>
+            <p>
+              {neste.length === 2
+                ? t("krysning.klar")
+                : pForeldre.length < 2 && alleKryss.length === 0
+                  ? t("krysning.start")
+                  : t("krysning.velgFraResultater")}
+            </p>
+            {neste.length === 2 && (
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {neste.map((p, i) => <ForelderKort key={i} ind={p} nr={i + 1} />)}
+              </div>
+            )}
+            <div>
+              <Button size="lg" onClick={utfør}>{t("krysning.utfor")}</Button>
+            </div>
+          </section>
+        )}
+
+        {side === "resultater" && (
+          <section className="flex flex-col gap-5" aria-labelledby="h-res">
+            <h2 id="h-res" className="font-display text-2xl font-semibold">{t("resultater.tittel")}</h2>
+            {!gjeldende ? (
+              <p>{t("resultater.ingen")}</p>
+            ) : (
+              <>
+                <Kryssvelger />
+                <div className="flex flex-wrap items-center gap-3">
+                  <p>{t("resultater.status", { nr: aktiv + 1, antall: gjeldende.avkom.length })}</p>
+                  <Badge variant="secondary">{t("resultater.valgtTilNeste", { antall: neste.length })}</Badge>
+                </div>
+                <h3 className="font-display text-xl font-semibold">{t("resultater.foreldreBrukt")}</h3>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {gjeldende.foreldre.map((p, i) => (
+                    <ForelderKort key={i} ind={p} nr={i + 1}>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        aria-label={t("resultater.velgNesteLabel", {
+                          beskrivelse: `${t(`kjonn.${p.kjonn}` as Key)}, ${beskriv(fenotype(p))}`,
+                        })}
+                        onClick={() => velgNeste(p)}
+                      >
+                        {t("resultater.velgNeste")}
+                      </Button>
+                    </ForelderKort>
+                  ))}
+                </div>
+                <h3 className="font-display text-xl font-semibold">{t("resultater.avkom")}</h3>
+                <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {grupper(gjeldende.avkom).map((g) => {
+                    const b = beskriv(g.fenotype);
+                    return (
+                      <li key={bildekode(g.fenotype)}>
+                        <Card className="h-full">
+                          <CardContent className="flex h-full flex-col items-center gap-3 p-5 text-center">
+                            <Flue f={g.fenotype} />
+                            <CardTitle className="text-base">{b}</CardTitle>
+                            <p className="font-display text-2xl font-bold">
+                              {t("resultater.antall", { antall: g.hanner.length + g.hunner.length })}
+                            </p>
+                            <p className="text-sm text-muted-foreground">
+                              <span aria-hidden="true">♂ </span>{t("resultater.hanner", { antall: g.hanner.length })}
+                              {" · "}
+                              <span aria-hidden="true">♀ </span>{t("resultater.hunner", { antall: g.hunner.length })}
+                            </p>
+                            <div className="mt-auto flex flex-wrap justify-center gap-2">
+                              <Button
+                                size="sm"
+                                variant="secondary"
+                                disabled={g.hunner.length === 0}
+                                aria-label={t("resultater.velgHunnLabel", { beskrivelse: b })}
+                                onClick={() => velgNeste(tilfeldigFra(g.hunner, Math.random))}
+                              >
+                                {t("resultater.velgHunn")}
+                              </Button>
+                              <Button
+                                size="sm"
+                                variant="secondary"
+                                disabled={g.hanner.length === 0}
+                                aria-label={t("resultater.velgHannLabel", { beskrivelse: b })}
+                                onClick={() => velgNeste(tilfeldigFra(g.hanner, Math.random))}
+                              >
+                                {t("resultater.velgHann")}
+                              </Button>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </>
+            )}
+          </section>
+        )}
+
+        {side === "oppsummering" && (
+          <section className="flex flex-col gap-5" aria-labelledby="h-opp">
+            <h2 id="h-opp" className="font-display text-2xl font-semibold">{t("oppsummering.tittel")}</h2>
+            {!gjeldende ? (
+              <p>{t("resultater.ingen")}</p>
+            ) : (
+              <>
+                <Kryssvelger />
+                <p>{t("resultater.status", { nr: aktiv + 1, antall: gjeldende.avkom.length })}</p>
+                <label className="flex min-h-6 cursor-pointer items-center gap-2">
+                  <Checkbox checked={ignorerKjonn} onCheckedChange={(v) => setIgnorerKjonn(v === true)} />
+                  {t("oppsummering.ignorer")}
+                </label>
+                <div className="overflow-x-auto rounded-md border border-border bg-card">
+                  <table className="w-full text-left text-sm">
+                    <caption className="p-3 text-left font-display font-semibold">
+                      {t("oppsummering.caption", { nr: aktiv + 1 })}
+                    </caption>
+                    <thead className="bg-muted">
+                      <tr>
+                        {(ignorerKjonn
+                          ? (["tabell.fenotype", "tabell.antall", "tabell.andel"] as const)
+                          : ([
+                              "tabell.fenotype", "tabell.antall", "tabell.andel", "tabell.antallHanner",
+                              "tabell.andelHanner", "tabell.antallHunner", "tabell.andelHunner",
+                            ] as const)
+                        ).map((k) => (
+                          <th key={k} scope="col" className="p-3 font-semibold">{t(k)}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {grupper(gjeldende.avkom).map((g) => {
+                        const tot = gjeldende.avkom.length;
+                        const n = g.hanner.length + g.hunner.length;
+                        return (
+                          <tr key={bildekode(g.fenotype)} className="border-t border-border">
+                            <th scope="row" className="p-3 font-normal">{beskriv(g.fenotype)}</th>
+                            <td className="p-3 tabular-nums">{n}</td>
+                            <td className="p-3 tabular-nums">{prosent(n, tot)}</td>
+                            {!ignorerKjonn && (
+                              <>
+                                <td className="p-3 tabular-nums">{g.hanner.length}</td>
+                                <td className="p-3 tabular-nums">{prosent(g.hanner.length, tot)}</td>
+                                <td className="p-3 tabular-nums">{g.hunner.length}</td>
+                                <td className="p-3 tabular-nums">{prosent(g.hunner.length, tot)}</td>
+                              </>
+                            )}
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </>
+            )}
+          </section>
+        )}
+      </main>
+    </div>
+  );
+}
