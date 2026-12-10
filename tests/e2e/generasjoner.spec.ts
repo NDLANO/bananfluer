@@ -72,14 +72,15 @@ for (const lang of ["nb", "nn"] as const) {
       await nav.getByRole("button", { name: t["nav.resultater"], exact: true }).click();
       if (generasjon < 3) {
         // Velg normalantenne-avkom, én hunn og én hann, fra den faktiske generasjonen.
-        const hunn = page
+        const avkom = page.getByRole("region", { name: t["resultater.avkom"], exact: true });
+        const hunn = avkom
           .getByRole("button", {
             name: new RegExp(`^${t["resultater.velgHunn"]}: ${t["beskr.ant.Normal"]}`),
             disabled: false,
           })
           .first();
         await hunn.click();
-        const hann = page
+        const hann = avkom
           .getByRole("button", {
             name: new RegExp(`^${t["resultater.velgHann"]}: ${t["beskr.ant.Normal"]}`),
             disabled: false,

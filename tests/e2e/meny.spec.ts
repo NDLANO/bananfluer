@@ -56,9 +56,9 @@ for (const lang of ["nb", "nn"] as const) {
       page.getByRole("heading", { name: t["resultater.avkom"], exact: true }),
     ).toBeVisible();
     // Reusing the two displayed parents is a deterministic second-generation path.
-    const foreldre = page.getByRole("main").getByRole("button", {
-      name: new RegExp(`^${t["resultater.velgNeste"]}:`),
-    });
+    const foreldre = page
+      .getByRole("region", { name: t["resultater.foreldreBrukt"], exact: true })
+      .getByRole("button");
     await expect(foreldre).toHaveCount(2);
     for (const forelder of await foreldre.all()) await forelder.click();
     await expect(krysning).toBeVisible();

@@ -22,12 +22,18 @@ for (const lang of ["nb", "nn"] as const) {
       await expect(
         page.getByRole("heading", { name: t["resultater.avkom"], exact: true }),
       ).toBeVisible();
-      const prefix = kilde === "foreldre" ? t["resultater.velgNeste"] : t["resultater.velgHunn"];
-      const hunn = page.getByRole("button", { name: new RegExp(`^${prefix}:`) }).first();
-      const hann =
-        kilde === "foreldre"
-          ? page.getByRole("button", { name: new RegExp(`^${prefix}: ${t["kjonn.Hann"]},`) })
-          : page.getByRole("button", { name: new RegExp(`^${t["resultater.velgHann"]}:`) }).first();
+      const seksjon = page.getByRole("region", {
+        name: kilde === "foreldre" ? t["resultater.foreldreBrukt"] : t["resultater.avkom"],
+        exact: true,
+      });
+      const hunn = seksjon
+        .getByRole("button", { name: new RegExp(`^${t["resultater.velgHunn"]}:`) })
+        .first();
+      const hann = seksjon
+        .getByRole("button", { name: new RegExp(`^${t["resultater.velgHann"]}:`) })
+        .first();
+      await expect(hunn).toHaveText(t["resultater.velgHunn"]);
+      await expect(hann).toHaveText(t["resultater.velgHann"]);
       await expect(hunn).toHaveAttribute("aria-pressed", "false");
       await hunn.focus();
       await page.keyboard.press("Enter");
@@ -37,9 +43,7 @@ for (const lang of ["nb", "nn"] as const) {
       await expect(hann).toBeEnabled();
       const andreHunner = page.getByRole("button", {
         pressed: false,
-        name: new RegExp(
-          `^(${t["resultater.velgHunn"]}:|${t["resultater.velgNeste"]}: ${t["kjonn.Hunn"]},)`,
-        ),
+        name: new RegExp(`^${t["resultater.velgHunn"]}:`),
       });
       for (const knapp of await andreHunner.all()) await expect(knapp).toBeDisabled();
       const valgt = lang === "nb" ? "valgt til neste kryss" : "valt til neste krysning";
@@ -61,9 +65,7 @@ for (const lang of ["nb", "nn"] as const) {
       await expect(page.getByText(`${t["kjonn.Hann"]} ${valgt}`, { exact: true })).toHaveCount(1);
       const andreValg = page.getByRole("button", {
         pressed: false,
-        name: new RegExp(
-          `^(${t["resultater.velgHunn"]}:|${t["resultater.velgHann"]}:|${t["resultater.velgNeste"]}:)`,
-        ),
+        name: new RegExp(`^(${t["resultater.velgHunn"]}:|${t["resultater.velgHann"]}:)`),
       });
       for (const knapp of await andreValg.all()) await expect(knapp).toBeDisabled();
       await page.waitForFunction(() => document.getAnimations().length === 0);

@@ -389,24 +389,34 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                       {t("resultater.foreldreBrukt")}
                     </h2>
                     <div className="flex flex-col gap-4">
-                      {gjeldende.foreldre.map((p, i) => (
-                        <ForelderKort key={i} ind={p} nr={i + 1} valgt={neste.includes(p)} kompakt>
-                          <Button
-                            size="sm"
-                            variant={neste.includes(p) ? "default" : "outline"}
-                            aria-pressed={neste.includes(p)}
-                            disabled={kanLeggeTil(neste, p.kjonn) !== null}
-                            aria-label={t("resultater.velgNesteLabel", {
-                              beskrivelse: `${t(`kjonn.${p.kjonn}` as Key)}, ${beskriv(fenotype(p))}`,
-                            })}
-                            onClick={() => {
-                              if (!neste.includes(p)) velgNeste(p);
-                            }}
+                      {gjeldende.foreldre.map((p, i) => {
+                        const erHunn = p.kjonn === "Hunn";
+                        return (
+                          <ForelderKort
+                            key={i}
+                            ind={p}
+                            nr={i + 1}
+                            valgt={neste.includes(p)}
+                            kompakt
                           >
-                            {t("resultater.velgNeste")}
-                          </Button>
-                        </ForelderKort>
-                      ))}
+                            <Button
+                              size="sm"
+                              variant={neste.includes(p) ? "default" : "secondary"}
+                              aria-pressed={neste.includes(p)}
+                              disabled={kanLeggeTil(neste, p.kjonn) !== null}
+                              aria-label={t(
+                                erHunn ? "resultater.velgHunnLabel" : "resultater.velgHannLabel",
+                                { beskrivelse: beskriv(fenotype(p)) },
+                              )}
+                              onClick={() => {
+                                if (!neste.includes(p)) velgNeste(p);
+                              }}
+                            >
+                              {t(erHunn ? "resultater.velgHunn" : "resultater.velgHann")}
+                            </Button>
+                          </ForelderKort>
+                        );
+                      })}
                     </div>
                   </section>
                   <section
