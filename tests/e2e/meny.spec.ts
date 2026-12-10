@@ -10,6 +10,13 @@ for (const lang of ["nb", "nn"] as const) {
     const ingress = page.getByText(t["app.ingress"], { exact: true });
     await expect(tittel).toBeVisible();
     await expect(ingress).toBeVisible();
+    const illustrasjon = page.getByTestId("start-illustration");
+    await expect(illustrasjon).toBeVisible();
+    // Loading state has no accessible locator for this decorative image.
+    await page.waitForFunction(() => {
+      const bilde = document.querySelector<HTMLImageElement>('[data-testid="start-illustration"]');
+      return bilde?.complete && bilde.naturalWidth > 0;
+    });
     const nav = page.getByRole("navigation", { name: t["nav.label"], exact: true });
     const velg = nav.getByRole("button", { name: t["nav.velg"], exact: true });
     const resultat = nav.getByRole("button", { name: t["nav.resultater"], exact: true });
@@ -44,6 +51,7 @@ for (const lang of ["nb", "nn"] as const) {
     await expect(resultat).toBeEnabled();
     await expect(oppsummering).toBeEnabled();
     await expect(resultat).toHaveAttribute("aria-current", "page");
+    await expect(illustrasjon).toHaveCount(0);
     await expect(tittel).toHaveCount(0);
     await expect(ingress).toHaveCount(0);
     await expect(
@@ -59,6 +67,7 @@ for (const lang of ["nb", "nn"] as const) {
     await krysning.focus();
     await page.keyboard.press("Enter");
     await expect(resultat).toHaveAttribute("aria-current", "page");
+    await expect(illustrasjon).toHaveCount(0);
     await expect(tittel).toHaveCount(0);
     await expect(ingress).toHaveCount(0);
     await expect(
@@ -74,6 +83,7 @@ for (const lang of ["nb", "nn"] as const) {
     ).toHaveAttribute("aria-pressed", "true");
     await oppsummering.click();
     await expect(page.getByRole("table")).toBeVisible();
+    await expect(illustrasjon).toHaveCount(0);
     await expect(tittel).toHaveCount(0);
     await expect(ingress).toHaveCount(0);
     await velg.click();
@@ -81,6 +91,7 @@ for (const lang of ["nb", "nn"] as const) {
     await expect(ingress).toBeVisible();
     await page.getByRole("button", { name: t["velg.tilbakestill"], exact: true }).click();
     await expect(leggTil).toBeVisible();
+    await expect(illustrasjon).toBeVisible();
     await expect(krysning).toHaveCount(0);
     await expect(resultat).toBeDisabled();
     await expect(oppsummering).toBeDisabled();

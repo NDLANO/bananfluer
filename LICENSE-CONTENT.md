@@ -5,3 +5,7 @@ Creative Commons Navngivelse-DelPåSammeVilkår 4.0 Internasjonal (CC BY-SA 4.0)
 https://creativecommons.org/licenses/by-sa/4.0/deed.no
 
 Kildekoden er lisensiert under GPL-3.0 (se `LICENSE`).
+
+Oppstartsillustrasjonen «Fluer og arv» er laget med KI i Lovable (OpenAI),
+og deles under CC BY-SA 4.0. Den er dekorativ og viser ikke forventede
+arvefordelinger. Illustrasjonen krediteres separat fra Johan Vikan / NDLAs fluebilder.

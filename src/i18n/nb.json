@@ -83,5 +83,6 @@
   "melding.valgtNeste": "{kjonn} er valgt til neste kryss.",
   "melding.tilbakestilt": "Alt er tilbakestilt.",
   "kreditering": "Tekst og bilder: Johan Vikan / NDLA. Lisens: CC BY-SA 4.0.",
-  "kreditering.knapp": "Opphav og lisens"
+  "kreditering.knapp": "Opphav og lisens",
+  "kreditering.illustrasjon": "Oppstartsillustrasjon: laget med KI i Lovable (OpenAI), CC BY-SA 4.0. Dekorativ illustrasjon, ikke en faglig framstilling av arvefordeling."
 }

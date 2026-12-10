@@ -1,5 +1,22 @@
 # Endringsnotat
 
+## Kompakte foreldre i Resultater
+- `npm run verify` består etter begge endringene: 14 enhetstester, 14 nettlesertester med axe, typekontroll, produksjonsbygg og sikkerhetskontroll. Lint: 0 feil, 8 eksisterende advarsler. JavaScript: omtrent 136 kB gzip totalt; illustrasjonen er en separat bildefil.
+- Bekreftet visuelt på begge målformer ved 1280, 693 og 320 px: avkom til høyre når det er plass, kompakte foreldrekort, tastaturvalg med inaktive valgte knapper og ingen vannrett rulling.
+- Stilgjennomgang: alle nye størrelser, avstander og farger kommer fra designsystemets tokenbaserte klasser. Kortets utseende beholdes; CardHeader brukes til innhold med plassering uten å overstyre farger, typografi eller indre avstander.
+- Mål: Som elev ser jeg foreldrene i kompakte, horisontale kort til venstre og avkommet til høyre når det er plass. På mobil stables innholdet.
+- Plan: Komponer eksisterende kort med mindre fluebilde og tekst ved siden av, behold alle egenskaper og valgtilstander, og del Resultater i to områder. Ingen endring i arvelogikk eller valg.
+- Test: Begge målformer, 1280, 693 og 320 px, tastaturvalg, inaktive valgte knapper, ingen vannrett rulling og axe i eksisterende tester.
+
+## Illustrasjon nederst ved oppstart
+- Illustrasjonen er laget med KI i Lovable (OpenAI), komprimert til 24,7 kB WebP og lastes fra appens eget opphav via en prosjektbundet asset-peker. Separat kreditering under © på begge målformer; bilde og tekst deler CC BY-SA 4.0.
+- Plassert i ledig rom over bunnstreken, som referanseprosjektet, uten å øke sidens høyde. Skjules etter første kryss og vises igjen etter tilbakestilling. Dekorativt bilde har tom alt-tekst og skjules for skjermlesere.
+- Bekreftet visuelt og lastet uten feil på begge målformer ved 1280, 693 og 320 px. Den nye testen feilet først fordi bildet manglet.
+- Mål: Som elev ser jeg en liten illustrasjon av fluer og arv i det ledige rommet nederst før første kryss, som i Populasjonsgenetikk.
+- Endrer bare visning, oversettelser og kreditering; arvelogikken beholdes. Ingen nye avhengigheter eller eksterne kjøretidskall.
+- Plan: Lag en dekorativ illustrasjon, plasser den over bunnstreken før første kryss, og krediter KI-opphav på begge målformer. Kontroller smal skjerm, sidebytte, tilbakestilling og eksisterende tilgjengelighetstester.
+- TODO(fagsjekk): Illustrasjonen er dekorativ, ikke en modell for arvefordeling. TODO(nn-språkvask) og menneskelig skjermlesertest gjenstår.
+
 ## Kompakt topp på resultatsidene
 - `npm run verify` består med 14 enhetstester og 14 nettlesertester med tilgjengelighetssjekk, typekontroll, produksjonsbygg og sikkerhetskontroll. Ingen nye stilverdier eller endring av genetisk modell.
 - Bekreftet i forhåndsvisningen på bokmål og nynorsk ved 1280, 517 og 320 px: Resultater og Oppsummering er uten appens hovedtittel og ingress, mens begge vises igjen på Velg foreldre. Ingen vannrett rulling.
