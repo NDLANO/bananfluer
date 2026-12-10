@@ -59,6 +59,7 @@
   "resultater.velgHunnLabel": "Vel hoe: {beskrivelse}",
   "resultater.velgHannLabel": "Vel hann: {beskrivelse}",
   "resultater.velgNesteLabel": "Vel til neste krysning: {beskrivelse}",
+  "resultater.valgtIndivid": "{kjonn} valt til neste krysning",
   "resultater.valgtTilNeste": "Valt til neste krysning: {antall} av 2",
   "oppsummering.tittel": "Resultat – oppsummering",
   "oppsummering.ignorer": "Ignorer kjønn (vis berre totalar)",

@@ -1,5 +1,19 @@
 # Endringsnotat
 
+## Kontroll av flere generasjoner
+- Testet alle fire egenskaper med ulike P-foreldre, og valgt faktiske avkom gjennom tre kryss på begge målformer. Kort, kjønnstall og tabellsummer stemmer, og tidligere kryss er bevart.
+- Én kjøring på bokmål ga 152, 135 og 143 avkom med henholdsvis 4, 8 og 4 fenotyper. Nynorsk ga 152, 141 og 149 avkom med 4, 8 og 2 fenotyper. Dette er tilfeldige eksempler, ikke faste forventninger.
+- Ny reproduserbar modelltest kontrollerer X-bundet øyefarge, dominant kropp/vinge i F1, fordeling i F2 med modellens kobling og rekombinasjon, og stabil recessiv fenotype i F3. Den genetiske modellen er ikke endret.
+- `npm run verify` består med 14 enhetstester og 14 nettlesertester, typekontroll, produksjonsbygg og sikkerhetskontroll. Lint har 0 feil og 8 eksisterende advarsler.
+- Dette er kontroll av den implementerte modellen, ikke faglig godkjenning av alle biologiske forenklinger. Fagsjekk, nynorsk-språkvask og menneskelig skjermlesertest står fortsatt åpne. Appen simulerer utvalgte foreldrepar, ikke fri utvikling av en hel bestand.
+
+## Synlige valg til neste kryss
+- Valgte knapper bruker designsystemets default-variant og aria-pressed. Hele kortet markeres med temaets primary-token rundt kortet; kortets egen utforming er urørt. Tekstetikett angir valgt kjønn. Andre fluer av samme kjønn blir utilgjengelige, og når to er valgt blir alle øvrige valg utilgjengelige.
+- Kontrollerte foreldre og avkom med tastatur på bokmål og nynorsk ved 1280, 564 og 320 px: markeringene er synlige, motsatt kjønn kan velges, og ingen vannrett rulling. Nye tester kontrollerer også sidebytte, tømming etter kryss og axe.
+- Mål: Eleven skal se hvilken forelder eller hvilket kjønn i en avkomgruppe som er valgt, ikke bare antallet. Endrer resultatkort og oversettelser i BananflueApp og legger til nettlesertester.
+- Bruk designsystemets knappvarianter, en tokenbasert markering rundt hele kortet og en tekstetikett. Behold reglene for valg og den genetiske modellen. Ingen nye nettverkskall, data eller avhengigheter.
+- Akseptanse: Bare valgte individer markeres; begge kjønn kan markeres i samme gruppe; markeringen består ved sidebytte og tømmes ved utført kryss. Kontroller foreldre, avkom, tastatur, begge målformer og axe.
+
 ## Direkte krysning
 - Kontrollert i forhåndsvisningen på bokmål og nynorsk etter første og andre krysning: ett trykk gir ett kryss og viser nyeste resultat. `npm run verify` består med typekontroll, 13 enhetstester, 8 nettlesertester med axe, produksjonsbygg og sikkerhetskontroll. Lint har 0 feil og 8 eksisterende advarsler.
 - Den lokale Krysning-knappen utfører nå krysningen og åpner Resultater direkte, både fra foreldrevalget og fra Resultater. Det overflødige mellomsteget er fjernet. Den genetiske modellen og knappenes utseende er uendret.

@@ -1,4 +1,7 @@
 # Oppgaver
+- [x] Test ulike egenskaper gjennom flere generasjoner og kontroller resultatfordelingen
+- [x] Gjør andre valg av samme kjønn utilgjengelige og test at motsatt kjønn fortsatt kan velges
+- [x] Marker valgte foreldre og avkom til neste kryss, og test begge målformer
 - [x] La lokal Krysning utføre direkte og kontroller første og senere kryss på begge målformer
 - [x] Åpne Resultater automatisk etter krysning og test begge målformer
 - [x] Behold menyen uten nummerering, med Resultater og Oppsummering inaktive ved oppstart

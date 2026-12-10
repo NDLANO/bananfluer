@@ -69,3 +69,47 @@ describe("genetisk modell", () => {
     expect(kanLeggeTil([hunn, lagPForelder(vill, "Hann")], "Hann")).toBe("fullt");
   });
 });
+
+// Fast frø gjør generasjonskontrollen reproduserbar uten å endre appens tilfeldighet.
+function frøetTilfeldighet(frø: number) {
+  let tilstand = frø;
+  return () => {
+    tilstand = (Math.imul(1664525, tilstand) + 1013904223) >>> 0;
+    return tilstand / 4294967296;
+  };
+}
+
+it("viderefører arv fra ulike P-foreldre gjennom F1, F2 og F3", () => {
+  const rng = frøetTilfeldighet(2026);
+  const recessiv: Fenotype = { ant: "Normal", oye: "Hvit", kropp: "Sort", vinge: "Redusert" };
+  const f1 = kryss(lagPForelder(recessiv, "Hunn"), lagPForelder(vill, "Hann"), rng, 20000);
+  for (const ind of f1) {
+    expect(fenotype(ind)).toEqual({
+      ...vill,
+      oye: ind.kjonn === "Hann" ? "Hvit" : "Rød",
+    });
+    expect([...ind.haplotyper].sort()).toEqual(["G-V", "g-v"]);
+  }
+  const hunn = f1.find((ind) => ind.kjonn === "Hunn");
+  const hann = f1.find((ind) => ind.kjonn === "Hann");
+  if (!hunn || !hann) throw new Error("F1 må ha begge kjønn");
+  const f2 = kryss(hunn, hann, rng, 20000);
+  const andel = (regel: (f: Fenotype) => boolean) =>
+    f2.filter((ind) => regel(fenotype(ind))).length / f2.length;
+  // X-bundet Ww × w og koblede GV/gv-gener med modellens rekombinasjon på 0,2.
+  expect(andel((f) => f.oye === "Hvit")).toBeCloseTo(0.5, 1);
+  expect(andel((f) => f.kropp === "Sort")).toBeCloseTo(0.25, 1);
+  expect(andel((f) => f.vinge === "Redusert")).toBeCloseTo(0.25, 1);
+  expect(andel((f) => f.kropp === "Sort" && f.vinge === "Redusert")).toBeCloseTo(0.16, 1);
+  expect(andel((f) => f.kropp === "Grå" && f.vinge === "Normal")).toBeCloseTo(0.66, 1);
+  const erRecessiv = (ind: (typeof f2)[number]) =>
+    JSON.stringify(fenotype(ind)) === JSON.stringify(recessiv);
+  const f2Hunn = f2.find((ind) => ind.kjonn === "Hunn" && erRecessiv(ind));
+  const f2Hann = f2.find((ind) => ind.kjonn === "Hann" && erRecessiv(ind));
+  if (!f2Hunn || !f2Hann) throw new Error("F2 må ha recessive individer av begge kjønn");
+  const f3 = kryss(f2Hunn, f2Hann, rng);
+  expect(f3.length).toBeGreaterThanOrEqual(135);
+  expect(f3.length).toBeLessThanOrEqual(165);
+  for (const ind of f3) expect(fenotype(ind)).toEqual(recessiv);
+  expect(grupper(f3)).toHaveLength(1);
+});

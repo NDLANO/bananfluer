@@ -132,25 +132,34 @@ export function BananflueApp({ lang }: { lang: Lang }) {
   const ForelderKort = ({
     ind,
     nr,
+    valgt = false,
     children,
   }: {
     ind: Individ;
     nr: number;
+    valgt?: boolean;
     children?: React.ReactNode;
   }) => {
     const f = fenotype(ind);
     return (
-      <Card>
-        <CardContent className="flex flex-col items-center gap-3 p-5 text-center">
-          <h4 className="font-display text-base font-semibold">
-            {t("forelder.nr", { nr })} <span aria-hidden="true">{symbol(ind.kjonn)}</span>
-            <span className="sr-only">({t(`kjonn.${ind.kjonn}` as Key)})</span>
-          </h4>
-          <Flue f={f} />
-          <p className="text-sm text-muted-foreground">{beskriv(f)}</p>
-          {children}
-        </CardContent>
-      </Card>
+      <div className={valgt ? "h-full rounded-lg ring-2 ring-primary" : "h-full"}>
+        <Card className="h-full">
+          <CardContent className="flex flex-col items-center gap-3 p-5 text-center">
+            <h4 className="font-display text-base font-semibold">
+              {t("forelder.nr", { nr })} <span aria-hidden="true">{symbol(ind.kjonn)}</span>
+              <span className="sr-only">({t(`kjonn.${ind.kjonn}` as Key)})</span>
+            </h4>
+            <Flue f={f} />
+            <p className="text-sm text-muted-foreground">{beskriv(f)}</p>
+            {valgt && (
+              <Badge variant="success">
+                {t("resultater.valgtIndivid", { kjonn: t(`kjonn.${ind.kjonn}` as Key) })}
+              </Badge>
+            )}
+            {children}
+          </CardContent>
+        </Card>
+      </div>
     );
   };
 
@@ -293,14 +302,18 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                 </h3>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {gjeldende.foreldre.map((p, i) => (
-                    <ForelderKort key={i} ind={p} nr={i + 1}>
+                    <ForelderKort key={i} ind={p} nr={i + 1} valgt={neste.includes(p)}>
                       <Button
                         size="sm"
-                        variant="outline"
+                        variant={neste.includes(p) ? "default" : "outline"}
+                        aria-pressed={neste.includes(p)}
+                        disabled={!neste.includes(p) && kanLeggeTil(neste, p.kjonn) !== null}
                         aria-label={t("resultater.velgNesteLabel", {
                           beskrivelse: `${t(`kjonn.${p.kjonn}` as Key)}, ${beskriv(fenotype(p))}`,
                         })}
-                        onClick={() => velgNeste(p)}
+                        onClick={() => {
+                          if (!neste.includes(p)) velgNeste(p);
+                        }}
                       >
                         {t("resultater.velgNeste")}
                       </Button>
@@ -311,8 +324,15 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                 <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {grupper(gjeldende.avkom).map((g) => {
                     const b = beskriv(g.fenotype);
+                    const hunnValgt = g.hunner.some((ind) => neste.includes(ind));
+                    const hannValgt = g.hanner.some((ind) => neste.includes(ind));
                     return (
-                      <li key={bildekode(g.fenotype)}>
+                      <li
+                        key={bildekode(g.fenotype)}
+                        className={
+                          hunnValgt || hannValgt ? "rounded-lg ring-2 ring-primary" : undefined
+                        }
+                      >
                         <Card className="h-full">
                           <CardContent className="flex h-full flex-col items-center gap-3 p-5 text-center">
                             <Flue f={g.fenotype} />
@@ -329,22 +349,44 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                               <span aria-hidden="true">♀ </span>
                               {t("resultater.hunner", { antall: g.hunner.length })}
                             </p>
+                            {hunnValgt && (
+                              <Badge variant="success">
+                                {t("resultater.valgtIndivid", { kjonn: t("kjonn.Hunn") })}
+                              </Badge>
+                            )}
+                            {hannValgt && (
+                              <Badge variant="success">
+                                {t("resultater.valgtIndivid", { kjonn: t("kjonn.Hann") })}
+                              </Badge>
+                            )}
                             <div className="mt-auto flex flex-wrap justify-center gap-2">
                               <Button
                                 size="sm"
-                                variant="secondary"
-                                disabled={g.hunner.length === 0}
+                                variant={hunnValgt ? "default" : "secondary"}
+                                aria-pressed={hunnValgt}
+                                disabled={
+                                  g.hunner.length === 0 ||
+                                  (!hunnValgt && kanLeggeTil(neste, "Hunn") !== null)
+                                }
                                 aria-label={t("resultater.velgHunnLabel", { beskrivelse: b })}
-                                onClick={() => velgNeste(tilfeldigFra(g.hunner, Math.random))}
+                                onClick={() => {
+                                  if (!hunnValgt) velgNeste(tilfeldigFra(g.hunner, Math.random));
+                                }}
                               >
                                 {t("resultater.velgHunn")}
                               </Button>
                               <Button
                                 size="sm"
-                                variant="secondary"
-                                disabled={g.hanner.length === 0}
+                                variant={hannValgt ? "default" : "secondary"}
+                                aria-pressed={hannValgt}
+                                disabled={
+                                  g.hanner.length === 0 ||
+                                  (!hannValgt && kanLeggeTil(neste, "Hann") !== null)
+                                }
                                 aria-label={t("resultater.velgHannLabel", { beskrivelse: b })}
-                                onClick={() => velgNeste(tilfeldigFra(g.hanner, Math.random))}
+                                onClick={() => {
+                                  if (!hannValgt) velgNeste(tilfeldigFra(g.hanner, Math.random));
+                                }}
                               >
                                 {t("resultater.velgHann")}
                               </Button>
