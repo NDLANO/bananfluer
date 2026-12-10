@@ -1,4 +1,5 @@
 # Oppgaver
+- [x] Kontroller streker og copyrightknapp som i Populasjonsgenetikk
 - [x] Sett opp NDLA-designsystemet
 - [x] Bygg appen fra github.com/johanrei78/bananflueweb
 - [ ] Fyll ut PROSJEKT.md (venter på svar fra NDLA)

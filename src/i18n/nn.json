@@ -81,5 +81,6 @@
   "melding.kryssFerdig": "Krysning {nr} er fullført.",
   "melding.valgtNeste": "{kjonn} er valt til neste krysning.",
   "melding.tilbakestilt": "Alt er tilbakestilt.",
-  "kreditering": "Tekst og bilete: Johan Vikan / NDLA. Lisens: CC BY-SA 4.0."
+  "kreditering": "Tekst og bilete: Johan Vikan / NDLA. Lisens: CC BY-SA 4.0.",
+  "kreditering.knapp": "Opphav og lisens"
 }

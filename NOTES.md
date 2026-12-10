@@ -1,5 +1,14 @@
 # Endringsnotat
 
+## Streker og copyrightknapp
+- Samme innramming som Populasjonsgenetikk: primærfarget toppstrek og bunnstrek, med ©-knapp nederst til høyre.
+- Knappen åpner et kort med eksisterende opphav og lisens på bokmål og nynorsk. Escape lukker kortet og returnerer fokus til knappen.
+- NDLA-komponentene beholder eget utseende; plassering og streker bruker temaets tokenbaserte klasser. Ingen nye avhengigheter eller eksterne kall.
+- Nettlesertest dekker åpning, lukking, fokusretur, axe og 320 px bredde på begge målformer. Testen ventet først ikke på klientkoden; den venter nå på at sidelastingen er ferdig før tastaturtrykk.
+- Manuell skjermlesertest og språkvask gjenstår som før.
+- Verifisert: 6 nettlesertester og 11 enhetstester består, og plattformens siste byggkontroll er grønn. Åpent copyrightkort er også kontrollert visuelt ved 808 px bredde.
+- `npm run verify` stopper i lint på eksisterende formateringsfeil, blant annet i den skrivebeskyttede designsystemkopien. Disse filene er ikke endret; full verify er derfor ikke grønn. Resten av verify-kjeden ble ikke kjørt av denne kommandoen.
+
 ## Skive 1 – Bananflue-kryss portert fra johanrei78/bananflueweb
 Som elev vil jeg velge to P-foreldre, krysse dem, velge avkom til nye kryss og se fordelingen i en tabell.
 

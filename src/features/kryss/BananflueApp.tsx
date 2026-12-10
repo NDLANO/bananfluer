@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useId, useRef, useState } from "react";
+import { Copyright } from "lucide-react";
 import {
   Alert,
   AlertDescription,
@@ -6,6 +7,8 @@ import {
   Button,
   Card,
   CardContent,
+  CardDescription,
+  CardHeader,
   CardTitle,
   Checkbox,
   RadioGroup,
@@ -53,13 +56,22 @@ export function BananflueApp({ lang }: { lang: Lang }) {
   const [kjonn, setKjonn] = useState<Kjonn>("Hunn");
   const [pForeldre, setPForeldre] = useState<Individ[]>([]);
   const [neste, setNeste] = useState<Individ[]>([]);
-  const [alleKryss, setAlleKryss] = useState<{ foreldre: [Individ, Individ]; avkom: Individ[] }[]>([]);
+  const [alleKryss, setAlleKryss] = useState<{ foreldre: [Individ, Individ]; avkom: Individ[] }[]>(
+    [],
+  );
   const [aktiv, setAktiv] = useState(0);
   const [ignorerKjonn, setIgnorerKjonn] = useState(false);
   const [melding, setMelding] = useState<Melding>(null);
+  const [lisensÅpen, setLisensÅpen] = useState(false);
+  const lisensKnapp = useRef<HTMLButtonElement>(null);
+  const lisensPanelId = useId();
 
   const vis = (tekst: string, type: "ok" | "feil") =>
-    setMelding({ tekst: t(type === "ok" ? "melding.ok" : "melding.feil", { tekst }), type, id: Date.now() });
+    setMelding({
+      tekst: t(type === "ok" ? "melding.ok" : "melding.feil", { tekst }),
+      type,
+      id: Date.now(),
+    });
 
   const gåTil = (s: Side) => {
     setMelding(null);
@@ -115,7 +127,15 @@ export function BananflueApp({ lang }: { lang: Lang }) {
     />
   );
 
-  const ForelderKort = ({ ind, nr, children }: { ind: Individ; nr: number; children?: React.ReactNode }) => {
+  const ForelderKort = ({
+    ind,
+    nr,
+    children,
+  }: {
+    ind: Individ;
+    nr: number;
+    children?: React.ReactNode;
+  }) => {
     const f = fenotype(ind);
     return (
       <Card>
@@ -153,6 +173,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
 
   return (
     <div className="mx-auto flex min-h-screen max-w-5xl flex-col gap-6 px-4 py-6 sm:px-6">
+      <div aria-hidden="true" className="h-1 w-full shrink-0 bg-primary" />
       <header className="flex flex-col gap-4">
         <div className="flex flex-col gap-1">
           <h1 className="font-display text-3xl font-bold sm:text-4xl">{t("app.tittel")}</h1>
@@ -184,13 +205,17 @@ export function BananflueApp({ lang }: { lang: Lang }) {
         {side === "velg" && (
           <section className="flex flex-col gap-5" aria-labelledby="h-velg">
             <div>
-              <h2 id="h-velg" className="font-display text-2xl font-semibold">{t("velg.tittel")}</h2>
+              <h2 id="h-velg" className="font-display text-2xl font-semibold">
+                {t("velg.tittel")}
+              </h2>
               <p className="text-muted-foreground">{t("velg.ingress")}</p>
             </div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {FELT.map((felt) => (
                 <div key={felt.id} className="flex flex-col gap-1.5">
-                  <label htmlFor={felt.id} className="text-sm font-semibold">{t(felt.label)}</label>
+                  <label htmlFor={felt.id} className="text-sm font-semibold">
+                    {t(felt.label)}
+                  </label>
                   <select
                     id={felt.id}
                     value={valg[felt.key]}
@@ -198,7 +223,9 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                     className="h-11 rounded-md border border-input bg-card px-3 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     {felt.valg.map((v) => (
-                      <option key={v} value={v}>{t(`valg.${felt.key}.${v}` as Key)}</option>
+                      <option key={v} value={v}>
+                        {t(`valg.${felt.key}.${v}` as Key)}
+                      </option>
                     ))}
                   </select>
                 </div>
@@ -206,24 +233,33 @@ export function BananflueApp({ lang }: { lang: Lang }) {
             </div>
             <fieldset className="flex flex-col gap-2">
               <legend className="mb-1 text-sm font-semibold">{t("felt.kjonn")}</legend>
-              <RadioGroup value={kjonn} onValueChange={(v) => setKjonn(v as Kjonn)} className="flex gap-6">
+              <RadioGroup
+                value={kjonn}
+                onValueChange={(v) => setKjonn(v as Kjonn)}
+                className="flex gap-6"
+              >
                 {(["Hunn", "Hann"] as const).map((k) => (
                   <label key={k} className="flex min-h-6 cursor-pointer items-center gap-2">
-                    <RadioGroupItem value={k} /> {t(`kjonn.${k}` as Key)} <span aria-hidden="true">{symbol(k)}</span>
+                    <RadioGroupItem value={k} /> {t(`kjonn.${k}` as Key)}{" "}
+                    <span aria-hidden="true">{symbol(k)}</span>
                   </label>
                 ))}
               </RadioGroup>
             </fieldset>
             <div className="flex flex-wrap gap-3">
               <Button onClick={leggTil}>{t("velg.leggTil")}</Button>
-              <Button variant="outline" onClick={tilbakestill}>{t("velg.tilbakestill")}</Button>
+              <Button variant="outline" onClick={tilbakestill}>
+                {t("velg.tilbakestill")}
+              </Button>
             </div>
             <h3 className="font-display text-xl font-semibold">{t("velg.valgte")}</h3>
             {pForeldre.length === 0 ? (
               <p className="text-muted-foreground">{t("velg.ingen")}</p>
             ) : (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {pForeldre.map((p, i) => <ForelderKort key={i} ind={p} nr={i + 1} />)}
+                {pForeldre.map((p, i) => (
+                  <ForelderKort key={i} ind={p} nr={i + 1} />
+                ))}
               </div>
             )}
           </section>
@@ -231,7 +267,9 @@ export function BananflueApp({ lang }: { lang: Lang }) {
 
         {side === "krysning" && (
           <section className="flex flex-col gap-5" aria-labelledby="h-krysning">
-            <h2 id="h-krysning" className="font-display text-2xl font-semibold">{t("krysning.tittel")}</h2>
+            <h2 id="h-krysning" className="font-display text-2xl font-semibold">
+              {t("krysning.tittel")}
+            </h2>
             <p>
               {neste.length === 2
                 ? t("krysning.klar")
@@ -241,18 +279,24 @@ export function BananflueApp({ lang }: { lang: Lang }) {
             </p>
             {neste.length === 2 && (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {neste.map((p, i) => <ForelderKort key={i} ind={p} nr={i + 1} />)}
+                {neste.map((p, i) => (
+                  <ForelderKort key={i} ind={p} nr={i + 1} />
+                ))}
               </div>
             )}
             <div>
-              <Button size="lg" onClick={utfør}>{t("krysning.utfor")}</Button>
+              <Button size="lg" onClick={utfør}>
+                {t("krysning.utfor")}
+              </Button>
             </div>
           </section>
         )}
 
         {side === "resultater" && (
           <section className="flex flex-col gap-5" aria-labelledby="h-res">
-            <h2 id="h-res" className="font-display text-2xl font-semibold">{t("resultater.tittel")}</h2>
+            <h2 id="h-res" className="font-display text-2xl font-semibold">
+              {t("resultater.tittel")}
+            </h2>
             {!gjeldende ? (
               <p>{t("resultater.ingen")}</p>
             ) : (
@@ -260,9 +304,13 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                 <Kryssvelger />
                 <div className="flex flex-wrap items-center gap-3">
                   <p>{t("resultater.status", { nr: aktiv + 1, antall: gjeldende.avkom.length })}</p>
-                  <Badge variant="secondary">{t("resultater.valgtTilNeste", { antall: neste.length })}</Badge>
+                  <Badge variant="secondary">
+                    {t("resultater.valgtTilNeste", { antall: neste.length })}
+                  </Badge>
                 </div>
-                <h3 className="font-display text-xl font-semibold">{t("resultater.foreldreBrukt")}</h3>
+                <h3 className="font-display text-xl font-semibold">
+                  {t("resultater.foreldreBrukt")}
+                </h3>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {gjeldende.foreldre.map((p, i) => (
                     <ForelderKort key={i} ind={p} nr={i + 1}>
@@ -290,12 +338,16 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                             <Flue f={g.fenotype} />
                             <CardTitle className="text-base">{b}</CardTitle>
                             <p className="font-display text-2xl font-bold">
-                              {t("resultater.antall", { antall: g.hanner.length + g.hunner.length })}
+                              {t("resultater.antall", {
+                                antall: g.hanner.length + g.hunner.length,
+                              })}
                             </p>
                             <p className="text-sm text-muted-foreground">
-                              <span aria-hidden="true">♂ </span>{t("resultater.hanner", { antall: g.hanner.length })}
+                              <span aria-hidden="true">♂ </span>
+                              {t("resultater.hanner", { antall: g.hanner.length })}
                               {" · "}
-                              <span aria-hidden="true">♀ </span>{t("resultater.hunner", { antall: g.hunner.length })}
+                              <span aria-hidden="true">♀ </span>
+                              {t("resultater.hunner", { antall: g.hunner.length })}
                             </p>
                             <div className="mt-auto flex flex-wrap justify-center gap-2">
                               <Button
@@ -330,7 +382,9 @@ export function BananflueApp({ lang }: { lang: Lang }) {
 
         {side === "oppsummering" && (
           <section className="flex flex-col gap-5" aria-labelledby="h-opp">
-            <h2 id="h-opp" className="font-display text-2xl font-semibold">{t("oppsummering.tittel")}</h2>
+            <h2 id="h-opp" className="font-display text-2xl font-semibold">
+              {t("oppsummering.tittel")}
+            </h2>
             {!gjeldende ? (
               <p>{t("resultater.ingen")}</p>
             ) : (
@@ -338,7 +392,10 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                 <Kryssvelger />
                 <p>{t("resultater.status", { nr: aktiv + 1, antall: gjeldende.avkom.length })}</p>
                 <label className="flex min-h-6 cursor-pointer items-center gap-2">
-                  <Checkbox checked={ignorerKjonn} onCheckedChange={(v) => setIgnorerKjonn(v === true)} />
+                  <Checkbox
+                    checked={ignorerKjonn}
+                    onCheckedChange={(v) => setIgnorerKjonn(v === true)}
+                  />
                   {t("oppsummering.ignorer")}
                 </label>
                 <div className="overflow-x-auto rounded-md border border-border bg-card">
@@ -351,11 +408,18 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                         {(ignorerKjonn
                           ? (["tabell.fenotype", "tabell.antall", "tabell.andel"] as const)
                           : ([
-                              "tabell.fenotype", "tabell.antall", "tabell.andel", "tabell.antallHanner",
-                              "tabell.andelHanner", "tabell.antallHunner", "tabell.andelHunner",
+                              "tabell.fenotype",
+                              "tabell.antall",
+                              "tabell.andel",
+                              "tabell.antallHanner",
+                              "tabell.andelHanner",
+                              "tabell.antallHunner",
+                              "tabell.andelHunner",
                             ] as const)
                         ).map((k) => (
-                          <th key={k} scope="col" className="p-3 font-semibold">{t(k)}</th>
+                          <th key={k} scope="col" className="p-3 font-semibold">
+                            {t(k)}
+                          </th>
                         ))}
                       </tr>
                     </thead>
@@ -365,15 +429,21 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                         const n = g.hanner.length + g.hunner.length;
                         return (
                           <tr key={bildekode(g.fenotype)} className="border-t border-border">
-                            <th scope="row" className="p-3 font-normal">{beskriv(g.fenotype)}</th>
+                            <th scope="row" className="p-3 font-normal">
+                              {beskriv(g.fenotype)}
+                            </th>
                             <td className="p-3 tabular-nums">{n}</td>
                             <td className="p-3 tabular-nums">{prosent(n, tot)}</td>
                             {!ignorerKjonn && (
                               <>
                                 <td className="p-3 tabular-nums">{g.hanner.length}</td>
-                                <td className="p-3 tabular-nums">{prosent(g.hanner.length, tot)}</td>
+                                <td className="p-3 tabular-nums">
+                                  {prosent(g.hanner.length, tot)}
+                                </td>
                                 <td className="p-3 tabular-nums">{g.hunner.length}</td>
-                                <td className="p-3 tabular-nums">{prosent(g.hunner.length, tot)}</td>
+                                <td className="p-3 tabular-nums">
+                                  {prosent(g.hunner.length, tot)}
+                                </td>
                               </>
                             )}
                           </tr>
@@ -387,8 +457,37 @@ export function BananflueApp({ lang }: { lang: Lang }) {
           </section>
         )}
       </main>
-      <footer className="border-t border-border pt-4 text-sm text-muted-foreground">
-        <p>{t("kreditering")}</p>
+      <footer
+        className="sticky bottom-0 z-10 mt-auto shrink-0 bg-background"
+        onKeyDown={(e) => {
+          if (e.key === "Escape" && lisensÅpen) {
+            setLisensÅpen(false);
+            lisensKnapp.current?.focus();
+          }
+        }}
+      >
+        <div className="relative flex w-full items-center gap-2">
+          <div aria-hidden="true" className="h-1 flex-1 bg-primary" />
+          <Button
+            ref={lisensKnapp}
+            type="button"
+            variant="outline"
+            size="icon"
+            aria-expanded={lisensÅpen}
+            aria-controls={lisensPanelId}
+            onClick={() => setLisensÅpen((åpen) => !åpen)}
+          >
+            <Copyright aria-hidden="true" />
+            <span className="sr-only">{t("kreditering.knapp")}</span>
+          </Button>
+          {lisensÅpen && (
+            <Card id={lisensPanelId} className="absolute right-0 bottom-full mb-2 w-full max-w-xs">
+              <CardHeader>
+                <CardDescription>{t("kreditering")}</CardDescription>
+              </CardHeader>
+            </Card>
+          )}
+        </div>
       </footer>
     </div>
   );
