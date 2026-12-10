@@ -1,5 +1,11 @@
 # Endringsnotat
 
+## Inaktiv knapp etter valg
+- `npm run verify` består med 14 enhetstester, 14 nettlesertester med tilgjengelighetssjekk, typekontroll, produksjonsbygg og sikkerhetskontroll.
+- Bekreftet i forhåndsvisningen på bokmål og nynorsk ved 1280, 830 og 320 px. Valgt foreldreknapp og avkomknapp blir inaktive; tekst og markering består, og motsatt kjønn kan fortsatt velges.
+- Også den valgte knappens handling blir utilgjengelig etter valg, for både foreldre og avkom og begge kjønn. Valgt tilstand, kortmarkering og tekst beholdes. Bruker designsystemets innebygde inaktive tilstand uten stilendringer.
+- Testen feilet først fordi valgt foreldreknapp fortsatt var aktiv. Nettlesertestene krever nå inaktive valgte knapper, også etter sidebytte, mens motsatt kjønn fortsatt kan velges.
+
 ## Kontroll av flere generasjoner
 - Testet alle fire egenskaper med ulike P-foreldre, og valgt faktiske avkom gjennom tre kryss på begge målformer. Kort, kjønnstall og tabellsummer stemmer, og tidligere kryss er bevart.
 - Én kjøring på bokmål ga 152, 135 og 143 avkom med henholdsvis 4, 8 og 4 fenotyper. Nynorsk ga 152, 141 og 149 avkom med 4, 8 og 2 fenotyper. Dette er tilfeldige eksempler, ikke faste forventninger.

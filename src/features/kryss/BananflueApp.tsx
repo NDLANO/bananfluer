@@ -307,7 +307,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                         size="sm"
                         variant={neste.includes(p) ? "default" : "outline"}
                         aria-pressed={neste.includes(p)}
-                        disabled={!neste.includes(p) && kanLeggeTil(neste, p.kjonn) !== null}
+                        disabled={kanLeggeTil(neste, p.kjonn) !== null}
                         aria-label={t("resultater.velgNesteLabel", {
                           beskrivelse: `${t(`kjonn.${p.kjonn}` as Key)}, ${beskriv(fenotype(p))}`,
                         })}
@@ -365,8 +365,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                                 variant={hunnValgt ? "default" : "secondary"}
                                 aria-pressed={hunnValgt}
                                 disabled={
-                                  g.hunner.length === 0 ||
-                                  (!hunnValgt && kanLeggeTil(neste, "Hunn") !== null)
+                                  g.hunner.length === 0 || kanLeggeTil(neste, "Hunn") !== null
                                 }
                                 aria-label={t("resultater.velgHunnLabel", { beskrivelse: b })}
                                 onClick={() => {
@@ -380,8 +379,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                                 variant={hannValgt ? "default" : "secondary"}
                                 aria-pressed={hannValgt}
                                 disabled={
-                                  g.hanner.length === 0 ||
-                                  (!hannValgt && kanLeggeTil(neste, "Hann") !== null)
+                                  g.hanner.length === 0 || kanLeggeTil(neste, "Hann") !== null
                                 }
                                 aria-label={t("resultater.velgHannLabel", { beskrivelse: b })}
                                 onClick={() => {

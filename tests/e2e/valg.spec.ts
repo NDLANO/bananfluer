@@ -32,6 +32,7 @@ for (const lang of ["nb", "nn"] as const) {
       await hunn.focus();
       await page.keyboard.press("Enter");
       await expect(hunn).toHaveAttribute("aria-pressed", "true");
+      await expect(hunn).toBeDisabled();
       await expect(hann).toHaveAttribute("aria-pressed", "false");
       await expect(hann).toBeEnabled();
       const andreHunner = page.getByRole("button", {
@@ -52,9 +53,11 @@ for (const lang of ["nb", "nn"] as const) {
         .getByRole("button", { name: t["nav.resultater"], exact: true })
         .click();
       await expect(hunn).toHaveAttribute("aria-pressed", "true");
+      await expect(hunn).toBeDisabled();
       await hann.focus();
       await page.keyboard.press("Enter");
       await expect(hann).toHaveAttribute("aria-pressed", "true");
+      await expect(hann).toBeDisabled();
       await expect(page.getByText(`${t["kjonn.Hann"]} ${valgt}`, { exact: true })).toHaveCount(1);
       const andreValg = page.getByRole("button", {
         pressed: false,
