@@ -1,5 +1,11 @@
 # Endringsnotat
 
+## Kompakt plassering av foreldreknapper
+- «Legg til forelder» og «Tilbakestill» ligger til høyre for kjønn når skjermen har plass. På smale skjermer ligger de under, uten endring av leserekkefølge eller funksjon.
+- Bare plassering er endret, med designsystemets tokenbaserte avstander. Ingen nye avhengigheter.
+- Nettleserkontroll består på bokmål og nynorsk ved 1280, 808, 640 og 320 px: knappene ligger ved siden av kjønn fra 640 px, ingen vannrett rulling, og begge knapper virker med tastatur. Byggkontrollen er grønn.
+- `npm run verify` stopper fortsatt i lint: 21 formateringsfeil (13 i designsystemet, 8 i øvrig kode) og 8 advarsler om automatisk oppdatering under utvikling. Resten av kjeden kjøres ikke. Disse filene er ikke endret i denne plassjusteringen.
+
 ## Streker og copyrightknapp
 - Samme innramming som Populasjonsgenetikk: primærfarget toppstrek og bunnstrek, med ©-knapp nederst til høyre.
 - Knappen åpner et kort med eksisterende opphav og lisens på bokmål og nynorsk. Escape lukker kortet og returnerer fokus til knappen.

@@ -231,26 +231,28 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                 </div>
               ))}
             </div>
-            <fieldset className="flex flex-col gap-2">
-              <legend className="mb-1 text-sm font-semibold">{t("felt.kjonn")}</legend>
-              <RadioGroup
-                value={kjonn}
-                onValueChange={(v) => setKjonn(v as Kjonn)}
-                className="flex gap-6"
-              >
-                {(["Hunn", "Hann"] as const).map((k) => (
-                  <label key={k} className="flex min-h-6 cursor-pointer items-center gap-2">
-                    <RadioGroupItem value={k} /> {t(`kjonn.${k}` as Key)}{" "}
-                    <span aria-hidden="true">{symbol(k)}</span>
-                  </label>
-                ))}
-              </RadioGroup>
-            </fieldset>
-            <div className="flex flex-wrap gap-3">
-              <Button onClick={leggTil}>{t("velg.leggTil")}</Button>
-              <Button variant="outline" onClick={tilbakestill}>
-                {t("velg.tilbakestill")}
-              </Button>
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-end">
+              <fieldset className="flex flex-col gap-2">
+                <legend className="mb-1 text-sm font-semibold">{t("felt.kjonn")}</legend>
+                <RadioGroup
+                  value={kjonn}
+                  onValueChange={(v) => setKjonn(v as Kjonn)}
+                  className="flex gap-6"
+                >
+                  {(["Hunn", "Hann"] as const).map((k) => (
+                    <label key={k} className="flex min-h-6 cursor-pointer items-center gap-2">
+                      <RadioGroupItem value={k} /> {t(`kjonn.${k}` as Key)}{" "}
+                      <span aria-hidden="true">{symbol(k)}</span>
+                    </label>
+                  ))}
+                </RadioGroup>
+              </fieldset>
+              <div className="flex flex-wrap gap-3">
+                <Button onClick={leggTil}>{t("velg.leggTil")}</Button>
+                <Button variant="outline" onClick={tilbakestill}>
+                  {t("velg.tilbakestill")}
+                </Button>
+              </div>
             </div>
             <h3 className="font-display text-xl font-semibold">{t("velg.valgte")}</h3>
             {pForeldre.length === 0 ? (
