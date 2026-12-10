@@ -1,5 +1,13 @@
 # Endringsnotat
 
+## Meny og lokal krysningsknapp
+- Nummereringen er droppet etter brukerens siste ønske. Menyen inneholder Velg foreldre, Resultater og Oppsummering. Bare Velg foreldre er aktiv ved oppstart og etter tilbakestilling.
+- Legg til forelder skjules etter to valg. Krysning vises ved siden av Tilbakestill når to foreldre er klare. Den åpner den eksisterende krysningsvisningen.
+- Ved valg av to foreldre i Resultater vises også en lokal Krysning-knapp, slik at flere generasjoner fortsatt kan utforskes. Resultater og Oppsummering åpnes etter første krysning.
+- Bruker designsystemets innebygde inaktive knappetilstand, uten nye stilverdier eller endring av genetisk modell.
+- `npm run verify` består (exit 0): 14 enhetstester, 8 nettlesertester, typekontroll, produksjonsbygg og sikkerhetskontroll. Lint har 0 feil og 8 eksisterende advarsler.
+- Begge målformer er kontrollert i forhåndsvisningen gjennom to kryss og tilbakestilling, med ingen vannrett rulling ved 320 px. Lokal knapp og skjult Legg til forelder er kontrollert visuelt.
+
 ## Høyrestilte foreldreknapper
 - Knappene høyrestilles mot samme høyrekant som feltene. Kjønn står til venstre når skjermen har plass; på smal skjerm står knappene høyrestilt under kjønn.
 - Bruker tokenbasert avstand og strukturell plassering, uten å endre knappenes utseende eller funksjon.

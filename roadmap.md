@@ -1,4 +1,6 @@
 # Oppgaver
+- [x] Behold menyen uten nummerering, med Resultater og Oppsummering inaktive ved oppstart
+- [x] Flytt Krysning til foreldrevalget og resultatene, og skjul Legg til forelder etter to valg
 - [x] Høyrestill foreldreknappene og kontroller begge målformer
 - [x] Rett formateringsfeil i egne filer og kontroller uten å endre designsystemkopien
 - [x] Flytt foreldreknappene til høyre for kjønn og kontroller begge målformer og smal skjerm

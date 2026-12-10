@@ -28,8 +28,8 @@ import {
   type Kjonn,
 } from "./genetikk";
 
-type Side = "velg" | "krysning" | "resultater" | "oppsummering";
-const SIDER: Side[] = ["velg", "krysning", "resultater", "oppsummering"];
+import { kanÅpneSide, type Side } from "./navigasjon";
+const SIDER: Side[] = ["velg", "resultater", "oppsummering"];
 type Melding = { tekst: string; type: "ok" | "feil"; id: number } | null;
 
 const STANDARD: Fenotype = { ant: "Normal", oye: "Rød", kropp: "Grå", vinge: "Normal" };
@@ -74,6 +74,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
     });
 
   const gåTil = (s: Side) => {
+    if (!kanÅpneSide(s, neste.length, alleKryss.length)) return;
     setMelding(null);
     setSide(s);
   };
@@ -185,6 +186,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
               key={s}
               variant={s === side ? "default" : "ghost"}
               aria-current={s === side ? "page" : undefined}
+              disabled={!kanÅpneSide(s, neste.length, alleKryss.length)}
               onClick={() => gåTil(s)}
             >
               {t(`nav.${s}` as Key)}
@@ -248,10 +250,13 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                 </RadioGroup>
               </fieldset>
               <div className="flex flex-wrap justify-end gap-3 sm:ml-auto">
-                <Button onClick={leggTil}>{t("velg.leggTil")}</Button>
+                {pForeldre.length < 2 && <Button onClick={leggTil}>{t("velg.leggTil")}</Button>}
                 <Button variant="outline" onClick={tilbakestill}>
                   {t("velg.tilbakestill")}
                 </Button>
+                {neste.length === 2 && (
+                  <Button onClick={() => gåTil("krysning")}>{t("nav.krysning")}</Button>
+                )}
               </div>
             </div>
             <h3 className="font-display text-xl font-semibold">{t("velg.valgte")}</h3>
@@ -309,6 +314,9 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                   <Badge variant="secondary">
                     {t("resultater.valgtTilNeste", { antall: neste.length })}
                   </Badge>
+                  {neste.length === 2 && (
+                    <Button onClick={() => gåTil("krysning")}>{t("nav.krysning")}</Button>
+                  )}
                 </div>
                 <h3 className="font-display text-xl font-semibold">
                   {t("resultater.foreldreBrukt")}
