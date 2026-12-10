@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Copyright } from "lucide-react";
 import {
   Alert,
@@ -30,7 +30,7 @@ import {
 
 import { kanÅpneSide, type Side } from "./navigasjon";
 import illustrasjon from "./fluer-og-arv.webp.asset.json";
-const SIDER: Side[] = ["velg", "resultater", "oppsummering"];
+const SIDER: Side[] = ["resultater", "oppsummering"];
 type Melding = { tekst: string; type: "ok" | "feil"; id: number } | null;
 
 const STANDARD: Fenotype = { ant: "Normal", oye: "Rød", kropp: "Grå", vinge: "Normal" };
@@ -64,8 +64,21 @@ export function BananflueApp({ lang }: { lang: Lang }) {
   const [ignorerKjonn, setIgnorerKjonn] = useState(false);
   const [melding, setMelding] = useState<Melding>(null);
   const [lisensÅpen, setLisensÅpen] = useState(false);
+  const [bekreftÅpen, setBekreftÅpen] = useState(false);
+  const startKnapp = useRef<HTMLButtonElement>(null);
+  const avbrytKnapp = useRef<HTMLButtonElement>(null);
+  const startTittel = useRef<HTMLHeadingElement>(null);
   const lisensKnapp = useRef<HTMLButtonElement>(null);
   const lisensPanelId = useId();
+
+  useEffect(() => {
+    if (bekreftÅpen) avbrytKnapp.current?.focus();
+  }, [bekreftÅpen]);
+
+  const avbrytOmstart = () => {
+    setBekreftÅpen(false);
+    startKnapp.current?.focus();
+  };
 
   const vis = (tekst: string, type: "ok" | "feil") =>
     setMelding({
@@ -77,6 +90,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
   const gåTil = (s: Side) => {
     if (!kanÅpneSide(s, alleKryss.length)) return;
     setMelding(null);
+    setBekreftÅpen(false);
     setSide(s);
   };
 
@@ -96,6 +110,11 @@ export function BananflueApp({ lang }: { lang: Lang }) {
     setAktiv(0);
     setValg(STANDARD);
     setKjonn("Hunn");
+    setIgnorerKjonn(false);
+    setLisensÅpen(false);
+    setBekreftÅpen(false);
+    setSide("velg");
+    requestAnimationFrame(() => startTittel.current?.focus());
     vis(t("melding.tilbakestilt"), "ok");
   };
 
@@ -213,26 +232,63 @@ export function BananflueApp({ lang }: { lang: Lang }) {
       <header className="flex flex-col gap-4">
         {side === "velg" && (
           <div className="flex flex-col gap-1">
-            <h1 className="font-display text-3xl font-bold sm:text-4xl">{t("app.tittel")}</h1>
+            <h1
+              ref={startTittel}
+              tabIndex={-1}
+              className="font-display text-3xl font-bold sm:text-4xl"
+            >
+              {t("app.tittel")}
+            </h1>
             <p className="text-muted-foreground">{t("app.ingress")}</p>
           </div>
         )}
-        <nav aria-label={t("nav.label")} className="flex flex-wrap gap-2">
-          {SIDER.map((s) => (
+        {side !== "velg" && (
+          <nav aria-label={t("nav.label")} className="flex flex-wrap gap-2">
             <Button
-              key={s}
-              variant={s === side ? "default" : "ghost"}
-              aria-current={s === side ? "page" : undefined}
-              disabled={!kanÅpneSide(s, alleKryss.length)}
-              onClick={() => gåTil(s)}
+              ref={startKnapp}
+              variant="ghost"
+              aria-expanded={bekreftÅpen}
+              onClick={() => setBekreftÅpen(true)}
             >
-              {t(`nav.${s}` as Key)}
+              {t("nav.startPaNytt")}
             </Button>
-          ))}
-        </nav>
+            {SIDER.map((s) => (
+              <Button
+                key={s}
+                variant={s === side ? "default" : "ghost"}
+                aria-current={s === side ? "page" : undefined}
+                disabled={!kanÅpneSide(s, alleKryss.length)}
+                onClick={() => gåTil(s)}
+              >
+                {t(`nav.${s}` as Key)}
+              </Button>
+            ))}
+          </nav>
+        )}
       </header>
 
       <main className="flex flex-1 flex-col gap-6">
+        {bekreftÅpen && (
+          <Alert
+            onKeyDown={(event) => {
+              if (event.key === "Escape") {
+                event.preventDefault();
+                avbrytOmstart();
+              }
+            }}
+          >
+            <AlertDescription>
+              <p>{t("omstart.advarsel")}</p>
+              <p>{t("omstart.forklaring")}</p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <Button ref={avbrytKnapp} variant="outline" onClick={avbrytOmstart}>
+                  {t("omstart.avbryt")}
+                </Button>
+                <Button onClick={tilbakestill}>{t("omstart.bekreft")}</Button>
+              </div>
+            </AlertDescription>
+          </Alert>
+        )}
         <div aria-live="polite">
           {melding && (
             <Alert key={melding.id} variant={melding.type === "ok" ? "success" : "destructive"}>

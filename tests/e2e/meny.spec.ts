@@ -1,9 +1,10 @@
 import { expect, test } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
 import nb from "../../src/i18n/nb.json" with { type: "json" };
 import nn from "../../src/i18n/nn.json" with { type: "json" };
 
 for (const lang of ["nb", "nn"] as const) {
-  test(`lokal krysningsknapp og låste resultatsider (${lang})`, async ({ page }) => {
+  test(`lokal krysning og bekreftet omstart (${lang})`, async ({ page }) => {
     const t = lang === "nb" ? nb : nn;
     await page.goto(`/?lang=${lang}`);
     const tittel = page.getByRole("heading", { name: t["app.tittel"], exact: true });
@@ -18,15 +19,12 @@ for (const lang of ["nb", "nn"] as const) {
       return bilde?.complete && bilde.naturalWidth > 0;
     });
     const nav = page.getByRole("navigation", { name: t["nav.label"], exact: true });
-    const velg = nav.getByRole("button", { name: t["nav.velg"], exact: true });
+    const start = nav.getByRole("button", { name: "Start på nytt", exact: true });
     const resultat = nav.getByRole("button", { name: t["nav.resultater"], exact: true });
     const oppsummering = nav.getByRole("button", { name: t["nav.oppsummering"], exact: true });
     const leggTil = page.getByRole("button", { name: t["velg.leggTil"], exact: true });
     const krysning = page.getByRole("button", { name: t["nav.krysning"], exact: true });
-    await expect(velg).toBeEnabled();
-    await expect(resultat).toBeDisabled();
-    await expect(oppsummering).toBeDisabled();
-    await expect(nav.getByRole("button")).toHaveCount(3);
+    await expect(nav).toHaveCount(0);
     await expect(krysning).toHaveCount(0);
     // Hydration has no visible indicator in this app.
     await page.waitForFunction(() =>
@@ -34,6 +32,7 @@ for (const lang of ["nb", "nn"] as const) {
         Object.keys(button).some((key) => key.startsWith("__reactProps$")),
       ),
     );
+    await page.getByLabel(t["felt.oyefarge"], { exact: true }).selectOption("Hvit");
     await leggTil.click();
     await expect(krysning).toHaveCount(0);
     await expect(leggTil).toBeVisible();
@@ -41,8 +40,7 @@ for (const lang of ["nb", "nn"] as const) {
     await leggTil.click();
     await expect(leggTil).toHaveCount(0);
     await expect(krysning).toBeVisible();
-    await expect(resultat).toBeDisabled();
-    await expect(oppsummering).toBeDisabled();
+    await expect(nav).toHaveCount(0);
     await krysning.focus();
     await page.keyboard.press("Enter");
     await expect(
@@ -86,14 +84,51 @@ for (const lang of ["nb", "nn"] as const) {
     await expect(illustrasjon).toHaveCount(0);
     await expect(tittel).toHaveCount(0);
     await expect(ingress).toHaveCount(0);
-    await velg.click();
+    const advarsel =
+      lang === "nb" ? "Vil du virkelig starte på nytt?" : "Vil du verkeleg starte på nytt?";
+    const avbryt = page.getByRole("button", { name: "Avbryt", exact: true });
+    const bekreft = page.getByRole("button", { name: "Ja, start på nytt", exact: true });
+    await start.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByText(advarsel, { exact: true })).toBeVisible();
+    await expect(avbryt).toBeFocused();
+    await page.waitForFunction(() => document.getAnimations().length === 0);
+    const tilgjengelighet = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze();
+    expect(tilgjengelighet.violations).toEqual([]);
+    await page.keyboard.press("Enter");
+    await expect(start).toBeFocused();
+    await expect(page.getByRole("table")).toBeVisible();
+    await resultat.click();
+    await expect(kryssvelger.getByRole("button")).toHaveCount(2);
+    await foreldre.first().click();
+    const valgt = foreldre.first();
+    await expect(valgt).toHaveAttribute("aria-pressed", "true");
+    await start.click();
+    await avbryt.click();
+    await expect(valgt).toHaveAttribute("aria-pressed", "true");
+    await expect(kryssvelger.getByRole("button")).toHaveCount(2);
+    await start.click();
+    await bekreft.focus();
+    await page.keyboard.press("Enter");
     await expect(tittel).toBeVisible();
+    await expect(tittel).toBeFocused();
     await expect(ingress).toBeVisible();
-    await page.getByRole("button", { name: t["velg.tilbakestill"], exact: true }).click();
     await expect(leggTil).toBeVisible();
     await expect(illustrasjon).toBeVisible();
     await expect(krysning).toHaveCount(0);
-    await expect(resultat).toBeDisabled();
-    await expect(oppsummering).toBeDisabled();
+    await expect(nav).toHaveCount(0);
+    await expect(kryssvelger).toHaveCount(0);
+    await expect(page.getByRole("radio", { name: t["kjonn.Hunn"], exact: true })).toBeChecked();
+    await expect(page.getByLabel(t["felt.oyefarge"], { exact: true })).toHaveValue("Rød");
+    await leggTil.click();
+    await page.getByRole("radio", { name: t["kjonn.Hann"], exact: true }).check();
+    await leggTil.click();
+    await krysning.click();
+    await expect(kryssvelger.getByRole("button")).toHaveCount(1);
+    await expect(kryssvelger.getByRole("button").first()).toHaveText(
+      t["resultater.kryss"].replace("{nr}", "1"),
+    );
   });
 }

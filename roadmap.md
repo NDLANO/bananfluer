@@ -1,4 +1,5 @@
 # Oppgaver
+- [x] Skjul startmenyen og test bekreftet omstart på begge målformer
 - [x] Tilpass resultatvisningen til NDLA-rammen og test begge målformer
 - [x] Kontroller innbyggingen på ed.test.ndla.no/preview/42636/nb
 - [x] Gi stablede foreldrekort store venstrestilte bilder og litt mer bredde

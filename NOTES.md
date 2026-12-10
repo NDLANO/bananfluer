@@ -1,5 +1,16 @@
 # Endringsnotat
 
+## Start på nytt
+- Kontrollert: npm run verify bestod med 14 enhetstester og 14 nettlesertester, inkludert advarsel, avbryt, bekreftet tømming, tastatur og axe på begge målformer. Lint: 0 feil og 8 eksisterende advarsler. Sikkerhetskontroll: ingen sårbarheter.
+- Nettleserkontroll ved 393 og 744 px: advarselen er synlig uten vannrett rulling. Escape bevarer krysset og returnerer fokus.
+- Stilgjennomgang: eksisterende Alert og Button uten overstyrt utseende; kun tokenbaserte avstander og strukturell plassering. Ingen nye avhengigheter. Advarselen er inne i appen og krever ikke tillatelse til nettleserdialog i iframe.
+- Den gamle testen for inaktive startmenyknapper er erstattet fordi brukeren ba om å skjule hele menyen. Før implementering feilet testen på synlig meny. Ekstra kontroll av tilbakestilt øyefarge bruker eksisterende select, ikke radio.
+- Åpent før publisering: TODO(nn-språkvask), manuell tastatur- og skjermlesertest av et menneske og NDLA-godkjenning. Endringen er ikke publisert.
+- Plan: skjul toppmenyen på startsiden, erstatt Velg foreldre med Start på nytt i resultatvisningene og vis en advarsel med Avbryt og bekreftelse før tømming.
+- Som elev vil jeg kunne starte en ny simulering uten å slette eksisterende resultater ved et uhell.
+- Filer: BananflueApp, begge språkfiler og menytesten. Ingen nye pakker, lagring eller nettverkskall.
+- Akseptanse: avbryt bevarer kryss og valg; bekreftelse tømmer alle kryss og gjenoppretter standardvalg, illustrasjon og startside uten meny. Test begge målformer, tastatur og axe, og kjør verify.
+
 ## Resultater i NDLA-rammen
 - Bekreftet i nettleser på bokmål og nynorsk ved 640, 744, 768, 1047 og 1280 px: avkom står til høyre for foreldrene. Ved 639, 514 og 320 px stables områdene uten vannrett rulling. Valg med tastatur og inaktive valgte knapper er bevart.
 - Stilgjennomgang: kun eksisterende tokenbaserte avstander, bildestørrelser og strukturell kolonneplassering. Ingen nye farger eller endring av kortets skin. Kortinnhold kan brytes når teksten ellers ikke får plass.
