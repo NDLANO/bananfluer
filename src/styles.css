@@ -1,4 +1,4 @@
 /* Tailwind først, deretter NDLA-designsystemets tema, som eier alle tokens. */
 @import "tailwindcss" source(none);
-@source "../src";
 @import "./design-system/ndla-designsystem-2be42c/styles.css";
+@source "../src";
