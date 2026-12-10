@@ -1,5 +1,5 @@
 # Oppgaver
-- [x] Komprimer foreldrene horisontalt i Resultater og plasser avkom til høyre når det er plass
+- [x] Gjør foreldrene høye og smale i Resultater og plasser avkom til høyre når det er plass
 - [x] Lag og kontroller en liten oppstartsillustrasjon nederst, som i Populasjonsgenetikk
 - [x] Test ulike egenskaper gjennom flere generasjoner og kontroller resultatfordelingen
 - [x] Gjør andre valg av samme kjønn utilgjengelige og test at motsatt kjønn fortsatt kan velges

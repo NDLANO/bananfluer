@@ -1,5 +1,12 @@
 # Endringsnotat
 
+## Høye og smale foreldrekort
+- `npm run verify` består: 14 enhetstester og 14 nettlesertester med axe, typekontroll, bygg og sikkerhetskontroll. Lint: 0 feil og 8 eksisterende advarsler.
+- Bekreftet på begge målformer ved 1280, 1047, 693 og 320 px: avkomsområdet er dobbelt så bredt som foreldreområdet fra sm-brytepunktet; kortene har bilde over teksten. Valg med tastatur og inaktive valgte knapper fungerer, uten vannrett rulling.
+- Stilgjennomgang: plassering bruker designsystemets tokenbaserte klasser; kortets indre avstander og utseende beholdes. Ingen nye farger, størrelsesverdier eller stilavvik.
+- Brukeren presiserte at foreldrekortene skal være høye og smale, ikke horisontale. Foreldrene får én kolonne og avkommet to, med bilde over teksten i foreldrekortene.
+- Bare plassering og tokenbasert bildestørrelse endres. Valg, markering, knappetilstander og genetisk modell beholdes. Kontroller begge målformer ved 1280, 1047, 693 og 320 px og kjør verify.
+
 ## Kompakte foreldre i Resultater
 - `npm run verify` består etter begge endringene: 14 enhetstester, 14 nettlesertester med axe, typekontroll, produksjonsbygg og sikkerhetskontroll. Lint: 0 feil, 8 eksisterende advarsler. JavaScript: omtrent 136 kB gzip totalt; illustrasjonen er en separat bildefil.
 - Bekreftet visuelt på begge målformer ved 1280, 693 og 320 px: avkom til høyre når det er plass, kompakte foreldrekort, tastaturvalg med inaktive valgte knapper og ingen vannrett rulling.

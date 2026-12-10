@@ -149,11 +149,11 @@ export function BananflueApp({ lang }: { lang: Lang }) {
       <div className={valgt ? "h-full rounded-lg ring-2 ring-primary" : "h-full"}>
         <Card className="h-full">
           {kompakt ? (
-            <CardHeader className="flex-row items-center gap-3">
+            <CardHeader className="items-center">
               <div className="shrink-0">
-                <Flue f={f} størrelse="w-16" />
+                <Flue f={f} størrelse="w-20" />
               </div>
-              <div className="flex min-w-0 flex-1 flex-col items-start gap-2">
+              <div className="flex min-w-0 flex-1 flex-col items-center gap-2">
                 <Heading className="font-display text-base font-semibold">
                   {t("forelder.nr", { nr })} <span aria-hidden="true">{symbol(ind.kjonn)}</span>
                   <span className="sr-only">({t(`kjonn.${ind.kjonn}` as Key)})</span>
@@ -324,7 +324,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                   </Badge>
                   {neste.length === 2 && <Button onClick={utfør}>{t("nav.krysning")}</Button>}
                 </div>
-                <div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2">
+                <div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-3">
                   <section className="flex min-w-0 flex-col gap-4" aria-labelledby="h-res-foreldre">
                     <h2 id="h-res-foreldre" className="font-display text-xl font-semibold">
                       {t("resultater.foreldreBrukt")}
@@ -350,7 +350,10 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                       ))}
                     </div>
                   </section>
-                  <section className="flex min-w-0 flex-col gap-4" aria-labelledby="h-res-avkom">
+                  <section
+                    className="flex min-w-0 flex-col gap-4 sm:col-span-2"
+                    aria-labelledby="h-res-avkom"
+                  >
                     <h2 id="h-res-avkom" className="font-display text-xl font-semibold">
                       {t("resultater.avkom")}
                     </h2>
