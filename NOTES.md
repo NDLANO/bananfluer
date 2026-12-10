@@ -1,5 +1,10 @@
 # Endringsnotat
 
+## Direkte krysning
+- Kontrollert i forhåndsvisningen på bokmål og nynorsk etter første og andre krysning: ett trykk gir ett kryss og viser nyeste resultat. `npm run verify` består med typekontroll, 13 enhetstester, 8 nettlesertester med axe, produksjonsbygg og sikkerhetskontroll. Lint har 0 feil og 8 eksisterende advarsler.
+- Den lokale Krysning-knappen utfører nå krysningen og åpner Resultater direkte, både fra foreldrevalget og fra Resultater. Det overflødige mellomsteget er fjernet. Den genetiske modellen og knappenes utseende er uendret.
+- Regresjonstesten feilet først på begge målformer: ett trykk ga ingen resultatvelger. Testen krever nå ett kryss per trykk, nyeste kryss valgt og automatisk resultatvisning etter første og andre krysning, med tastatur.
+
 ## Automatisk resultatvisning
 - Etter en utført krysning åpnes Resultater automatisk, med det nyeste krysset valgt og statusmeldingen beholdt. Gjelder også senere generasjoner og begge målformer.
 - Nettlesertestene kontrollerer overgangen uten å trykke på Resultater.

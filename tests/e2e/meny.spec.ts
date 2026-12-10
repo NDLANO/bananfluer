@@ -32,8 +32,11 @@ for (const lang of ["nb", "nn"] as const) {
     await expect(krysning).toBeVisible();
     await expect(resultat).toBeDisabled();
     await expect(oppsummering).toBeDisabled();
-    await krysning.click();
-    await page.getByRole("button", { name: t["krysning.utfor"], exact: true }).click();
+    await krysning.focus();
+    await page.keyboard.press("Enter");
+    await expect(
+      page.getByRole("group", { name: t["resultater.velgKryss"], exact: true }).getByRole("button"),
+    ).toHaveCount(1);
     await expect(resultat).toBeEnabled();
     await expect(oppsummering).toBeEnabled();
     await expect(resultat).toHaveAttribute("aria-current", "page");
@@ -47,12 +50,20 @@ for (const lang of ["nb", "nn"] as const) {
     await expect(foreldre).toHaveCount(2);
     for (const forelder of await foreldre.all()) await forelder.click();
     await expect(krysning).toBeVisible();
-    await krysning.click();
-    await page.getByRole("button", { name: t["krysning.utfor"], exact: true }).click();
+    await krysning.focus();
+    await page.keyboard.press("Enter");
     await expect(resultat).toHaveAttribute("aria-current", "page");
     await expect(
       page.getByRole("heading", { name: t["resultater.avkom"], exact: true }),
     ).toBeVisible();
+    const kryssvelger = page.getByRole("group", { name: t["resultater.velgKryss"], exact: true });
+    await expect(kryssvelger.getByRole("button")).toHaveCount(2);
+    await expect(
+      kryssvelger.getByRole("button", {
+        name: t["resultater.kryss"].replace("{nr}", "2"),
+        exact: true,
+      }),
+    ).toHaveAttribute("aria-pressed", "true");
     await oppsummering.click();
     await expect(page.getByRole("table")).toBeVisible();
     await velg.click();

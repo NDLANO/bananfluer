@@ -57,7 +57,6 @@ for (const lang of ["nb", "nn"]) {
       await axe(page);
 
       await trykk(page, "Krysning");
-      await trykk(page, "Utfør krysning");
       await expect(page.getByText(/Krysning 1/).first()).toBeVisible();
       await axe(page);
 

@@ -74,7 +74,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
     });
 
   const gåTil = (s: Side) => {
-    if (!kanÅpneSide(s, neste.length, alleKryss.length)) return;
+    if (!kanÅpneSide(s, alleKryss.length)) return;
     setMelding(null);
     setSide(s);
   };
@@ -187,7 +187,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
               key={s}
               variant={s === side ? "default" : "ghost"}
               aria-current={s === side ? "page" : undefined}
-              disabled={!kanÅpneSide(s, neste.length, alleKryss.length)}
+              disabled={!kanÅpneSide(s, alleKryss.length)}
               onClick={() => gåTil(s)}
             >
               {t(`nav.${s}` as Key)}
@@ -255,9 +255,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                 <Button variant="outline" onClick={tilbakestill}>
                   {t("velg.tilbakestill")}
                 </Button>
-                {neste.length === 2 && (
-                  <Button onClick={() => gåTil("krysning")}>{t("nav.krysning")}</Button>
-                )}
+                {neste.length === 2 && <Button onClick={utfør}>{t("nav.krysning")}</Button>}
               </div>
             </div>
             <h3 className="font-display text-xl font-semibold">{t("velg.valgte")}</h3>
@@ -270,33 +268,6 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                 ))}
               </div>
             )}
-          </section>
-        )}
-
-        {side === "krysning" && (
-          <section className="flex flex-col gap-5" aria-labelledby="h-krysning">
-            <h2 id="h-krysning" className="font-display text-2xl font-semibold">
-              {t("krysning.tittel")}
-            </h2>
-            <p>
-              {neste.length === 2
-                ? t("krysning.klar")
-                : pForeldre.length < 2 && alleKryss.length === 0
-                  ? t("krysning.start")
-                  : t("krysning.velgFraResultater")}
-            </p>
-            {neste.length === 2 && (
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {neste.map((p, i) => (
-                  <ForelderKort key={i} ind={p} nr={i + 1} />
-                ))}
-              </div>
-            )}
-            <div>
-              <Button size="lg" onClick={utfør}>
-                {t("krysning.utfor")}
-              </Button>
-            </div>
           </section>
         )}
 
@@ -315,9 +286,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                   <Badge variant="secondary">
                     {t("resultater.valgtTilNeste", { antall: neste.length })}
                   </Badge>
-                  {neste.length === 2 && (
-                    <Button onClick={() => gåTil("krysning")}>{t("nav.krysning")}</Button>
-                  )}
+                  {neste.length === 2 && <Button onClick={utfør}>{t("nav.krysning")}</Button>}
                 </div>
                 <h3 className="font-display text-xl font-semibold">
                   {t("resultater.foreldreBrukt")}
