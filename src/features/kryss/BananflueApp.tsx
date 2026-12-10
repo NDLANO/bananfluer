@@ -387,6 +387,9 @@ export function BananflueApp({ lang }: { lang: Lang }) {
           </section>
         )}
       </main>
+      <footer className="border-t border-border pt-4 text-sm text-muted-foreground">
+        <p>{t("kreditering")}</p>
+      </footer>
     </div>
   );
 }

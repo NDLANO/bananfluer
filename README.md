@@ -27,3 +27,12 @@ npm run dev
 - TypeScript
 - React
 - Tailwind CSS
+
+## Lisenser og kreditering
+
+- Tekster og fluebilder: Johan Vikan / NDLA, CC BY-SA 4.0 (se `LICENSE-CONTENT.md`).
+- Kildekode: GPL-3.0 (se `LICENSE`).
+
+## Testing
+
+`npm run test:e2e` kjører Playwright + axe: hovedflyten med bare tastatur, axe på alle sider, ingen eksterne nettverkskall og ingen vannrett rulling i 320 px. I sandkassen: `CHROMIUM_PATH=/usr/bin/chromium npm run test:e2e`.

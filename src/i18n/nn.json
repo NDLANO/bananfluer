@@ -80,5 +80,6 @@
   "melding.manglerForeldre": "Du må velje to foreldre før du kan utføre krysninga.",
   "melding.kryssFerdig": "Krysning {nr} er fullført.",
   "melding.valgtNeste": "{kjonn} er valt til neste krysning.",
-  "melding.tilbakestilt": "Alt er tilbakestilt."
+  "melding.tilbakestilt": "Alt er tilbakestilt.",
+  "kreditering": "Tekst og bilete: Johan Vikan / NDLA. Lisens: CC BY-SA 4.0."
 }
