@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { kanÅpneSide } from "./navigasjon";
+import { erKryssLåst, kanÅpneSide } from "./navigasjon";
 
 describe("menytrinn", () => {
   it("åpner bare Velg foreldre ved oppstart og etter tilbakestilling", () => {
@@ -14,5 +14,16 @@ describe("menytrinn", () => {
       expect(kanÅpneSide(side, 0)).toBe(false);
       expect(kanÅpneSide(side, 1)).toBe(true);
     }
+  });
+});
+
+describe("låsing av ferdige krysninger", () => {
+  it("holder den nyeste krysningen åpen og låser tidligere krysninger", () => {
+    expect(erKryssLåst(0, 1)).toBe(false);
+    expect(erKryssLåst(0, 2)).toBe(true);
+    expect(erKryssLåst(1, 2)).toBe(false);
+    expect(erKryssLåst(0, 3)).toBe(true);
+    expect(erKryssLåst(1, 3)).toBe(true);
+    expect(erKryssLåst(2, 3)).toBe(false);
   });
 });

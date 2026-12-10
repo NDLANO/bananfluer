@@ -28,7 +28,7 @@ import {
   type Kjonn,
 } from "./genetikk";
 
-import { kanÅpneSide, type Side } from "./navigasjon";
+import { erKryssLåst, kanÅpneSide, type Side } from "./navigasjon";
 import illustrasjon from "./fluer-og-arv.webp.asset.json";
 const SIDER: Side[] = ["resultater", "oppsummering"];
 type Melding = { tekst: string; type: "ok" | "feil"; id: number } | null;
@@ -130,6 +130,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
   };
 
   const velgNeste = (ind: Individ) => {
+    if (erKryssLåst(aktiv, alleKryss.length)) return;
     const feil = kanLeggeTil(neste, ind.kjonn);
     if (feil) return vis(t(feil === "fullt" ? "melding.harTo" : "melding.motsatt"), "feil");
     setNeste([...neste, ind]);
@@ -225,6 +226,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
 
   const prosent = (n: number, tot: number) => `${((n * 100) / tot).toFixed(1).replace(".", ",")} %`;
   const gjeldende = alleKryss[aktiv];
+  const erLåst = erKryssLåst(aktiv, alleKryss.length);
 
   return (
     <div className="mx-auto flex min-h-screen max-w-5xl flex-col gap-6 px-4 py-6 sm:px-6">
@@ -375,10 +377,16 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                 <Kryssvelger />
                 <div className="flex flex-wrap items-center gap-3">
                   <p>{t("resultater.status", { nr: aktiv + 1, antall: gjeldende.avkom.length })}</p>
-                  <Badge variant="secondary">
-                    {t("resultater.valgtTilNeste", { antall: neste.length })}
-                  </Badge>
-                  {neste.length === 2 && <Button onClick={utfør}>{t("nav.krysning")}</Button>}
+                  {erLåst ? (
+                    <Badge variant="secondary">{t("resultater.last")}</Badge>
+                  ) : (
+                    <>
+                      <Badge variant="secondary">
+                        {t("resultater.valgtTilNeste", { antall: neste.length })}
+                      </Badge>
+                      {neste.length === 2 && <Button onClick={utfør}>{t("nav.krysning")}</Button>}
+                    </>
+                  )}
                 </div>
                 <div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-5">
                   <section
@@ -391,25 +399,20 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                     <div className="flex flex-col gap-4">
                       {gjeldende.foreldre.map((p, i) => {
                         const erHunn = p.kjonn === "Hunn";
+                        const valgt = !erLåst && neste.includes(p);
                         return (
-                          <ForelderKort
-                            key={i}
-                            ind={p}
-                            nr={i + 1}
-                            valgt={neste.includes(p)}
-                            kompakt
-                          >
+                          <ForelderKort key={i} ind={p} nr={i + 1} valgt={valgt} kompakt>
                             <Button
                               size="sm"
-                              variant={neste.includes(p) ? "default" : "secondary"}
-                              aria-pressed={neste.includes(p)}
-                              disabled={kanLeggeTil(neste, p.kjonn) !== null}
+                              variant={valgt ? "default" : "secondary"}
+                              aria-pressed={valgt}
+                              disabled={erLåst || kanLeggeTil(neste, p.kjonn) !== null}
                               aria-label={t(
                                 erHunn ? "resultater.velgHunnLabel" : "resultater.velgHannLabel",
                                 { beskrivelse: beskriv(fenotype(p)) },
                               )}
                               onClick={() => {
-                                if (!neste.includes(p)) velgNeste(p);
+                                if (!valgt) velgNeste(p);
                               }}
                             >
                               {t(erHunn ? "resultater.velgHunn" : "resultater.velgHann")}
@@ -429,8 +432,8 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                     <ul className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                       {grupper(gjeldende.avkom).map((g) => {
                         const b = beskriv(g.fenotype);
-                        const hunnValgt = g.hunner.some((ind) => neste.includes(ind));
-                        const hannValgt = g.hanner.some((ind) => neste.includes(ind));
+                        const hunnValgt = !erLåst && g.hunner.some((ind) => neste.includes(ind));
+                        const hannValgt = !erLåst && g.hanner.some((ind) => neste.includes(ind));
                         return (
                           <li
                             key={bildekode(g.fenotype)}
@@ -470,7 +473,9 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                                     variant={hunnValgt ? "default" : "secondary"}
                                     aria-pressed={hunnValgt}
                                     disabled={
-                                      g.hunner.length === 0 || kanLeggeTil(neste, "Hunn") !== null
+                                      erLåst ||
+                                      g.hunner.length === 0 ||
+                                      kanLeggeTil(neste, "Hunn") !== null
                                     }
                                     aria-label={t("resultater.velgHunnLabel", { beskrivelse: b })}
                                     onClick={() => {
@@ -485,7 +490,9 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                                     variant={hannValgt ? "default" : "secondary"}
                                     aria-pressed={hannValgt}
                                     disabled={
-                                      g.hanner.length === 0 || kanLeggeTil(neste, "Hann") !== null
+                                      erLåst ||
+                                      g.hanner.length === 0 ||
+                                      kanLeggeTil(neste, "Hann") !== null
                                     }
                                     aria-label={t("resultater.velgHannLabel", { beskrivelse: b })}
                                     onClick={() => {
