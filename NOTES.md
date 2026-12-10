@@ -1,5 +1,13 @@
 # Endringsnotat
 
+## Store venstrestilte foreldrebilder
+- `npm run verify` består: 14 enhetstester og 14 nettlesertester med axe, typekontroll, bygg og sikkerhetskontroll. Lint: 0 feil, 8 eksisterende advarsler.
+- Visuelt bekreftet på begge målformer ved 1280, 1047, 693 og 320 px: store venstrestilte bilder, foreldre over hverandre, avkom ved siden av når det er plass, tastaturvalg og inaktive valgte knapper uten vannrett rulling.
+- Stilgjennomgang: alle nye størrelser, avstander og breddefordelinger bruker tokenbaserte klasser; kortets utseende beholdes uten nye stilverdier.
+- Foreldrene beholdes over hverandre. Kortene blir litt bredere med fluebilder til venstre og tekst ved siden av. Bildene bruker samme størrelsestoken som avkom på større skjermer.
+- Foreldre får to av fem kolonner, avkom tre. På smal skjerm stables områdene for å bevare lesbar tekst og valgknapper. Bare tokenbasert plassering endres; genetikk og valg beholdes.
+- Kontroll: begge målformer ved 1280, 1047, 693 og 320 px, tastaturvalg og hele verify.
+
 ## Høye og smale foreldrekort
 - `npm run verify` består: 14 enhetstester og 14 nettlesertester med axe, typekontroll, bygg og sikkerhetskontroll. Lint: 0 feil og 8 eksisterende advarsler.
 - Bekreftet på begge målformer ved 1280, 1047, 693 og 320 px: avkomsområdet er dobbelt så bredt som foreldreområdet fra sm-brytepunktet; kortene har bilde over teksten. Valg med tastatur og inaktive valgte knapper fungerer, uten vannrett rulling.
