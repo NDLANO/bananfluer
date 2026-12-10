@@ -1,4 +1,6 @@
 # Oppgaver
+- [x] Høyrestill foreldreknappene og kontroller begge målformer
+- [x] Rett formateringsfeil i egne filer og kontroller uten å endre designsystemkopien
 - [x] Flytt foreldreknappene til høyre for kjønn og kontroller begge målformer og smal skjerm
 - [x] Forklar hvilke eksisterende formateringsfeil som stopper verify
 - [x] Kontroller streker og copyrightknapp som i Populasjonsgenetikk

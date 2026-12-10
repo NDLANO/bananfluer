@@ -56,7 +56,9 @@ export function lagGamet(ind: Individ, rng: Rng = Math.random): Gamet {
     haplotype = tilfeldigFra([h1, h2], rng);
   }
   if (ind.kjonn === "Hann") {
-    return rng() < 0.5 ? { ant, haplotype, X: ind.oyefargeX[0] as string } : { ant, haplotype, Y: true };
+    return rng() < 0.5
+      ? { ant, haplotype, X: ind.oyefargeX[0] as string }
+      : { ant, haplotype, Y: true };
   }
   return { ant, haplotype, X: tilfeldigFra(ind.oyefargeX, rng) };
 }

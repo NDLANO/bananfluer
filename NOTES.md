@@ -1,5 +1,18 @@
 # Endringsnotat
 
+## Høyrestilte foreldreknapper
+- Knappene høyrestilles mot samme høyrekant som feltene. Kjønn står til venstre når skjermen har plass; på smal skjerm står knappene høyrestilt under kjønn.
+- Bruker tokenbasert avstand og strukturell plassering, uten å endre knappenes utseende eller funksjon.
+- Kontrollen består på begge målformer ved 1280, 808, 640 og 320 px: knapper og felt har samme høyrekant, ingen vannrett rulling, og begge knapper virker med tastatur. Visningen er også kontrollert visuelt ved 808 px.
+
+## Formateringskontroll
+- Retter formateringen i appens egne filer uten å endre innhold, visning eller genetisk modell.
+- Innkopiert designsystem og bibliotekdokumentasjon unntas fra Prettier. Bare formateringsregelen i ESLint unntas for designsystemets kode; øvrige kodekontroller beholdes.
+- Dette retter kontrolloppsettet i appen, ikke formateringen i selve designsystemprosjektet. Ingen nye avhengigheter.
+- Typekontrollskriptet bruker plattformens pålagte `oj typecheck -b --noEmit` i stedet for `tsc`, slik at verify kan kjøre i dette miljøet.
+- Sikkerhetskontrollen bruker `bun audit --omit=dev --audit-level=high`, fordi prosjektets låsefil styres av Bun. Samme alvorlighetsgrense og utelatelse av utviklingspakker beholdes.
+- `npm run verify` består (exit 0): lint har 0 feil og 8 eksisterende advarsler, typekontroll består, 11 enhetstester og 6 nettlesertester består, produksjonsbygg består, og sikkerhetskontrollen finner ingen sårbarheter i 287 kontrollerte pakker. Designsystemets filer er urørt.
+
 ## Kompakt plassering av foreldreknapper
 - «Legg til forelder» og «Tilbakestill» ligger til høyre for kjønn når skjermen har plass. På smale skjermer ligger de under, uten endring av leserekkefølge eller funksjon.
 - Bare plassering er endret, med designsystemets tokenbaserte avstander. Ingen nye avhengigheter.

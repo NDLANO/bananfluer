@@ -37,4 +37,9 @@ export default tseslint.config(
     },
   },
   eslintPluginPrettier,
+  {
+    files: ["src/design-system/**/*.{ts,tsx}"],
+    // The attached library owns formatting; keep all other code checks enabled.
+    rules: { "prettier/prettier": "off" },
+  },
 );

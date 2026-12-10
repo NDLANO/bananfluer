@@ -36,10 +36,14 @@ describe("genetisk modell", () => {
 
   it("koblede gener rekombinerer om lag 20 % i testkryss", () => {
     const f1: ReturnType<typeof lagPForelder> = {
-      antenner: ["a", "a"], haplotyper: ["G-V", "g-v"], oyefargeX: ["W", "W"], kjonn: "Hunn",
+      antenner: ["a", "a"],
+      haplotyper: ["G-V", "g-v"],
+      oyefargeX: ["W", "W"],
+      kjonn: "Hunn",
     };
     const tester = lagPForelder({ ...vill, kropp: "Sort", vinge: "Redusert" }, "Hann");
-    let rek = 0, tot = 0;
+    let rek = 0,
+      tot = 0;
     for (let i = 0; i < 40; i++) {
       for (const g of kryss(f1, tester)) {
         const f = fenotype(g);

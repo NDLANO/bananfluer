@@ -103,7 +103,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 function RootShell({ children }: { children: ReactNode }) {
   // Målform fra ?lang=nb|nn, bokmål som standard (AGENTS.md).
   const lang = useRouterState({
-    select: (st) => ((st.location.search as Record<string, unknown>)["lang"] === "nn" ? "nn" : "nb"),
+    select: (st) =>
+      (st.location.search as Record<string, unknown>)["lang"] === "nn" ? "nn" : "nb",
   });
   return (
     <html lang={lang}>

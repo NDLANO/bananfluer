@@ -247,7 +247,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                   ))}
                 </RadioGroup>
               </fieldset>
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-wrap justify-end gap-3 sm:ml-auto">
                 <Button onClick={leggTil}>{t("velg.leggTil")}</Button>
                 <Button variant="outline" onClick={tilbakestill}>
                   {t("velg.tilbakestill")}

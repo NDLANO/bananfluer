@@ -6,21 +6,32 @@ const eksterneKall: string[] = [];
 test.beforeEach(async ({ page }) => {
   page.on("request", (r) => {
     const u = new URL(r.url());
-    if (!["localhost", "127.0.0.1"].includes(u.hostname) && u.protocol.startsWith("http")) eksterneKall.push(r.url());
+    if (!["localhost", "127.0.0.1"].includes(u.hostname) && u.protocol.startsWith("http"))
+      eksterneKall.push(r.url());
   });
 });
 
 async function axe(page: Page) {
   // Vent til fargeoverganger på knapper er ferdige, ellers måler axe kontrast midt i overgangen.
   await page.waitForFunction(() => document.getAnimations().length === 0);
-  const res = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
-  expect(res.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+  const res = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  expect(res.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual(
+    [],
+  );
 }
 
 async function trykk(page: Page, navn: string, exact = true) {
   const knapp = page.getByRole("button", { name: navn, exact });
   for (let i = 0; i < 80; i++) {
-    if (await knapp.first().evaluate((el) => el === document.activeElement).catch(() => false)) break;
+    if (
+      await knapp
+        .first()
+        .evaluate((el) => el === document.activeElement)
+        .catch(() => false)
+    )
+      break;
     await page.keyboard.press("Tab");
   }
   await expect(knapp.first()).toBeFocused();

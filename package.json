@@ -96,9 +96,9 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "oj typecheck -b --noEmit",
     "test:e2e": "playwright test",
-    "verify": "npm run lint && npm run typecheck && npm test && npm run test:e2e && npm run build && npm audit --omit=dev --audit-level=high"
+    "verify": "npm run lint && npm run typecheck && npm test && npm run test:e2e && npm run build && bun audit --omit=dev --audit-level=high"
   },
   "sideEffects": false,
   "type": "module",
