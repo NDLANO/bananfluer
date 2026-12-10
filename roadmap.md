@@ -1,4 +1,6 @@
 # Oppgaver
+- [x] Tilpass resultatvisningen til NDLA-rammen og test begge målformer
+- [x] Kontroller innbyggingen på ed.test.ndla.no/preview/42636/nb
 - [x] Gi stablede foreldrekort store venstrestilte bilder og litt mer bredde
 - [x] Lag og kontroller en liten oppstartsillustrasjon nederst, som i Populasjonsgenetikk
 - [x] Test ulike egenskaper gjennom flere generasjoner og kontroller resultatfordelingen

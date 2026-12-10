@@ -1,5 +1,14 @@
 # Endringsnotat
 
+## Resultater i NDLA-rammen
+- Bekreftet i nettleser på bokmål og nynorsk ved 640, 744, 768, 1047 og 1280 px: avkom står til høyre for foreldrene. Ved 639, 514 og 320 px stables områdene uten vannrett rulling. Valg med tastatur og inaktive valgte knapper er bevart.
+- Stilgjennomgang: kun eksisterende tokenbaserte avstander, bildestørrelser og strukturell kolonneplassering. Ingen nye farger eller endring av kortets skin. Kortinnhold kan brytes når teksten ellers ikke får plass.
+- npm run verify bestod med 14 enhetstester og 14 nettlesertester, inkludert axe, typekontroll, bygg og sikkerhetskontroll. Første kjøring fant ikke nettleseren; andre kjøring brukte CHROMIUM_PATH til den forhåndsinstallerte Chromium. Ingen nye pakker.
+- Liten visningsrettelse: behold foreldre over hverandre til venstre og avkom til høyre fra designsystemets sm-brytepunkt. Bruk lik bredde i mellomstore rammer og eksisterende femkolonnefordeling på større skjermer.
+- NDLA-siden er undersøkt: iframe peker på https://bananfluer.lovable.app/?lang=nb; ved 1280 px ytre bredde er rammen 744 × 900 px (HTML oppgir 700 × 900).
+- Bare plassering endres; genetikk, valg og designsystemets utseende beholdes. Kontroller begge målformer, 640/744/768/1280 og 320 px, tastaturvalg og eksisterende tilgjengelighetstester.
+- Endringene er ikke publisert til adressen NDLA bruker.
+
 ## Store venstrestilte foreldrebilder
 - `npm run verify` består: 14 enhetstester og 14 nettlesertester med axe, typekontroll, bygg og sikkerhetskontroll. Lint: 0 feil, 8 eksisterende advarsler.
 - Visuelt bekreftet på begge målformer ved 1280, 1047, 693 og 320 px: store venstrestilte bilder, foreldre over hverandre, avkom ved siden av når det er plass, tastaturvalg og inaktive valgte knapper uten vannrett rulling.
