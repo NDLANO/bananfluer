@@ -6,6 +6,10 @@ for (const lang of ["nb", "nn"] as const) {
   test(`lokal krysningsknapp og låste resultatsider (${lang})`, async ({ page }) => {
     const t = lang === "nb" ? nb : nn;
     await page.goto(`/?lang=${lang}`);
+    const tittel = page.getByRole("heading", { name: t["app.tittel"], exact: true });
+    const ingress = page.getByText(t["app.ingress"], { exact: true });
+    await expect(tittel).toBeVisible();
+    await expect(ingress).toBeVisible();
     const nav = page.getByRole("navigation", { name: t["nav.label"], exact: true });
     const velg = nav.getByRole("button", { name: t["nav.velg"], exact: true });
     const resultat = nav.getByRole("button", { name: t["nav.resultater"], exact: true });
@@ -40,6 +44,8 @@ for (const lang of ["nb", "nn"] as const) {
     await expect(resultat).toBeEnabled();
     await expect(oppsummering).toBeEnabled();
     await expect(resultat).toHaveAttribute("aria-current", "page");
+    await expect(tittel).toHaveCount(0);
+    await expect(ingress).toHaveCount(0);
     await expect(
       page.getByRole("heading", { name: t["resultater.avkom"], exact: true }),
     ).toBeVisible();
@@ -53,6 +59,8 @@ for (const lang of ["nb", "nn"] as const) {
     await krysning.focus();
     await page.keyboard.press("Enter");
     await expect(resultat).toHaveAttribute("aria-current", "page");
+    await expect(tittel).toHaveCount(0);
+    await expect(ingress).toHaveCount(0);
     await expect(
       page.getByRole("heading", { name: t["resultater.avkom"], exact: true }),
     ).toBeVisible();
@@ -66,7 +74,11 @@ for (const lang of ["nb", "nn"] as const) {
     ).toHaveAttribute("aria-pressed", "true");
     await oppsummering.click();
     await expect(page.getByRole("table")).toBeVisible();
+    await expect(tittel).toHaveCount(0);
+    await expect(ingress).toHaveCount(0);
     await velg.click();
+    await expect(tittel).toBeVisible();
+    await expect(ingress).toBeVisible();
     await page.getByRole("button", { name: t["velg.tilbakestill"], exact: true }).click();
     await expect(leggTil).toBeVisible();
     await expect(krysning).toHaveCount(0);

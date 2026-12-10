@@ -1,5 +1,11 @@
 # Endringsnotat
 
+## Kompakt topp på resultatsidene
+- `npm run verify` består med 14 enhetstester og 14 nettlesertester med tilgjengelighetssjekk, typekontroll, produksjonsbygg og sikkerhetskontroll. Ingen nye stilverdier eller endring av genetisk modell.
+- Bekreftet i forhåndsvisningen på bokmål og nynorsk ved 1280, 517 og 320 px: Resultater og Oppsummering er uten appens hovedtittel og ingress, mens begge vises igjen på Velg foreldre. Ingen vannrett rulling.
+- Appens hovedtittel og ingress vises bare på Velg foreldre. Menyen beholdes på alle sider. Resultater og Oppsummering bruker egne overskrifter som hovedoverskrift; underoverskriftene beholder logisk rekkefølge uten endret utseende.
+- Testen feilet først fordi appens tittel fortsatt var synlig i Resultater. Nettlesertestene kontrollerer begge målformer, begge resultatsider og retur til Velg foreldre.
+
 ## Inaktiv knapp etter valg
 - `npm run verify` består med 14 enhetstester, 14 nettlesertester med tilgjengelighetssjekk, typekontroll, produksjonsbygg og sikkerhetskontroll.
 - Bekreftet i forhåndsvisningen på bokmål og nynorsk ved 1280, 830 og 320 px. Valgt foreldreknapp og avkomknapp blir inaktive; tekst og markering består, og motsatt kjønn kan fortsatt velges.

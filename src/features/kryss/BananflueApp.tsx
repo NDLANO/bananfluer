@@ -141,14 +141,15 @@ export function BananflueApp({ lang }: { lang: Lang }) {
     children?: React.ReactNode;
   }) => {
     const f = fenotype(ind);
+    const Heading = side === "velg" ? "h4" : "h3";
     return (
       <div className={valgt ? "h-full rounded-lg ring-2 ring-primary" : "h-full"}>
         <Card className="h-full">
           <CardContent className="flex flex-col items-center gap-3 p-5 text-center">
-            <h4 className="font-display text-base font-semibold">
+            <Heading className="font-display text-base font-semibold">
               {t("forelder.nr", { nr })} <span aria-hidden="true">{symbol(ind.kjonn)}</span>
               <span className="sr-only">({t(`kjonn.${ind.kjonn}` as Key)})</span>
-            </h4>
+            </Heading>
             <Flue f={f} />
             <p className="text-sm text-muted-foreground">{beskriv(f)}</p>
             {valgt && (
@@ -186,10 +187,12 @@ export function BananflueApp({ lang }: { lang: Lang }) {
     <div className="mx-auto flex min-h-screen max-w-5xl flex-col gap-6 px-4 py-6 sm:px-6">
       <div aria-hidden="true" className="h-1 w-full shrink-0 bg-primary" />
       <header className="flex flex-col gap-4">
-        <div className="flex flex-col gap-1">
-          <h1 className="font-display text-3xl font-bold sm:text-4xl">{t("app.tittel")}</h1>
-          <p className="text-muted-foreground">{t("app.ingress")}</p>
-        </div>
+        {side === "velg" && (
+          <div className="flex flex-col gap-1">
+            <h1 className="font-display text-3xl font-bold sm:text-4xl">{t("app.tittel")}</h1>
+            <p className="text-muted-foreground">{t("app.ingress")}</p>
+          </div>
+        )}
         <nav aria-label={t("nav.label")} className="flex flex-wrap gap-2">
           {SIDER.map((s) => (
             <Button
@@ -282,9 +285,9 @@ export function BananflueApp({ lang }: { lang: Lang }) {
 
         {side === "resultater" && (
           <section className="flex flex-col gap-5" aria-labelledby="h-res">
-            <h2 id="h-res" className="font-display text-2xl font-semibold">
+            <h1 id="h-res" className="font-display text-2xl font-semibold">
               {t("resultater.tittel")}
-            </h2>
+            </h1>
             {!gjeldende ? (
               <p>{t("resultater.ingen")}</p>
             ) : (
@@ -297,9 +300,9 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                   </Badge>
                   {neste.length === 2 && <Button onClick={utfør}>{t("nav.krysning")}</Button>}
                 </div>
-                <h3 className="font-display text-xl font-semibold">
+                <h2 className="font-display text-xl font-semibold">
                   {t("resultater.foreldreBrukt")}
-                </h3>
+                </h2>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {gjeldende.foreldre.map((p, i) => (
                     <ForelderKort key={i} ind={p} nr={i + 1} valgt={neste.includes(p)}>
@@ -320,7 +323,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                     </ForelderKort>
                   ))}
                 </div>
-                <h3 className="font-display text-xl font-semibold">{t("resultater.avkom")}</h3>
+                <h2 className="font-display text-xl font-semibold">{t("resultater.avkom")}</h2>
                 <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {grupper(gjeldende.avkom).map((g) => {
                     const b = beskriv(g.fenotype);
@@ -402,9 +405,9 @@ export function BananflueApp({ lang }: { lang: Lang }) {
 
         {side === "oppsummering" && (
           <section className="flex flex-col gap-5" aria-labelledby="h-opp">
-            <h2 id="h-opp" className="font-display text-2xl font-semibold">
+            <h1 id="h-opp" className="font-display text-2xl font-semibold">
               {t("oppsummering.tittel")}
-            </h2>
+            </h1>
             {!gjeldende ? (
               <p>{t("resultater.ingen")}</p>
             ) : (
