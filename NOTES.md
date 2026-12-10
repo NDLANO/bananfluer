@@ -1,5 +1,10 @@
 # Endringsnotat
 
+## Automatisk resultatvisning
+- Etter en utført krysning åpnes Resultater automatisk, med det nyeste krysset valgt og statusmeldingen beholdt. Gjelder også senere generasjoner og begge målformer.
+- Nettlesertestene kontrollerer overgangen uten å trykke på Resultater.
+- Bekreftet i forhåndsvisningen etter første og andre kryss på begge målformer. `npm run verify` består med 14 enhetstester, 8 nettlesertester, typekontroll, produksjonsbygg og sikkerhetskontroll; lint har 0 feil og 8 eksisterende advarsler.
+
 ## Meny og lokal krysningsknapp
 - Nummereringen er droppet etter brukerens siste ønske. Menyen inneholder Velg foreldre, Resultater og Oppsummering. Bare Velg foreldre er aktiv ved oppstart og etter tilbakestilling.
 - Legg til forelder skjules etter to valg. Krysning vises ved siden av Tilbakestill når to foreldre er klare. Den åpner den eksisterende krysningsvisningen.

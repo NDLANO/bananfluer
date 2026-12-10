@@ -36,7 +36,10 @@ for (const lang of ["nb", "nn"] as const) {
     await page.getByRole("button", { name: t["krysning.utfor"], exact: true }).click();
     await expect(resultat).toBeEnabled();
     await expect(oppsummering).toBeEnabled();
-    await resultat.click();
+    await expect(resultat).toHaveAttribute("aria-current", "page");
+    await expect(
+      page.getByRole("heading", { name: t["resultater.avkom"], exact: true }),
+    ).toBeVisible();
     // Reusing the two displayed parents is a deterministic second-generation path.
     const foreldre = page.getByRole("main").getByRole("button", {
       name: new RegExp(`^${t["resultater.velgNeste"]}:`),
@@ -46,6 +49,10 @@ for (const lang of ["nb", "nn"] as const) {
     await expect(krysning).toBeVisible();
     await krysning.click();
     await page.getByRole("button", { name: t["krysning.utfor"], exact: true }).click();
+    await expect(resultat).toHaveAttribute("aria-current", "page");
+    await expect(
+      page.getByRole("heading", { name: t["resultater.avkom"], exact: true }),
+    ).toBeVisible();
     await oppsummering.click();
     await expect(page.getByRole("table")).toBeVisible();
     await velg.click();

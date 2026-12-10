@@ -61,7 +61,6 @@ for (const lang of ["nb", "nn"]) {
       await expect(page.getByText(/Krysning 1/).first()).toBeVisible();
       await axe(page);
 
-      await trykk(page, "Resultater");
       await expect(page.getByRole("heading", { name: "Avkom" })).toBeVisible();
       await axe(page);
 

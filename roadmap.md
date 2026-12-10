@@ -1,4 +1,5 @@
 # Oppgaver
+- [x] Åpne Resultater automatisk etter krysning og test begge målformer
 - [x] Behold menyen uten nummerering, med Resultater og Oppsummering inaktive ved oppstart
 - [x] Flytt Krysning til foreldrevalget og resultatene, og skjul Legg til forelder etter to valg
 - [x] Høyrestill foreldreknappene og kontroller begge målformer

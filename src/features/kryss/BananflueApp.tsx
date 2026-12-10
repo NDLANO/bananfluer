@@ -105,6 +105,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
     setAlleKryss(ny);
     setAktiv(ny.length - 1);
     setNeste([]);
+    setSide("resultater");
     vis(t("melding.kryssFerdig", { nr: ny.length }), "ok");
   };
 
