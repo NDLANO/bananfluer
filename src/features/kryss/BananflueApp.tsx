@@ -70,6 +70,15 @@ export function BananflueApp({ lang }: { lang: Lang }) {
   const startTittel = useRef<HTMLHeadingElement>(null);
   const lisensKnapp = useRef<HTMLButtonElement>(null);
   const lisensPanelId = useId();
+  const meldingRef = useRef<HTMLDivElement>(null);
+  const fokuserMelding = useRef(false);
+
+  useEffect(() => {
+    if (melding && fokuserMelding.current) {
+      fokuserMelding.current = false;
+      meldingRef.current?.focus();
+    }
+  }, [melding]);
 
   useEffect(() => {
     if (bekreftÅpen) avbrytKnapp.current?.focus();
@@ -126,6 +135,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
     setAktiv(ny.length - 1);
     setNeste([]);
     setSide("resultater");
+    fokuserMelding.current = true;
     vis(t("melding.kryssFerdig", { nr: ny.length }), "ok");
   };
 
@@ -298,9 +308,11 @@ export function BananflueApp({ lang }: { lang: Lang }) {
         )}
         <div aria-live="polite">
           {melding && (
-            <Alert key={melding.id} variant={melding.type === "ok" ? "success" : "destructive"}>
-              <AlertDescription>{melding.tekst}</AlertDescription>
-            </Alert>
+            <div key={melding.id} ref={meldingRef} tabIndex={-1}>
+              <Alert variant={melding.type === "ok" ? "success" : "destructive"}>
+                <AlertDescription>{melding.tekst}</AlertDescription>
+              </Alert>
+            </div>
           )}
         </div>
 
