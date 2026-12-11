@@ -393,7 +393,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                     <h2 id="h-res-foreldre" className="font-display text-xl font-semibold">
                       {t("resultater.foreldreBrukt")}
                     </h2>
-                    <div className="flex flex-col gap-4">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       {gjeldende.foreldre.map((p, i) => {
                         const erHunn = p.kjonn === "Hunn";
                         const valgt = !erLåst && neste.includes(p);
