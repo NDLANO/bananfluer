@@ -43,11 +43,6 @@
   "velg.valgte": "Valgte foreldre",
   "velg.ingen": "Ingen foreldre valgt ennå.",
   "forelder.nr": "Forelder {nr}",
-  "krysning.tittel": "Krysning",
-  "krysning.start": "Start med å velge to P-foreldre på siden «Velg foreldre».",
-  "krysning.velgFraResultater": "Velg to foreldre, én hunn og én hann, på siden «Resultater».",
-  "krysning.klar": "Disse foreldrene er klare til krysning.",
-  "krysning.utfor": "Utfør krysning",
   "resultater.tittel": "Krysninger",
   "resultater.ingen": "Ingen krysninger ennå.",
   "resultater.velgKryss": "Velg krysning",
@@ -89,5 +84,11 @@
   "melding.tilbakestilt": "Alt er tilbakestilt.",
   "kreditering": "Tekst: Johan Vikan / NDLA. Fluebilder: BioRender. Lisens: CC BY-SA 4.0.",
   "kreditering.knapp": "Opphav og lisens",
-  "kreditering.illustrasjon": "Oppstartsillustrasjon: laget med KI i Lovable (OpenAI), CC BY-SA 4.0. Dekorativ illustrasjon, ikke en faglig framstilling av arvefordeling."
+  "kreditering.illustrasjon": "Oppstartsillustrasjon: laget med KI i Lovable (OpenAI), CC BY-SA 4.0. Dekorativ illustrasjon, ikke en faglig framstilling av arvefordeling.",
+  "feil.ikkeFunnet": "Siden finnes ikke",
+  "feil.ikkeFunnetForklaring": "Siden du prøver å åpne, finnes ikke eller er flyttet.",
+  "feil.tittel": "Siden kunne ikke lastes",
+  "feil.forklaring": "Noe gikk galt. Prøv igjen, eller gå tilbake til startsiden.",
+  "feil.provIgjen": "Prøv igjen",
+  "feil.start": "Gå til startsiden"
 }

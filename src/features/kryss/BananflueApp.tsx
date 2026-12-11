@@ -237,7 +237,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
             <h1
               ref={startTittel}
               tabIndex={-1}
-              className="font-display text-3xl font-bold sm:text-4xl"
+              className="break-words font-display text-3xl font-bold sm:text-4xl"
             >
               {t("app.tittel")}
             </h1>
@@ -257,6 +257,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
             {SIDER.map((s) => (
               <Button
                 key={s}
+                size="sm"
                 variant={s === side ? "default" : "ghost"}
                 aria-current={s === side ? "page" : undefined}
                 disabled={!kanÅpneSide(s, alleKryss.length)}
@@ -302,7 +303,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
         {side === "velg" && (
           <section className="flex flex-col gap-5" aria-labelledby="h-velg">
             <div>
-              <h2 id="h-velg" className="font-display text-2xl font-semibold">
+              <h2 id="h-velg" className="break-words font-display text-2xl font-semibold">
                 {t("velg.tittel")}
               </h2>
               <p className="text-muted-foreground">{t("velg.ingress")}</p>
@@ -334,7 +335,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                 <RadioGroup
                   value={kjonn}
                   onValueChange={(v) => setKjonn(v as Kjonn)}
-                  className="flex gap-6"
+                  className="flex flex-wrap gap-6"
                 >
                   {(["Hunn", "Hann"] as const).map((k) => (
                     <label key={k} className="flex min-h-6 cursor-pointer items-center gap-2">
@@ -345,7 +346,11 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                 </RadioGroup>
               </fieldset>
               <div className="flex flex-wrap justify-end gap-3 sm:ml-auto">
-                {pForeldre.length < 2 && <Button onClick={leggTil}>{t("velg.leggTil")}</Button>}
+                {pForeldre.length < 2 && (
+                  <Button size="sm" onClick={leggTil}>
+                    {t("velg.leggTil")}
+                  </Button>
+                )}
                 <Button variant="outline" onClick={tilbakestill}>
                   {t("velg.tilbakestill")}
                 </Button>
@@ -367,7 +372,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
 
         {side === "resultater" && (
           <section className="flex flex-col gap-5" aria-labelledby="h-res">
-            <h1 id="h-res" className="font-display text-2xl font-semibold">
+            <h1 id="h-res" className="break-words font-display text-2xl font-semibold">
               {t("resultater.tittel")}
             </h1>
             {!gjeldende ? (
@@ -518,7 +523,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
 
         {side === "oppsummering" && (
           <section className="flex flex-col gap-5" aria-labelledby="h-opp">
-            <h1 id="h-opp" className="font-display text-2xl font-semibold">
+            <h1 id="h-opp" className="break-words font-display text-2xl font-semibold">
               {t("oppsummering.tittel")}
             </h1>
             {alleKryss.length === 0 ? (
@@ -532,7 +537,12 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                   />
                   {t("oppsummering.ignorer")}
                 </label>
-                <div className="overflow-x-auto rounded-md border border-border bg-card">
+                <div
+                  role="region"
+                  aria-label={t("oppsummering.caption")}
+                  tabIndex={0}
+                  className="overflow-x-auto rounded-md border border-border bg-card"
+                >
                   <table className="w-full text-left text-sm">
                     <caption className="sr-only">{t("oppsummering.caption")}</caption>
                     <thead className="bg-muted">

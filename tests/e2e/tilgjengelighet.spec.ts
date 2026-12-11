@@ -1,5 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import nb from "../../src/i18n/nb.json" with { type: "json" };
+import nn from "../../src/i18n/nn.json" with { type: "json" };
 
 const eksterneKall: string[] = [];
 
@@ -45,25 +47,30 @@ for (const lang of ["nb", "nn"]) {
     await expect(page.locator("h1")).toBeVisible();
     await axe(page);
 
-    if (lang === "nb") {
-      await trykk(page, "Legg til forelder");
-      await expect(page.getByText("Forelder 1")).toBeVisible();
+    const t = lang === "nb" ? nb : nn;
+    {
+      await trykk(page, t["velg.leggTil"]);
+      await expect(page.getByText(t["forelder.nr"].replace("{nr}", "1"))).toBeVisible();
       // Bytt kjønn til hann med piltast i radiogruppen
-      await page.getByRole("radio", { name: /Hann/ }).focus();
+      await page.getByRole("radio", { name: t["kjonn.Hann"], exact: true }).focus();
       await page.keyboard.press("Space");
-      await expect(page.getByRole("radio", { name: /Hann/ })).toBeChecked();
-      await trykk(page, "Legg til forelder");
-      await expect(page.getByText("Forelder 2")).toBeVisible();
+      await expect(page.getByRole("radio", { name: t["kjonn.Hann"], exact: true })).toBeChecked();
+      await trykk(page, t["velg.leggTil"]);
+      await expect(page.getByText(t["forelder.nr"].replace("{nr}", "2"))).toBeVisible();
       await axe(page);
 
-      await trykk(page, "Krysning");
-      await expect(page.getByText(/Krysning 1/).first()).toBeVisible();
+      await trykk(page, t["nav.krysning"]);
+      await expect(
+        page.getByRole("heading", { name: t["resultater.tittel"], exact: true }),
+      ).toBeVisible();
       await axe(page);
 
-      await expect(page.getByRole("heading", { name: "Avkom" })).toBeVisible();
+      await expect(
+        page.getByRole("heading", { name: t["resultater.avkom"], exact: true }),
+      ).toBeVisible();
       await axe(page);
 
-      await trykk(page, "Oppsummering");
+      await trykk(page, t["nav.oppsummering"]);
       await expect(page.getByRole("table")).toBeVisible();
       await axe(page);
     }

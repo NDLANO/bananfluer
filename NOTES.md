@@ -1,11 +1,35 @@
 # Endringsnotat
 
+## Norske feilsider og kvalitetssjekk
+
+- Endelig npm run verify bestod (exit 0): 20 enhetstester, 24 nettlesertester med tastatur og axe, typekontroll, bygg og sikkerhetskontroll. Lint: 0 feil, 2 eksisterende advarsler i designsystemkopien. Ingen sårbarheter i 287 pakker.
+- Testens nye oppslag brukte først en Playwright-valgparameter som Testing Library ikke støtter. Den er fjernet; navn, forventet ny lasting og skjulte feildetaljer er uendret.
+- Også kontrollert ved 666 px (forhåndsvisningens bredde). Tabellrulling med piltast fungerer på begge målformer ved 320 px og 200 % tekst.
+- Klient-JavaScript i produksjonsbygget: cirka 134,8 kB gzip totalt, under veiledende grense på 200 kB. Ingen nye avhengigheter. Endringene er ikke publisert til NDLA.
+
+- Første samlede kontroll bestod: 18 enhetstester, 24 nettlesertester, typekontroll og bygg. Lint: 0 feil og 2 eksisterende advarsler. Ingen sårbarheter i 287 pakker.
+- Etterpå lagt til to tester av den faktiske feilgrensen: Prøv igjen laster ruten på nytt, og interne feildetaljer vises ikke. Begge består. Endelig samlet kontroll består.
+- Reservefeilsidens HTML er også prøvd i nettleseren som en simulert 500-respons på begge målformer, med fungerende retur. Ingen virkelig serverfeil er framprovosert.
+
+- Plan: oversett både manglende side, uventet feil og enkel reservefeilside til bokmål/nynorsk; behold målform ved retur.
+- Som elev vil jeg forstå feil og kunne bruke Resultater og Oppsummering på smal skjerm og med forstørret tekst.
+- Filer: rotvisning, feilside, språkfiler, eksisterende test for tilgjengelighet, nye feil-/visningstester og README. Fjern bekreftet ubrukte UI-malfiler og mobilhjelper; ikke rør designsystemkopien eller modellreglene.
+- Akseptanse: begge målformer, retur til start, tastatur og axe, 320 px uten siderulling, 200 % tekst uten skjult innhold; tabellen kan rulles vannrett lokalt.
+- Ingen nye avhengigheter, elevdata eller nettverkskall. Reservefeilsiden bruker enkel semantisk HTML uten JavaScript eller egen stil, slik at den også fungerer når appens stilfiler ikke kan lastes.
+- Visuell kontroll med Python Playwright består på begge målformer ved 320 px med normal og 200 % tekst, og ved 744 px med 200 % tekst. Feilside for ukjent adresse og retur beholder målform.
+- Første kontroll avdekket for bred kjønnslinje og overskrifter ved 200 % tekst. Kjønnsvalg kan nå brytes, overskrifter kan bryte lange ord, og eksisterende sm-knappvariant brukes til Legg til forelder og resultatmenyen. Ingen komponent er gitt ny skin eller egne stilverdier.
+- Testen for klipping skiller nå mellom faste kontrollhøyder og overskriftenes naturlige linjehøyde; en linjeboks som ikke klipper tekst er ikke en feil. Vannrett overflyt kontrolleres fortsatt for alle tekstelementer.
+- Fjernet 46 ubrukte UI-malfiler, ubrukt mobilhjelper og malenes utils. Feilhåndtering og designsystemets egne filer beholdes. Ingen avhengigheter er fjernet i denne skiven.
+- TODO(fagsjekk), TODO(nn-språkvask), menneskelig tastatur-/skjermlesertest og NDLA-drift står fortsatt åpne.
+
 ## Avklart prosjektbeskrivelse
+
 - Brukeren har fastsatt Biologi 2-målet KM6283, målgruppen (17-årige elever i Biologi 2), læremiddelansvarlig Thomas Bedin og endelig adresse https://statisk.ndla.no/simulering/bananfluer/.
 - Ingen begrensning på hvem som kan bygge inn appen. Dette er dokumentert, ikke en endring av driftsoppsett eller sikkerhetsheadere.
 - Bare prosjektbeskrivelse og oppgaveliste er endret; appen og publiseringen er urørt. Resterende tomme felt må fortsatt avklares.
 
 ## Venstremarg i artikkelrammen
+
 - Endelig npm run verify bestod (exit 0): 15 enhetstester, 14 nettlesertester med axe, typekontroll, bygg og sikkerhetskontroll. Lint: 0 feil og 8 eksisterende advarsler. Ingen sårbarheter i 287 pakker.
 - Endringen er ikke publisert. Manuell skjermlesertest, fagsjekk, nynorsk språkvask og endelig NDLA-godkjenning står fortsatt åpne.
 - Kontrollert i kjørende app på bokmål og nynorsk ved 744 og 320 px: innhold starter ved venstrekanten, og den samlede tabellen og Ignorer kjønn fungerer fortsatt. Ingen vannrett rulling på siden.
@@ -15,6 +39,7 @@
 - Faglig forankring er nå fastsatt av brukeren i PROSJEKT.md som KM6283. Appen støtter utforsking av arv, men dekker ikke alle årsaker til variasjon i populasjoner.
 
 ## Én samlet oppsummeringstabell
+
 - Før margjusteringen bestod npm run verify: 15 enhetstester og 14 nettlesertester, typekontroll, bygg og sikkerhetskontroll. Lint: 0 feil, 8 eksisterende advarsler.
 - Testens tallkontroll velger nå td-cellene eksplisitt fordi nettleseren også eksponerer radgruppeoverskriften som en celle. Alle forventede tall og summer er beholdt.
 - Første verify avdekket feil i testens oppslag: krysningens celle er en radgruppeoverskrift (scope=rowgroup), ikke fenotypens radoverskrift. Testen bruker nå denne cellen uten å endre forventet rekkefølge.
@@ -25,6 +50,7 @@
 - Akseptanse: én tabell gjennom tre krysninger, korrekt rekkefølge og totalsum per krysning på begge målformer. Kontroller også Ignorer kjønn, tastatur og axe med verify.
 
 ## Start på nytt
+
 - Kontrollert: npm run verify bestod med 14 enhetstester og 14 nettlesertester, inkludert advarsel, avbryt, bekreftet tømming, tastatur og axe på begge målformer. Lint: 0 feil og 8 eksisterende advarsler. Sikkerhetskontroll: ingen sårbarheter.
 - Nettleserkontroll ved 393 og 744 px: advarselen er synlig uten vannrett rulling. Escape bevarer krysset og returnerer fokus.
 - Stilgjennomgang: eksisterende Alert og Button uten overstyrt utseende; kun tokenbaserte avstander og strukturell plassering. Ingen nye avhengigheter. Advarselen er inne i appen og krever ikke tillatelse til nettleserdialog i iframe.
@@ -36,6 +62,7 @@
 - Akseptanse: avbryt bevarer kryss og valg; bekreftelse tømmer alle kryss og gjenoppretter standardvalg, illustrasjon og startside uten meny. Test begge målformer, tastatur og axe, og kjør verify.
 
 ## Resultater i NDLA-rammen
+
 - Bekreftet i nettleser på bokmål og nynorsk ved 640, 744, 768, 1047 og 1280 px: avkom står til høyre for foreldrene. Ved 639, 514 og 320 px stables områdene uten vannrett rulling. Valg med tastatur og inaktive valgte knapper er bevart.
 - Stilgjennomgang: kun eksisterende tokenbaserte avstander, bildestørrelser og strukturell kolonneplassering. Ingen nye farger eller endring av kortets skin. Kortinnhold kan brytes når teksten ellers ikke får plass.
 - npm run verify bestod med 14 enhetstester og 14 nettlesertester, inkludert axe, typekontroll, bygg og sikkerhetskontroll. Første kjøring fant ikke nettleseren; andre kjøring brukte CHROMIUM_PATH til den forhåndsinstallerte Chromium. Ingen nye pakker.
@@ -45,6 +72,7 @@
 - Endringene er ikke publisert til adressen NDLA bruker.
 
 ## Store venstrestilte foreldrebilder
+
 - `npm run verify` består: 14 enhetstester og 14 nettlesertester med axe, typekontroll, bygg og sikkerhetskontroll. Lint: 0 feil, 8 eksisterende advarsler.
 - Visuelt bekreftet på begge målformer ved 1280, 1047, 693 og 320 px: store venstrestilte bilder, foreldre over hverandre, avkom ved siden av når det er plass, tastaturvalg og inaktive valgte knapper uten vannrett rulling.
 - Stilgjennomgang: alle nye størrelser, avstander og breddefordelinger bruker tokenbaserte klasser; kortets utseende beholdes uten nye stilverdier.
@@ -53,6 +81,7 @@
 - Kontroll: begge målformer ved 1280, 1047, 693 og 320 px, tastaturvalg og hele verify.
 
 ## Høye og smale foreldrekort
+
 - `npm run verify` består: 14 enhetstester og 14 nettlesertester med axe, typekontroll, bygg og sikkerhetskontroll. Lint: 0 feil og 8 eksisterende advarsler.
 - Bekreftet på begge målformer ved 1280, 1047, 693 og 320 px: avkomsområdet er dobbelt så bredt som foreldreområdet fra sm-brytepunktet; kortene har bilde over teksten. Valg med tastatur og inaktive valgte knapper fungerer, uten vannrett rulling.
 - Stilgjennomgang: plassering bruker designsystemets tokenbaserte klasser; kortets indre avstander og utseende beholdes. Ingen nye farger, størrelsesverdier eller stilavvik.
@@ -60,6 +89,7 @@
 - Bare plassering og tokenbasert bildestørrelse endres. Valg, markering, knappetilstander og genetisk modell beholdes. Kontroller begge målformer ved 1280, 1047, 693 og 320 px og kjør verify.
 
 ## Kompakte foreldre i Resultater
+
 - `npm run verify` består etter begge endringene: 14 enhetstester, 14 nettlesertester med axe, typekontroll, produksjonsbygg og sikkerhetskontroll. Lint: 0 feil, 8 eksisterende advarsler. JavaScript: omtrent 136 kB gzip totalt; illustrasjonen er en separat bildefil.
 - Bekreftet visuelt på begge målformer ved 1280, 693 og 320 px: avkom til høyre når det er plass, kompakte foreldrekort, tastaturvalg med inaktive valgte knapper og ingen vannrett rulling.
 - Stilgjennomgang: alle nye størrelser, avstander og farger kommer fra designsystemets tokenbaserte klasser. Kortets utseende beholdes; CardHeader brukes til innhold med plassering uten å overstyre farger, typografi eller indre avstander.
@@ -68,6 +98,7 @@
 - Test: Begge målformer, 1280, 693 og 320 px, tastaturvalg, inaktive valgte knapper, ingen vannrett rulling og axe i eksisterende tester.
 
 ## Illustrasjon nederst ved oppstart
+
 - Illustrasjonen er laget med KI i Lovable (OpenAI), komprimert til 24,7 kB WebP og lastes fra appens eget opphav via en prosjektbundet asset-peker. Separat kreditering under © på begge målformer; bilde og tekst deler CC BY-SA 4.0.
 - Plassert i ledig rom over bunnstreken, som referanseprosjektet, uten å øke sidens høyde. Skjules etter første kryss og vises igjen etter tilbakestilling. Dekorativt bilde har tom alt-tekst og skjules for skjermlesere.
 - Bekreftet visuelt og lastet uten feil på begge målformer ved 1280, 693 og 320 px. Den nye testen feilet først fordi bildet manglet.
@@ -77,18 +108,21 @@
 - TODO(fagsjekk): Illustrasjonen er dekorativ, ikke en modell for arvefordeling. TODO(nn-språkvask) og menneskelig skjermlesertest gjenstår.
 
 ## Kompakt topp på resultatsidene
+
 - `npm run verify` består med 14 enhetstester og 14 nettlesertester med tilgjengelighetssjekk, typekontroll, produksjonsbygg og sikkerhetskontroll. Ingen nye stilverdier eller endring av genetisk modell.
 - Bekreftet i forhåndsvisningen på bokmål og nynorsk ved 1280, 517 og 320 px: Resultater og Oppsummering er uten appens hovedtittel og ingress, mens begge vises igjen på Velg foreldre. Ingen vannrett rulling.
 - Appens hovedtittel og ingress vises bare på Velg foreldre. Menyen beholdes på alle sider. Resultater og Oppsummering bruker egne overskrifter som hovedoverskrift; underoverskriftene beholder logisk rekkefølge uten endret utseende.
 - Testen feilet først fordi appens tittel fortsatt var synlig i Resultater. Nettlesertestene kontrollerer begge målformer, begge resultatsider og retur til Velg foreldre.
 
 ## Inaktiv knapp etter valg
+
 - `npm run verify` består med 14 enhetstester, 14 nettlesertester med tilgjengelighetssjekk, typekontroll, produksjonsbygg og sikkerhetskontroll.
 - Bekreftet i forhåndsvisningen på bokmål og nynorsk ved 1280, 830 og 320 px. Valgt foreldreknapp og avkomknapp blir inaktive; tekst og markering består, og motsatt kjønn kan fortsatt velges.
 - Også den valgte knappens handling blir utilgjengelig etter valg, for både foreldre og avkom og begge kjønn. Valgt tilstand, kortmarkering og tekst beholdes. Bruker designsystemets innebygde inaktive tilstand uten stilendringer.
 - Testen feilet først fordi valgt foreldreknapp fortsatt var aktiv. Nettlesertestene krever nå inaktive valgte knapper, også etter sidebytte, mens motsatt kjønn fortsatt kan velges.
 
 ## Kontroll av flere generasjoner
+
 - Testet alle fire egenskaper med ulike P-foreldre, og valgt faktiske avkom gjennom tre kryss på begge målformer. Kort, kjønnstall og tabellsummer stemmer, og tidligere kryss er bevart.
 - Én kjøring på bokmål ga 152, 135 og 143 avkom med henholdsvis 4, 8 og 4 fenotyper. Nynorsk ga 152, 141 og 149 avkom med 4, 8 og 2 fenotyper. Dette er tilfeldige eksempler, ikke faste forventninger.
 - Ny reproduserbar modelltest kontrollerer X-bundet øyefarge, dominant kropp/vinge i F1, fordeling i F2 med modellens kobling og rekombinasjon, og stabil recessiv fenotype i F3. Den genetiske modellen er ikke endret.
@@ -96,6 +130,7 @@
 - Dette er kontroll av den implementerte modellen, ikke faglig godkjenning av alle biologiske forenklinger. Fagsjekk, nynorsk-språkvask og menneskelig skjermlesertest står fortsatt åpne. Appen simulerer utvalgte foreldrepar, ikke fri utvikling av en hel bestand.
 
 ## Synlige valg til neste kryss
+
 - Valgte knapper bruker designsystemets default-variant og aria-pressed. Hele kortet markeres med temaets primary-token rundt kortet; kortets egen utforming er urørt. Tekstetikett angir valgt kjønn. Andre fluer av samme kjønn blir utilgjengelige, og når to er valgt blir alle øvrige valg utilgjengelige.
 - Kontrollerte foreldre og avkom med tastatur på bokmål og nynorsk ved 1280, 564 og 320 px: markeringene er synlige, motsatt kjønn kan velges, og ingen vannrett rulling. Nye tester kontrollerer også sidebytte, tømming etter kryss og axe.
 - Mål: Eleven skal se hvilken forelder eller hvilket kjønn i en avkomgruppe som er valgt, ikke bare antallet. Endrer resultatkort og oversettelser i BananflueApp og legger til nettlesertester.
@@ -103,16 +138,19 @@
 - Akseptanse: Bare valgte individer markeres; begge kjønn kan markeres i samme gruppe; markeringen består ved sidebytte og tømmes ved utført kryss. Kontroller foreldre, avkom, tastatur, begge målformer og axe.
 
 ## Direkte krysning
+
 - Kontrollert i forhåndsvisningen på bokmål og nynorsk etter første og andre krysning: ett trykk gir ett kryss og viser nyeste resultat. `npm run verify` består med typekontroll, 13 enhetstester, 8 nettlesertester med axe, produksjonsbygg og sikkerhetskontroll. Lint har 0 feil og 8 eksisterende advarsler.
 - Den lokale Krysning-knappen utfører nå krysningen og åpner Resultater direkte, både fra foreldrevalget og fra Resultater. Det overflødige mellomsteget er fjernet. Den genetiske modellen og knappenes utseende er uendret.
 - Regresjonstesten feilet først på begge målformer: ett trykk ga ingen resultatvelger. Testen krever nå ett kryss per trykk, nyeste kryss valgt og automatisk resultatvisning etter første og andre krysning, med tastatur.
 
 ## Automatisk resultatvisning
+
 - Etter en utført krysning åpnes Resultater automatisk, med det nyeste krysset valgt og statusmeldingen beholdt. Gjelder også senere generasjoner og begge målformer.
 - Nettlesertestene kontrollerer overgangen uten å trykke på Resultater.
 - Bekreftet i forhåndsvisningen etter første og andre kryss på begge målformer. `npm run verify` består med 14 enhetstester, 8 nettlesertester, typekontroll, produksjonsbygg og sikkerhetskontroll; lint har 0 feil og 8 eksisterende advarsler.
 
 ## Meny og lokal krysningsknapp
+
 - Nummereringen er droppet etter brukerens siste ønske. Menyen inneholder Velg foreldre, Resultater og Oppsummering. Bare Velg foreldre er aktiv ved oppstart og etter tilbakestilling.
 - Legg til forelder skjules etter to valg. Krysning vises ved siden av Tilbakestill når to foreldre er klare. Den åpner den eksisterende krysningsvisningen.
 - Ved valg av to foreldre i Resultater vises også en lokal Krysning-knapp, slik at flere generasjoner fortsatt kan utforskes. Resultater og Oppsummering åpnes etter første krysning.
@@ -121,11 +159,13 @@
 - Begge målformer er kontrollert i forhåndsvisningen gjennom to kryss og tilbakestilling, med ingen vannrett rulling ved 320 px. Lokal knapp og skjult Legg til forelder er kontrollert visuelt.
 
 ## Høyrestilte foreldreknapper
+
 - Knappene høyrestilles mot samme høyrekant som feltene. Kjønn står til venstre når skjermen har plass; på smal skjerm står knappene høyrestilt under kjønn.
 - Bruker tokenbasert avstand og strukturell plassering, uten å endre knappenes utseende eller funksjon.
 - Kontrollen består på begge målformer ved 1280, 808, 640 og 320 px: knapper og felt har samme høyrekant, ingen vannrett rulling, og begge knapper virker med tastatur. Visningen er også kontrollert visuelt ved 808 px.
 
 ## Formateringskontroll
+
 - Retter formateringen i appens egne filer uten å endre innhold, visning eller genetisk modell.
 - Innkopiert designsystem og bibliotekdokumentasjon unntas fra Prettier. Bare formateringsregelen i ESLint unntas for designsystemets kode; øvrige kodekontroller beholdes.
 - Dette retter kontrolloppsettet i appen, ikke formateringen i selve designsystemprosjektet. Ingen nye avhengigheter.
@@ -134,12 +174,14 @@
 - `npm run verify` består (exit 0): lint har 0 feil og 8 eksisterende advarsler, typekontroll består, 11 enhetstester og 6 nettlesertester består, produksjonsbygg består, og sikkerhetskontrollen finner ingen sårbarheter i 287 kontrollerte pakker. Designsystemets filer er urørt.
 
 ## Kompakt plassering av foreldreknapper
+
 - «Legg til forelder» og «Tilbakestill» ligger til høyre for kjønn når skjermen har plass. På smale skjermer ligger de under, uten endring av leserekkefølge eller funksjon.
 - Bare plassering er endret, med designsystemets tokenbaserte avstander. Ingen nye avhengigheter.
 - Nettleserkontroll består på bokmål og nynorsk ved 1280, 808, 640 og 320 px: knappene ligger ved siden av kjønn fra 640 px, ingen vannrett rulling, og begge knapper virker med tastatur. Byggkontrollen er grønn.
 - `npm run verify` stopper fortsatt i lint: 21 formateringsfeil (13 i designsystemet, 8 i øvrig kode) og 8 advarsler om automatisk oppdatering under utvikling. Resten av kjeden kjøres ikke. Disse filene er ikke endret i denne plassjusteringen.
 
 ## Streker og copyrightknapp
+
 - Samme innramming som Populasjonsgenetikk: primærfarget toppstrek og bunnstrek, med ©-knapp nederst til høyre.
 - Knappen åpner et kort med eksisterende opphav og lisens på bokmål og nynorsk. Escape lukker kortet og returnerer fokus til knappen.
 - NDLA-komponentene beholder eget utseende; plassering og streker bruker temaets tokenbaserte klasser. Ingen nye avhengigheter eller eksterne kall.
@@ -149,6 +191,7 @@
 - `npm run verify` stopper i lint på eksisterende formateringsfeil, blant annet i den skrivebeskyttede designsystemkopien. Disse filene er ikke endret; full verify er derfor ikke grønn. Resten av verify-kjeden ble ikke kjørt av denne kommandoen.
 
 ## Skive 1 – Bananflue-kryss portert fra johanrei78/bananflueweb
+
 Som elev vil jeg velge to P-foreldre, krysse dem, velge avkom til nye kryss og se fordelingen i en tabell.
 
 - Den genetiske modellen er overført uendret til `src/features/kryss/genetikk.ts`, med tester for letal AA, X-bundet arv, 20 % rekombinasjon og regelen om to foreldre av motsatt kjønn.
@@ -158,6 +201,7 @@ Som elev vil jeg velge to P-foreldre, krysse dem, velge avkom til nye kryss og s
 - Satoshi-fontene er selvhostet i `public/fonts/` og kopiert fra designsystem-prosjektet.
 
 ## Åpne punkter
+
 - TODO(nn-språkvask): all tekst i `src/i18n/nn.json`
 - TODO(fagsjekk): fagtekst og fenotypebeskrivelser
 - Lisens og opphav for fluebildene og Satoshi-fonten er ikke dokumentert, og kreditering vises ikke i appen.

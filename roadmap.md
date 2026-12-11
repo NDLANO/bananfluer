@@ -1,4 +1,9 @@
 # Oppgaver
+
+- [x] Norske feilsider på begge målformer og kontroll av retur
+- [x] Kontroller Resultater og Oppsummering ved 320 px og 200 % tekst
+- [x] Fjern ubrukte malfiler og revider README
+- [x] Kjør samlet prosjektkontroll for forbedringene
 - [x] Samle oppsummeringen i én tabell og kontrollere begge målformer
 - [x] Fjern unødvendig venstremarg i iframe-visningen
 - [x] Finn relevant kompetansemål i Biologi 2 fra Udir

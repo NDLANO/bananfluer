@@ -43,11 +43,6 @@
   "velg.valgte": "Valde foreldre",
   "velg.ingen": "Ingen foreldre er valde enno.",
   "forelder.nr": "Forelder {nr}",
-  "krysning.tittel": "Krysning",
-  "krysning.start": "Start med å velje to P-foreldre på sida «Vel foreldre».",
-  "krysning.velgFraResultater": "Vel to foreldre, éi hoe og éin hann, på sida «Resultat».",
-  "krysning.klar": "Desse foreldra er klare til krysning.",
-  "krysning.utfor": "Utfør krysning",
   "resultater.tittel": "Krysningar",
   "resultater.ingen": "Ingen krysningar enno.",
   "resultater.velgKryss": "Vel krysning",
@@ -89,5 +84,11 @@
   "melding.tilbakestilt": "Alt er tilbakestilt.",
   "kreditering": "Tekst: Johan Vikan / NDLA. Flugebilete: BioRender. Lisens: CC BY-SA 4.0.",
   "kreditering.knapp": "Opphav og lisens",
-  "kreditering.illustrasjon": "Oppstartsillustrasjon: laga med KI i Lovable (OpenAI), CC BY-SA 4.0. Dekorativ illustrasjon, ikkje ei fagleg framstilling av arvefordeling."
+  "kreditering.illustrasjon": "Oppstartsillustrasjon: laga med KI i Lovable (OpenAI), CC BY-SA 4.0. Dekorativ illustrasjon, ikkje ei fagleg framstilling av arvefordeling.",
+  "feil.ikkeFunnet": "Sida finst ikkje",
+  "feil.ikkeFunnetForklaring": "Sida du prøver å opne, finst ikkje eller er flytta.",
+  "feil.tittel": "Sida kunne ikkje lastast",
+  "feil.forklaring": "Noko gjekk gale. Prøv igjen, eller gå tilbake til startsida.",
+  "feil.provIgjen": "Prøv igjen",
+  "feil.start": "Gå til startsida"
 }

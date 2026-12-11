@@ -1,40 +1,75 @@
-# Welcome to your Lovable project
+# Bananfluer
 
-This project was built with [Lovable](https://lovable.dev).
+Et interaktivt læremiddel for elever på 17 år som tar Biologi 2. Elevene velger to bananfluer, krysser dem og undersøker hvordan antenner, øyefarge, kroppsfarge og vinger arves gjennom flere generasjoner.
 
-## Build with Lovable
+## Faglig forankring
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Biologi 2, læreplan BIO01-02, kompetansemål **KM6283**:
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+> gjøre rede for hvordan egenskaper arves, og utforske årsaker til genotypisk og fenotypisk variasjon i populasjoner
 
-## Development
+Kilde: https://www.udir.no/lk20/bio01-02/kompetansemaal-og-vurdering/kv539?lang=nob
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Appen støtter utforsking av arv og sammenligning av fenotyper. Den simulerer valgte foreldrepar, ikke fri utvikling av en hel bestand, og dekker ikke alle årsaker til variasjon i populasjoner.
+
+Ansvarlig hos NDLA: læremiddelansvarlig Thomas Bedin. Avklaringer for drift og innbygging står i `PROSJEKT.md`.
+
+## Kort lærerveiledning
+
+1. Be elevene velge foreldre med ulike egenskaper og forutsi avkommets fenotyper før de krysser.
+2. Sammenlign forventningen med antall hunner og hanner i Resultater. Diskuter dominante og recessive egenskaper og kjønnsbundet arv.
+3. Velg en hunn og en hann fra foreldre eller avkom til neste kryss. Valgte fluer markeres; flere valg av samme kjønn blir utilgjengelige.
+4. Gjenta og sammenlign generasjonene i Oppsummering. Alle krysninger står i én tabell, med eller uten kjønnstall.
+5. Diskuter hvorfor tilfeldige utvalg gir forskjellige tall, og hvilke biologiske forenklinger modellen gjør.
+
+Eldre krysninger kan åpnes, men er låst for nye foreldrevalg. «Start på nytt» ber om bekreftelse før hele simuleringen tømmes. Resultatene finnes bare i minnet og forsvinner ved ny lasting.
+
+Modellen er portert fra https://github.com/johanrei78/bananflueweb. Den bruker blant annet X-bundet øyefarge, letalt homozygot Aristapedia og 20 % rekombinasjon for koblede egenskaper. Koden bruker 135–165 levende avkom per kryss; originalens README oppgir et annet intervall. Modell og fagtekst må kvalitetssikres av en fagperson.
+
+## Målformer og innbygging
+
+- Bokmål: `?lang=nb`, eller uten språkparameter.
+- Nynorsk: `?lang=nn`.
+- Ukjent målform gir bokmål. Feilsidene beholder målform ved retur til start.
+- Endelig adresse: https://statisk.ndla.no/simulering/bananfluer/ (ikke bekreftet satt i drift).
+- Ingen begrensning på hvem som kan bygge inn appen. Endelige iframe-attributter og eventuell høydemelding er ikke avklart.
+- Innholdet har ingen ekstra venstremarg. Ved smal bredde stables foreldre og avkom; den brede oppsummeringstabellen rulles vannrett i sitt eget område, som kan fokuseres med tastatur.
+
+Appen har ingen innlogging eller serverlagring av elevsvar. Bilder og fonter skal lastes fra eget opphav. Ingen nye tjenester eller sporingsverktøy skal legges til uten NDLA-avklaring.
+
+## Kjøring og kontroller
+
+Dette prosjektet bruker React, TypeScript og TanStack Start med Vite og det lokalt tilknyttede NDLA-designsystemet. Det følger Lovables pålagte prosjektstruktur; overgang til NDLAs endelige statiske drift må kontrolleres separat, inkludert undermappe, ressursstier og sikkerhetsheadere. Ikke anta at Lovables publisering er en ferdig NDLA-leveranse.
+
+Avhengighetene håndteres med Bun og prosjektets Bun-låsefil:
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+bun install --frozen-lockfile
 npm run dev
+npm test -- --maxWorkers=2
+npm run test:e2e
+npm run verify
 ```
 
-## Built with
+`verify` kjører lint, plattformens typekontroll, enhetstester, Playwright med axe, produksjonsbygg og sikkerhetskontroll (`bun audit --omit=dev --audit-level=high`). I Lovable brukes `oj typecheck -b --noEmit`; dette verktøyet må være tilgjengelig for hele kontrollkjeden. Playwright kan bruke en eksisterende Chromium via `CHROMIUM_PATH`.
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+Testene dekker arvereglene, begge målformer, flere generasjoner, valgte og låste fluer, bekreftet omstart, norske feilsider, tastatur og axe. Visningskontrollene omfatter 320 og 744 px, normal tekst og 200 % tekst på start-, resultat- og oppsummeringssiden. De automatiserte testene erstatter ikke en menneskelig skjermlesertest.
 
 ## Lisenser og kreditering
 
-- Tekster: Johan Vikan / NDLA, CC BY-SA 4.0 (se `LICENSE-CONTENT.md`).
-- Fluebilder: BioRender (se `LICENSE-CONTENT.md`).
-- Kildekode: GPL-3.0 (se `LICENSE`).
-- Oppstartsillustrasjon «Fluer og arv»: laget med KI i Lovable (OpenAI), CC BY-SA 4.0. Dekorativ, ikke en faglig framstilling av arvefordeling. Vises i ledig plass nederst før første kryss, og krediteres under «Opphav og lisens».
+- Tekster: Johan Vikan / NDLA, CC BY-SA 4.0, se `LICENSE-CONTENT.md`.
+- Fluebilder: BioRender, se `LICENSE-CONTENT.md`. Rettigheter til videre distribusjon må være dokumentert før endelig leveranse.
+- Kildekode: GPL-3.0, se `LICENSE`.
+- Oppstartsillustrasjon «Fluer og arv»: laget med KI i Lovable (OpenAI), CC BY-SA 4.0. Dekorativ, ikke en faglig framstilling av arvefordeling.
+- Satoshi-fontene er selvhostet i `public/fonts/`; lisensdokumentasjon må avklares.
 
-## Testing
+Opphav og lisens vises under © i appen. Den tilknyttede designsystemkopien er leverandørkode og skal ikke endres lokalt.
 
-`npm run test:e2e` kjører Playwright + axe: hovedflyten med bare tastatur, axe på alle sider, ingen eksterne nettverkskall og ingen vannrett rulling i 320 px. I sandkassen: `CHROMIUM_PATH=/usr/bin/chromium npm run test:e2e`.
+## Før endelig leveranse
+
+- `TODO(fagsjekk)`: genetisk modell, biologiske forenklinger og fagtekst.
+- `TODO(nn-språkvask)`: nynorsk tekst, inkludert feilsider.
+- Menneskelig tastaturtest og stikkprøve med NVDA, VoiceOver eller ChromeVox.
+- Resterende avklaringer i `PROSJEKT.md`, dokumentasjon av tredjepartsrettigheter og kontroll av endelig NDLA-hosting.
+
+Se `NOTES.md` for kontrollresultater og `roadmap.md` for åpne oppgaver.
