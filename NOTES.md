@@ -185,6 +185,11 @@
 - Sikkerhetskontrollen bruker `bun audit --omit=dev --audit-level=high`, fordi prosjektets låsefil styres av Bun. Samme alvorlighetsgrense og utelatelse av utviklingspakker beholdes.
 - `npm run verify` består (exit 0): lint har 0 feil og 8 eksisterende advarsler, typekontroll består, 11 enhetstester og 6 nettlesertester består, produksjonsbygg består, og sikkerhetskontrollen finner ingen sårbarheter i 287 kontrollerte pakker. Designsystemets filer er urørt.
 
+## Hardt mellomrom i prosentvisning
+
+- Alle prosentceller i oppsummeringstabellen bruker hardt mellomrom mellom tall og prosenttegn, på begge målformer. Ingen stilverdier eller beregninger er endret.
+- Visningstesten kontrollerer tegnet ved 320 og 744 piksler og med 100 og 200 prosent tekststørrelse.
+
 ## Kompakt plassering av foreldreknapper
 
 - «Legg til forelder» og «Tilbakestill» ligger til høyre for kjønn når skjermen har plass. På smale skjermer ligger de under, uten endring av leserekkefølge eller funksjon.

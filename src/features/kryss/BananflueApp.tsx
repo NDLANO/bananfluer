@@ -227,7 +227,8 @@ export function BananflueApp({ lang }: { lang: Lang }) {
     </div>
   );
 
-  const prosent = (n: number, tot: number) => `${((n * 100) / tot).toFixed(1).replace(".", ",")} %`;
+  const prosent = (n: number, tot: number) =>
+    `${((n * 100) / tot).toFixed(1).replace(".", ",")}\u00a0%`;
   const gjeldende = alleKryss[aktiv];
   const erLåst = erKryssLåst(aktiv, alleKryss.length);
 

@@ -97,6 +97,10 @@ for (const lang of ["nb", "nn"] as const) {
         await page.getByRole("button", { name: t["nav.oppsummering"], exact: true }).click();
         await expect(page.getByRole("table")).toHaveCount(1);
         await expect(page.getByRole("table").locator("tbody")).toHaveCount(2);
+        const prosentceller = page.getByRole("table").getByRole("cell").filter({ hasText: "%" });
+        const prosenttekster = await prosentceller.allTextContents();
+        expect(prosenttekster.length).toBeGreaterThan(0);
+        for (const tekst of prosenttekster) expect(tekst).toMatch(/^\d+,\d\u00a0%$/);
         await kontrollerVisning(page);
         const region = page.getByRole("region", { name: t["oppsummering.caption"], exact: true });
         await region.focus();
