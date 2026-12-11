@@ -1,5 +1,17 @@
 # Endringsnotat
 
+## Plassering på resultatsiden
+
+- Endelig `npm run verify` består (exit 0): 20 enhetstester og 24 nettlesertester, inkludert plassering på begge målformer ved 320/744 px og 100/200 % tekst, tastatur og axe. Typekontroll, bygg og sikkerhetskontroll består; lint har 0 feil og 2 eksisterende advarsler i designsystemet.
+- Resultatsiden er også kontrollert visuelt i kjørende app ved 744 px: avkomstallet ved krysningknappen, valgstatus og Krysning under begge flueseksjonene, og tydelige kjønnssymboler. Første kontroll hadde avbrudd i sidelasting; senere full kontroll består. Ingen arveregler er endret, og endringene er ikke publisert.
+
+- Kjønnssymbolene bruker Mars/Venus fra det eksisterende ikonbiblioteket, med tydelig strek, tokenbasert størrelse og vanlig tekstfarge. Designsystemet har ingen egne kjønnssymboler. Tekstetiketter beholdes på foreldre, avkom og i kjønnsvalget.
+
+- Flytt avkomstallet rett etter krysningknappene på samme linje når det er plass, med naturlig linjebryting på smal skjerm.
+- Plasser «Valgt til neste kryss» og Krysning-knappen nedenfor både foreldre og avkom. Behold låsing, valg og arvelogikk uendret.
+- Kontroller plasseringen på begge målformer ved 320 og 744 px, med normal og 200 % tekst, og kjør samlet prosjektkontroll.
+- Bare eksisterende designsystemkomponenter og tokenbaserte layoutavstander brukes. Ingen nye avhengigheter eller stilavvik.
+
 ## Norske feilsider og kvalitetssjekk
 
 - Endelig npm run verify bestod (exit 0): 20 enhetstester, 24 nettlesertester med tastatur og axe, typekontroll, bygg og sikkerhetskontroll. Lint: 0 feil, 2 eksisterende advarsler i designsystemkopien. Ingen sårbarheter i 287 pakker.

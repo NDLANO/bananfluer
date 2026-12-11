@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { Copyright } from "lucide-react";
+import { Copyright, Mars, Venus } from "lucide-react";
 import {
   Alert,
   AlertDescription,
@@ -137,7 +137,10 @@ export function BananflueApp({ lang }: { lang: Lang }) {
     vis(t("melding.valgtNeste", { kjonn: t(`kjonn.${ind.kjonn}` as Key) }), "ok");
   };
 
-  const symbol = (k: Kjonn) => (k === "Hunn" ? "♀" : "♂");
+  const symbol = (k: Kjonn) => {
+    const Ikon = k === "Hunn" ? Venus : Mars;
+    return <Ikon aria-hidden="true" className="inline-block size-5 align-middle text-foreground" />;
+  };
 
   const Flue = ({ f, størrelse = "w-32" }: { f: Fenotype; størrelse?: string }) => (
     <img
@@ -379,19 +382,10 @@ export function BananflueApp({ lang }: { lang: Lang }) {
               <p>{t("resultater.ingen")}</p>
             ) : (
               <>
-                <Kryssvelger />
                 <div className="flex flex-wrap items-center gap-3">
+                  <Kryssvelger />
                   <p>{t("resultater.status", { nr: aktiv + 1, antall: gjeldende.avkom.length })}</p>
-                  {erLåst ? (
-                    <Badge variant="secondary">{t("resultater.last")}</Badge>
-                  ) : (
-                    <>
-                      <Badge variant="secondary">
-                        {t("resultater.valgtTilNeste", { antall: neste.length })}
-                      </Badge>
-                      {neste.length === 2 && <Button onClick={utfør}>{t("nav.krysning")}</Button>}
-                    </>
-                  )}
+                  {erLåst && <Badge variant="secondary">{t("resultater.last")}</Badge>}
                 </div>
                 <div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-5">
                   <section
@@ -456,10 +450,10 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                                   })}
                                 </p>
                                 <p className="text-sm text-muted-foreground">
-                                  <span aria-hidden="true">♂ </span>
+                                  {symbol("Hann")}{" "}
                                   {t("resultater.hanner", { antall: g.hanner.length })}
                                   {" · "}
-                                  <span aria-hidden="true">♀ </span>
+                                  {symbol("Hunn")}{" "}
                                   {t("resultater.hunner", { antall: g.hunner.length })}
                                 </p>
                                 {hunnValgt && (
@@ -516,6 +510,14 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                     </ul>
                   </section>
                 </div>
+                {!erLåst && (
+                  <div className="flex flex-wrap items-center gap-3">
+                    <Badge variant="secondary">
+                      {t("resultater.valgtTilNeste", { antall: neste.length })}
+                    </Badge>
+                    {neste.length === 2 && <Button onClick={utfør}>{t("nav.krysning")}</Button>}
+                  </div>
+                )}
               </>
             )}
           </section>

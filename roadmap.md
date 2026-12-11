@@ -1,5 +1,8 @@
 # Oppgaver
 
+- [x] Flytt avkomstall og krysningsvalg på Resultater og kontroller smal visning og 200 % tekst
+- [x] Gjør symbolene for hann og hunn tydeligere og kontroller visningen
+
 - [x] Norske feilsider på begge målformer og kontroll av retur
 - [x] Kontroller Resultater og Oppsummering ved 320 px og 200 % tekst
 - [x] Fjern ubrukte malfiler og revider README

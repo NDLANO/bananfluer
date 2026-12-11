@@ -64,6 +64,31 @@ for (const lang of ["nb", "nn"] as const) {
         await foreldre
           .getByRole("button", { name: new RegExp(`^${t["resultater.velgHann"]}:`) })
           .click();
+        const avkom = page.getByRole("region", { name: t["resultater.avkom"], exact: true });
+        const valgstatus = page.getByText(t["resultater.valgtTilNeste"].replace("{antall}", "2"), {
+          exact: true,
+        });
+        const kryssknapp = page.getByRole("button", { name: t["nav.krysning"], exact: true });
+        const foreldreBoks = await foreldre.boundingBox();
+        const avkomBoks = await avkom.boundingBox();
+        for (const element of [valgstatus, kryssknapp]) {
+          const boks = await element.boundingBox();
+          expect(boks!.y).toBeGreaterThanOrEqual(foreldreBoks!.y + foreldreBoks!.height);
+          expect(boks!.y).toBeGreaterThanOrEqual(avkomBoks!.y + avkomBoks!.height);
+        }
+        const velger = page.getByRole("group", { name: t["resultater.velgKryss"], exact: true });
+        const status = page.getByText(
+          new RegExp(
+            `^${t["resultater.status"].replace("{nr}", "1").replace("{antall}", "\\d+")}$`,
+          ),
+        );
+        expect(await velger.evaluate((el) => el.nextElementSibling?.tagName)).toBe("P");
+        await expect(status).toBeVisible();
+        if (width === 744 && scale === 1) {
+          const velgerBoks = await velger.boundingBox();
+          const statusBoks = await status.boundingBox();
+          expect(statusBoks!.x).toBeGreaterThanOrEqual(velgerBoks!.x + velgerBoks!.width);
+        }
         await page.getByRole("button", { name: t["nav.krysning"], exact: true }).click();
         await expect(
           page.getByRole("heading", { name: t["resultater.tittel"], exact: true }),
