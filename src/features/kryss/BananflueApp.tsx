@@ -388,11 +388,8 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                   <p>{t("resultater.status", { nr: aktiv + 1, antall: gjeldende.avkom.length })}</p>
                   {erLåst && <Badge variant="secondary">{t("resultater.last")}</Badge>}
                 </div>
-                <div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-5">
-                  <section
-                    className="flex min-w-0 flex-col gap-4 lg:col-span-2"
-                    aria-labelledby="h-res-foreldre"
-                  >
+                <div className="grid grid-cols-1 items-start gap-6">
+                  <section className="flex min-w-0 flex-col gap-4" aria-labelledby="h-res-foreldre">
                     <h2 id="h-res-foreldre" className="font-display text-xl font-semibold">
                       {t("resultater.foreldreBrukt")}
                     </h2>
@@ -422,14 +419,11 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                       })}
                     </div>
                   </section>
-                  <section
-                    className="flex min-w-0 flex-col gap-4 lg:col-span-3"
-                    aria-labelledby="h-res-avkom"
-                  >
+                  <section className="flex min-w-0 flex-col gap-4" aria-labelledby="h-res-avkom">
                     <h2 id="h-res-avkom" className="font-display text-xl font-semibold">
                       {t("resultater.avkom")}
                     </h2>
-                    <ul className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       {grupper(gjeldende.avkom).map((g) => {
                         const b = beskriv(g.fenotype);
                         const hunnValgt = !erLåst && g.hunner.some((ind) => neste.includes(ind));
