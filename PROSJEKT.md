@@ -6,12 +6,12 @@
 ```
 Prosjekt: Bananfluer
 Formål (én setning): Elevene krysser bananfluer og utforsker arv av fire egenskaper (portert fra johanrei78/bananflueweb).
-Fag og kompetansemål (LK20):
-Målgruppe:
-Ansvarlig hos NDLA (godkjenner avvik):
+Fag og kompetansemål (LK20): Biologi 2, BIO01-02, KM6283: «gjøre rede for hvordan egenskaper arves, og utforske årsaker til genotypisk og fenotypisk variasjon i populasjoner».
+Målgruppe: Elever på 17 år som tar faget Biologi 2.
+Ansvarlig hos NDLA (godkjenner avvik): Læremiddelansvarlig Thomas Bedin.
 
-Produksjons-URL og hosting:
-Tillatte innbyggere (frame-ancestors):
+Produksjons-URL og hosting: https://statisk.ndla.no/simulering/bananfluer/ – statisk hosting hos NDLA (endelig adresse, ikke bekreftet satt i drift).
+Tillatte innbyggere (frame-ancestors): Ingen begrensning på hvem som kan bygge inn appen.
 Innbygging hos NDLA (sandbox- og allow-attributter, høydemelding):
 Hvordan appen får målform (nb/nn):
 Unntak fra bokmål og nynorsk (hva og hvorfor):

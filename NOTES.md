@@ -1,5 +1,10 @@
 # Endringsnotat
 
+## Avklart prosjektbeskrivelse
+- Brukeren har fastsatt Biologi 2-målet KM6283, målgruppen (17-årige elever i Biologi 2), læremiddelansvarlig Thomas Bedin og endelig adresse https://statisk.ndla.no/simulering/bananfluer/.
+- Ingen begrensning på hvem som kan bygge inn appen. Dette er dokumentert, ikke en endring av driftsoppsett eller sikkerhetsheadere.
+- Bare prosjektbeskrivelse og oppgaveliste er endret; appen og publiseringen er urørt. Resterende tomme felt må fortsatt avklares.
+
 ## Venstremarg i artikkelrammen
 - Endelig npm run verify bestod (exit 0): 15 enhetstester, 14 nettlesertester med axe, typekontroll, bygg og sikkerhetskontroll. Lint: 0 feil og 8 eksisterende advarsler. Ingen sårbarheter i 287 pakker.
 - Endringen er ikke publisert. Manuell skjermlesertest, fagsjekk, nynorsk språkvask og endelig NDLA-godkjenning står fortsatt åpne.
@@ -7,7 +12,7 @@
 - Stilgjennomgang: kun fjernet ytre venstreavstand og automatisk sentrering; høyreavstanden bruker samme eksisterende token. Ingen overstyrte komponenter eller nye stilverdier.
 - Fjern automatisk sentrering og ytre venstreavstand. Behold avstand til høyrekanten og designsystemkomponentenes eget utseende.
 - Relevant kompetansemål fra Udir, Biologi 2 (BIO01-02): «gjøre rede for hvordan egenskaper arves, og utforske årsaker til genotypisk og fenotypisk variasjon i populasjoner». Kilde: https://www.udir.no/lk20/bio01-02/kompetansemaal-og-vurdering/kv539?lang=nob
-- Forslag til faglig forankring, ikke endelig fastsatt i PROSJEKT.md. Appen støtter utforsking av arv, men dekker ikke alle årsaker til variasjon i populasjoner.
+- Faglig forankring er nå fastsatt av brukeren i PROSJEKT.md som KM6283. Appen støtter utforsking av arv, men dekker ikke alle årsaker til variasjon i populasjoner.
 
 ## Én samlet oppsummeringstabell
 - Før margjusteringen bestod npm run verify: 15 enhetstester og 14 nettlesertester, typekontroll, bygg og sikkerhetskontroll. Lint: 0 feil, 8 eksisterende advarsler.

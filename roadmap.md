@@ -23,6 +23,7 @@
 - [x] Kontroller streker og copyrightknapp som i Populasjonsgenetikk
 - [x] Sett opp NDLA-designsystemet
 - [x] Bygg appen fra github.com/johanrei78/bananflueweb
-- [ ] Fyll ut PROSJEKT.md (venter på svar fra NDLA)
+- [x] Før inn KM6283, målgruppe, Thomas Bedin, endelig adresse og fri innbygging i PROSJEKT.md
+- [ ] Avklar resterende felt i PROSJEKT.md, blant annet iframe-attributter og høydemelding (venter på NDLA)
 - [x] Sett opp test:e2e og verify
 - [x] Kreditering i appen (samme opphav og lisens som prosjektet Populasjonsgenetikk)
