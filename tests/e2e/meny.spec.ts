@@ -53,6 +53,9 @@ for (const lang of ["nb", "nn"] as const) {
     await expect(tittel).toHaveCount(0);
     await expect(ingress).toHaveCount(0);
     await expect(
+      page.getByRole("heading", { name: t["resultater.tittel"], exact: true }),
+    ).toBeVisible();
+    await expect(
       page.getByRole("heading", { name: t["resultater.avkom"], exact: true }),
     ).toBeVisible();
     // Reusing the two displayed parents is a deterministic second-generation path.
