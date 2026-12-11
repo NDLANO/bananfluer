@@ -1,4 +1,7 @@
 # Oppgaver
+- [x] Samle oppsummeringen i én tabell og kontrollere begge målformer
+- [x] Fjern unødvendig venstremarg i iframe-visningen
+- [x] Finn relevant kompetansemål i Biologi 2 fra Udir
 - [x] Vis alle krysninger samtidig i Oppsummering uten krysningknapper
 - [x] Krediter BioRender som opphaver til fluebildene
 - [x] Skjul startmenyen og test bekreftet omstart på begge målformer

@@ -229,7 +229,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
   const erLåst = erKryssLåst(aktiv, alleKryss.length);
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-5xl flex-col gap-6 px-4 py-6 sm:px-6">
+    <div className="flex min-h-screen max-w-5xl flex-col gap-6 py-6 pr-4 sm:pr-6">
       <div aria-hidden="true" className="h-1 w-full shrink-0 bg-primary" />
       <header className="flex flex-col gap-4">
         {side === "velg" && (
@@ -532,78 +532,77 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                   />
                   {t("oppsummering.ignorer")}
                 </label>
-                <div className="flex flex-col gap-5">
-                  {alleKryss.map((k, i) => {
-                    const nr = i + 1;
-                    const tot = k.avkom.length;
-                    return (
-                      <section
-                        key={i}
-                        aria-labelledby={`h-opp-${nr}`}
-                        className="flex flex-col gap-2"
-                      >
-                        <h2 id={`h-opp-${nr}`} className="font-display text-base font-semibold">
-                          {t("resultater.status", { nr, antall: tot })}
-                        </h2>
-                        <div className="overflow-x-auto rounded-md border border-border bg-card">
-                          <table className="w-full text-left text-sm">
-                            <caption className="sr-only">
-                              {t("oppsummering.caption", { nr })}
-                            </caption>
-                            <thead className="bg-muted">
-                              <tr>
-                                {(ignorerKjonn
-                                  ? (["tabell.fenotype", "tabell.antall", "tabell.andel"] as const)
-                                  : ([
-                                      "tabell.fenotype",
-                                      "tabell.antall",
-                                      "tabell.andel",
-                                      "tabell.antallHanner",
-                                      "tabell.andelHanner",
-                                      "tabell.antallHunner",
-                                      "tabell.andelHunner",
-                                    ] as const)
-                                ).map((kol) => (
-                                  <th key={kol} scope="col" className="p-3 font-semibold">
-                                    {t(kol)}
-                                  </th>
-                                ))}
-                              </tr>
-                            </thead>
-                            <tbody>
-                              {grupper(k.avkom).map((g) => {
-                                const n = g.hanner.length + g.hunner.length;
-                                return (
-                                  <tr
-                                    key={bildekode(g.fenotype)}
-                                    className="border-t border-border"
+                <div className="overflow-x-auto rounded-md border border-border bg-card">
+                  <table className="w-full text-left text-sm">
+                    <caption className="sr-only">{t("oppsummering.caption")}</caption>
+                    <thead className="bg-muted">
+                      <tr>
+                        {(ignorerKjonn
+                          ? ([
+                              "tabell.krysning",
+                              "tabell.fenotype",
+                              "tabell.antall",
+                              "tabell.andel",
+                            ] as const)
+                          : ([
+                              "tabell.krysning",
+                              "tabell.fenotype",
+                              "tabell.antall",
+                              "tabell.andel",
+                              "tabell.antallHanner",
+                              "tabell.andelHanner",
+                              "tabell.antallHunner",
+                              "tabell.andelHunner",
+                            ] as const)
+                        ).map((kol) => (
+                          <th key={kol} scope="col" className="p-3 font-semibold">
+                            {t(kol)}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    {alleKryss.map((k, i) => {
+                      const tot = k.avkom.length;
+                      const fenotyper = grupper(k.avkom);
+                      return (
+                        <tbody key={i}>
+                          {fenotyper.map((g, rad) => {
+                            const n = g.hanner.length + g.hunner.length;
+                            return (
+                              <tr key={bildekode(g.fenotype)} className="border-t border-border">
+                                {rad === 0 && (
+                                  <th
+                                    scope="rowgroup"
+                                    rowSpan={fenotyper.length}
+                                    className="p-3 align-top font-semibold"
                                   >
-                                    <th scope="row" className="p-3 font-normal">
-                                      {beskriv(g.fenotype)}
-                                    </th>
-                                    <td className="p-3 tabular-nums">{n}</td>
-                                    <td className="p-3 tabular-nums">{prosent(n, tot)}</td>
-                                    {!ignorerKjonn && (
-                                      <>
-                                        <td className="p-3 tabular-nums">{g.hanner.length}</td>
-                                        <td className="p-3 tabular-nums">
-                                          {prosent(g.hanner.length, tot)}
-                                        </td>
-                                        <td className="p-3 tabular-nums">{g.hunner.length}</td>
-                                        <td className="p-3 tabular-nums">
-                                          {prosent(g.hunner.length, tot)}
-                                        </td>
-                                      </>
-                                    )}
-                                  </tr>
-                                );
-                              })}
-                            </tbody>
-                          </table>
-                        </div>
-                      </section>
-                    );
-                  })}
+                                    {t("resultater.status", { nr: i + 1, antall: tot })}
+                                  </th>
+                                )}
+                                <th scope="row" className="p-3 font-normal">
+                                  {beskriv(g.fenotype)}
+                                </th>
+                                <td className="p-3 tabular-nums">{n}</td>
+                                <td className="p-3 tabular-nums">{prosent(n, tot)}</td>
+                                {!ignorerKjonn && (
+                                  <>
+                                    <td className="p-3 tabular-nums">{g.hanner.length}</td>
+                                    <td className="p-3 tabular-nums">
+                                      {prosent(g.hanner.length, tot)}
+                                    </td>
+                                    <td className="p-3 tabular-nums">{g.hunner.length}</td>
+                                    <td className="p-3 tabular-nums">
+                                      {prosent(g.hunner.length, tot)}
+                                    </td>
+                                  </>
+                                )}
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      );
+                    })}
+                  </table>
                 </div>
               </>
             )}

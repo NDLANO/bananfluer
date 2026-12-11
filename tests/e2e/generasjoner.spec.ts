@@ -58,22 +58,21 @@ for (const lang of ["nb", "nn"] as const) {
       }
       await nav.getByRole("button", { name: t["nav.oppsummering"], exact: true }).click();
       await expect(velger).toHaveCount(0);
-      const tabeller = page.getByRole("table");
-      await expect(tabeller).toHaveCount(generasjon);
+      const tabell = page.getByRole("table");
+      await expect(tabell).toHaveCount(1);
+      await expect(tabell).toHaveAccessibleName(t["oppsummering.caption"]);
+      const krysninger = tabell.locator("tbody");
+      await expect(krysninger).toHaveCount(generasjon);
       for (let nr = 1; nr <= generasjon; nr++) {
-        await expect(tabeller.nth(nr - 1)).toHaveAccessibleName(
-          t["oppsummering.caption"].replace("{nr}", String(nr)),
+        await expect(krysninger.nth(nr - 1).locator('th[scope="rowgroup"]')).toContainText(
+          t["resultater.kryss"].replace("{nr}", String(nr)),
         );
       }
-      const rader = page
-        .getByRole("table", {
-          name: t["oppsummering.caption"].replace("{nr}", String(generasjon)),
-        })
-        .getByRole("row");
-      await expect(rader).toHaveCount(antall.length + 1);
+      const rader = krysninger.nth(generasjon - 1).getByRole("row");
+      await expect(rader).toHaveCount(antall.length);
       let tabellSum = 0;
       for (const rad of await rader.all()) {
-        const celler = rad.getByRole("cell");
+        const celler = rad.locator("td");
         if (await celler.count()) {
           const tall = await celler.allTextContents();
           expect(Number(tall[0])).toBe(Number(tall[2]) + Number(tall[4]));
@@ -81,6 +80,15 @@ for (const lang of ["nb", "nn"] as const) {
         }
       }
       expect(tabellSum).toBe(sum);
+      const ignorer = page.getByRole("checkbox", { name: t["oppsummering.ignorer"] });
+      await ignorer.focus();
+      await page.keyboard.press("Space");
+      await expect(tabell.getByRole("columnheader")).toHaveCount(4);
+      await expect(krysninger).toHaveCount(generasjon);
+      const totaler = await rader.locator("td").allTextContents();
+      expect(totaler.reduce((sum, tall, i) => sum + (i % 2 === 0 ? Number(tall) : 0), 0)).toBe(sum);
+      await page.keyboard.press("Space");
+      await expect(tabell.getByRole("columnheader")).toHaveCount(8);
       await nav.getByRole("button", { name: t["nav.resultater"], exact: true }).click();
       if (generasjon < 3) {
         // Velg normalantenne-avkom, én hunn og én hann, fra den faktiske generasjonen.

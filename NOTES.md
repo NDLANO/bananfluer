@@ -1,5 +1,24 @@
 # Endringsnotat
 
+## Venstremarg i artikkelrammen
+- Endelig npm run verify bestod (exit 0): 15 enhetstester, 14 nettlesertester med axe, typekontroll, bygg og sikkerhetskontroll. Lint: 0 feil og 8 eksisterende advarsler. Ingen sårbarheter i 287 pakker.
+- Endringen er ikke publisert. Manuell skjermlesertest, fagsjekk, nynorsk språkvask og endelig NDLA-godkjenning står fortsatt åpne.
+- Kontrollert i kjørende app på bokmål og nynorsk ved 744 og 320 px: innhold starter ved venstrekanten, og den samlede tabellen og Ignorer kjønn fungerer fortsatt. Ingen vannrett rulling på siden.
+- Stilgjennomgang: kun fjernet ytre venstreavstand og automatisk sentrering; høyreavstanden bruker samme eksisterende token. Ingen overstyrte komponenter eller nye stilverdier.
+- Fjern automatisk sentrering og ytre venstreavstand. Behold avstand til høyrekanten og designsystemkomponentenes eget utseende.
+- Relevant kompetansemål fra Udir, Biologi 2 (BIO01-02): «gjøre rede for hvordan egenskaper arves, og utforske årsaker til genotypisk og fenotypisk variasjon i populasjoner». Kilde: https://www.udir.no/lk20/bio01-02/kompetansemaal-og-vurdering/kv539?lang=nob
+- Forslag til faglig forankring, ikke endelig fastsatt i PROSJEKT.md. Appen støtter utforsking av arv, men dekker ikke alle årsaker til variasjon i populasjoner.
+
+## Én samlet oppsummeringstabell
+- Før margjusteringen bestod npm run verify: 15 enhetstester og 14 nettlesertester, typekontroll, bygg og sikkerhetskontroll. Lint: 0 feil, 8 eksisterende advarsler.
+- Testens tallkontroll velger nå td-cellene eksplisitt fordi nettleseren også eksponerer radgruppeoverskriften som en celle. Alle forventede tall og summer er beholdt.
+- Første verify avdekket feil i testens oppslag: krysningens celle er en radgruppeoverskrift (scope=rowgroup), ikke fenotypens radoverskrift. Testen bruker nå denne cellen uten å endre forventet rekkefølge.
+- Visuelt kontrollert ved 744 px på begge målformer: én tabell, tre krysninger, felles overskrifter. Også kontrollert ved 320 px uten vannrett rulling på siden. Ignorer kjønn beholder alle krysninger.
+- Stilgjennomgang: gjenbruk av tabellens eksisterende tokenbaserte avstander, farger og typografi; kun strukturell vertikal justering. Ingen egne stilverdier eller endring av designsystemkomponenter.
+- Liten visningsrettelse: samle alle krysninger i én tabell med én kolonneoverskrift og krysningene i rekkefølge. Behold alle fenotyper, antall, andeler og valget Ignorer kjønn.
+- Endrer BananflueApp, begge språkfiler og eksisterende nettlesertester. Ingen endring i arvelogikk, data, nettverkskall eller avhengigheter.
+- Akseptanse: én tabell gjennom tre krysninger, korrekt rekkefølge og totalsum per krysning på begge målformer. Kontroller også Ignorer kjønn, tastatur og axe med verify.
+
 ## Start på nytt
 - Kontrollert: npm run verify bestod med 14 enhetstester og 14 nettlesertester, inkludert advarsel, avbryt, bekreftet tømming, tastatur og axe på begge målformer. Lint: 0 feil og 8 eksisterende advarsler. Sikkerhetskontroll: ingen sårbarheter.
 - Nettleserkontroll ved 393 og 744 px: advarselen er synlig uten vannrett rulling. Escape bevarer krysset og returnerer fokus.
