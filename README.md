@@ -30,7 +30,8 @@ npm run dev
 
 ## Lisenser og kreditering
 
-- Tekster og fluebilder: Johan Vikan / NDLA, CC BY-SA 4.0 (se `LICENSE-CONTENT.md`).
+- Tekster: Johan Vikan / NDLA, CC BY-SA 4.0 (se `LICENSE-CONTENT.md`).
+- Fluebilder: BioRender (se `LICENSE-CONTENT.md`).
 - Kildekode: GPL-3.0 (se `LICENSE`).
 - Oppstartsillustrasjon «Fluer og arv»: laget med KI i Lovable (OpenAI), CC BY-SA 4.0. Dekorativ, ikke en faglig framstilling av arvefordeling. Vises i ledig plass nederst før første kryss, og krediteres under «Opphav og lisens».
 

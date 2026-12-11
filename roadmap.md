@@ -1,4 +1,6 @@
 # Oppgaver
+- [x] Vis alle krysninger samtidig i Oppsummering uten krysningknapper
+- [x] Krediter BioRender som opphaver til fluebildene
 - [x] Skjul startmenyen og test bekreftet omstart på begge målformer
 - [x] Tilpass resultatvisningen til NDLA-rammen og test begge målformer
 - [x] Kontroller innbyggingen på ed.test.ndla.no/preview/42636/nb

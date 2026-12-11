@@ -521,12 +521,10 @@ export function BananflueApp({ lang }: { lang: Lang }) {
             <h1 id="h-opp" className="font-display text-2xl font-semibold">
               {t("oppsummering.tittel")}
             </h1>
-            {!gjeldende ? (
+            {alleKryss.length === 0 ? (
               <p>{t("resultater.ingen")}</p>
             ) : (
               <>
-                <Kryssvelger />
-                <p>{t("resultater.status", { nr: aktiv + 1, antall: gjeldende.avkom.length })}</p>
                 <label className="flex min-h-6 cursor-pointer items-center gap-2">
                   <Checkbox
                     checked={ignorerKjonn}
@@ -534,59 +532,78 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                   />
                   {t("oppsummering.ignorer")}
                 </label>
-                <div className="overflow-x-auto rounded-md border border-border bg-card">
-                  <table className="w-full text-left text-sm">
-                    <caption className="p-3 text-left font-display font-semibold">
-                      {t("oppsummering.caption", { nr: aktiv + 1 })}
-                    </caption>
-                    <thead className="bg-muted">
-                      <tr>
-                        {(ignorerKjonn
-                          ? (["tabell.fenotype", "tabell.antall", "tabell.andel"] as const)
-                          : ([
-                              "tabell.fenotype",
-                              "tabell.antall",
-                              "tabell.andel",
-                              "tabell.antallHanner",
-                              "tabell.andelHanner",
-                              "tabell.antallHunner",
-                              "tabell.andelHunner",
-                            ] as const)
-                        ).map((k) => (
-                          <th key={k} scope="col" className="p-3 font-semibold">
-                            {t(k)}
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {grupper(gjeldende.avkom).map((g) => {
-                        const tot = gjeldende.avkom.length;
-                        const n = g.hanner.length + g.hunner.length;
-                        return (
-                          <tr key={bildekode(g.fenotype)} className="border-t border-border">
-                            <th scope="row" className="p-3 font-normal">
-                              {beskriv(g.fenotype)}
-                            </th>
-                            <td className="p-3 tabular-nums">{n}</td>
-                            <td className="p-3 tabular-nums">{prosent(n, tot)}</td>
-                            {!ignorerKjonn && (
-                              <>
-                                <td className="p-3 tabular-nums">{g.hanner.length}</td>
-                                <td className="p-3 tabular-nums">
-                                  {prosent(g.hanner.length, tot)}
-                                </td>
-                                <td className="p-3 tabular-nums">{g.hunner.length}</td>
-                                <td className="p-3 tabular-nums">
-                                  {prosent(g.hunner.length, tot)}
-                                </td>
-                              </>
-                            )}
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
+                <div className="flex flex-col gap-5">
+                  {alleKryss.map((k, i) => {
+                    const nr = i + 1;
+                    const tot = k.avkom.length;
+                    return (
+                      <section
+                        key={i}
+                        aria-labelledby={`h-opp-${nr}`}
+                        className="flex flex-col gap-2"
+                      >
+                        <h2 id={`h-opp-${nr}`} className="font-display text-base font-semibold">
+                          {t("resultater.status", { nr, antall: tot })}
+                        </h2>
+                        <div className="overflow-x-auto rounded-md border border-border bg-card">
+                          <table className="w-full text-left text-sm">
+                            <caption className="sr-only">
+                              {t("oppsummering.caption", { nr })}
+                            </caption>
+                            <thead className="bg-muted">
+                              <tr>
+                                {(ignorerKjonn
+                                  ? (["tabell.fenotype", "tabell.antall", "tabell.andel"] as const)
+                                  : ([
+                                      "tabell.fenotype",
+                                      "tabell.antall",
+                                      "tabell.andel",
+                                      "tabell.antallHanner",
+                                      "tabell.andelHanner",
+                                      "tabell.antallHunner",
+                                      "tabell.andelHunner",
+                                    ] as const)
+                                ).map((kol) => (
+                                  <th key={kol} scope="col" className="p-3 font-semibold">
+                                    {t(kol)}
+                                  </th>
+                                ))}
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {grupper(k.avkom).map((g) => {
+                                const n = g.hanner.length + g.hunner.length;
+                                return (
+                                  <tr
+                                    key={bildekode(g.fenotype)}
+                                    className="border-t border-border"
+                                  >
+                                    <th scope="row" className="p-3 font-normal">
+                                      {beskriv(g.fenotype)}
+                                    </th>
+                                    <td className="p-3 tabular-nums">{n}</td>
+                                    <td className="p-3 tabular-nums">{prosent(n, tot)}</td>
+                                    {!ignorerKjonn && (
+                                      <>
+                                        <td className="p-3 tabular-nums">{g.hanner.length}</td>
+                                        <td className="p-3 tabular-nums">
+                                          {prosent(g.hanner.length, tot)}
+                                        </td>
+                                        <td className="p-3 tabular-nums">{g.hunner.length}</td>
+                                        <td className="p-3 tabular-nums">
+                                          {prosent(g.hunner.length, tot)}
+                                        </td>
+                                      </>
+                                    )}
+                                  </tr>
+                                );
+                              })}
+                            </tbody>
+                          </table>
+                        </div>
+                      </section>
+                    );
+                  })}
                 </div>
               </>
             )}

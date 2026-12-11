@@ -57,7 +57,19 @@ for (const lang of ["nb", "nn"] as const) {
         expect(antall.some((tekst) => tekst.includes(t["beskr.oye.Hvit"]))).toBe(true);
       }
       await nav.getByRole("button", { name: t["nav.oppsummering"], exact: true }).click();
-      const rader = page.getByRole("table").getByRole("row");
+      await expect(velger).toHaveCount(0);
+      const tabeller = page.getByRole("table");
+      await expect(tabeller).toHaveCount(generasjon);
+      for (let nr = 1; nr <= generasjon; nr++) {
+        await expect(tabeller.nth(nr - 1)).toHaveAccessibleName(
+          t["oppsummering.caption"].replace("{nr}", String(nr)),
+        );
+      }
+      const rader = page
+        .getByRole("table", {
+          name: t["oppsummering.caption"].replace("{nr}", String(generasjon)),
+        })
+        .getByRole("row");
       await expect(rader).toHaveCount(antall.length + 1);
       let tabellSum = 0;
       for (const rad of await rader.all()) {

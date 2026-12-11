@@ -15,6 +15,7 @@ for (const lang of ["nb", "nn"]) {
     const panelId = await button.getAttribute("aria-controls");
     const panel = page.locator(`[id="${panelId}"]`);
     await expect(panel).toContainText("Johan Vikan / NDLA");
+    await expect(panel).toContainText("BioRender");
     await expect(panel).toContainText("CC BY-SA 4.0");
     await expect(panel).toBeInViewport();
     await page.waitForFunction(() => document.getAnimations().length === 0);
