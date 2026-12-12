@@ -59,7 +59,6 @@
   "resultater.velgHannLabel": "Vel hann: {beskrivelse}",
   "resultater.valgtIndivid": "{kjonn} valt til neste krysning",
   "resultater.valgtTilNeste": "Valt til neste krysning: {antall} av 2",
-  "resultater.last": "Ferdig krysning – låst",
   "oppsummering.tittel": "Resultat – oppsummering",
   "oppsummering.ignorer": "Ignorer kjønn (vis berre totalar)",
   "oppsummering.caption": "Fenotypefordeling for alle krysningar",

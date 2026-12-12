@@ -109,32 +109,27 @@ for (const lang of ["nb", "nn"] as const) {
         await hann.click();
       }
     }
-    // Eldre resultater skal fortsatt finnes og kunne åpnes, men være låst.
+    // Fluer fra en tidligere krysning kan velges til en ny krysning.
     const velger = page.getByRole("group", { name: t["resultater.velgKryss"], exact: true });
     await velger
       .getByRole("button", { name: t["resultater.kryss"].replace("{nr}", "1"), exact: true })
       .click();
-    await expect(page.getByRole("listitem")).toHaveCount(4);
-    await expect(page.getByText(t["resultater.last"], { exact: true })).toBeVisible();
-    const valgknapper = page.getByRole("button", {
-      name: new RegExp(`^(${t["resultater.velgHunn"]}:|${t["resultater.velgHann"]}:)`),
-    });
-    const antallKnapper = await valgknapper.count();
-    expect(antallKnapper).toBeGreaterThan(0);
-    for (const knapp of await valgknapper.all()) {
-      await expect(knapp).toBeDisabled();
-    }
-    await expect(page.getByRole("button", { name: t["nav.krysning"], exact: true })).toHaveCount(0);
-
-    // Den nyeste krysningen (krysning 3) skal fortsatt være åpen for nye valg.
-    await velger
-      .getByRole("button", { name: t["resultater.kryss"].replace("{nr}", "3"), exact: true })
+    const avkom = page.getByRole("region", { name: t["resultater.avkom"], exact: true });
+    await avkom
+      .getByRole("button", { name: new RegExp(`^${t["resultater.velgHunn"]}:`), disabled: false })
+      .first()
       .click();
-    await expect(page.getByText(t["resultater.last"], { exact: true })).toHaveCount(0);
-    const foreldreSeksjon = page.getByRole("region", {
-      name: t["resultater.foreldreBrukt"],
-      exact: true,
-    });
-    await expect(foreldreSeksjon.getByRole("button").first()).toBeEnabled();
+    await avkom
+      .getByRole("button", { name: new RegExp(`^${t["resultater.velgHann"]}:`), disabled: false })
+      .first()
+      .click();
+    await page.getByRole("button", { name: t["nav.krysning"], exact: true }).click();
+    await expect(velger.getByRole("button")).toHaveCount(4);
+    await expect(
+      velger.getByRole("button", {
+        name: t["resultater.kryss"].replace("{nr}", "4"),
+        exact: true,
+      }),
+    ).toHaveAttribute("aria-pressed", "true");
   });
 }
