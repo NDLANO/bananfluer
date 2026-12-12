@@ -394,6 +394,12 @@ export function BananflueApp({ lang }: { lang: Lang }) {
             ) : (
               <>
                 <div className="flex flex-wrap items-center gap-3">
+                  <Badge variant="secondary">
+                    {t("resultater.valgtTilNeste", { antall: neste.length })}
+                  </Badge>
+                  {neste.length === 2 && <Button onClick={utfør}>{t("nav.krysning")}</Button>}
+                </div>
+                <div className="flex flex-wrap items-center gap-3">
                   <Kryssvelger />
                   <p>{t("resultater.status", { nr: aktiv + 1, antall: gjeldende.avkom.length })}</p>
                 </div>
@@ -510,14 +516,6 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                     </ul>
                   </section>
                 </div>
-                {
-                  <div className="flex flex-wrap items-center gap-3">
-                    <Badge variant="secondary">
-                      {t("resultater.valgtTilNeste", { antall: neste.length })}
-                    </Badge>
-                    {neste.length === 2 && <Button onClick={utfør}>{t("nav.krysning")}</Button>}
-                  </div>
-                }
               </>
             )}
           </section>

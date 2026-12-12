@@ -73,8 +73,8 @@ for (const lang of ["nb", "nn"] as const) {
         const avkomBoks = await avkom.boundingBox();
         for (const element of [valgstatus, kryssknapp]) {
           const boks = await element.boundingBox();
-          expect(boks!.y).toBeGreaterThanOrEqual(foreldreBoks!.y + foreldreBoks!.height);
-          expect(boks!.y).toBeGreaterThanOrEqual(avkomBoks!.y + avkomBoks!.height);
+          expect(boks!.y + boks!.height).toBeLessThanOrEqual(foreldreBoks!.y);
+          expect(boks!.y + boks!.height).toBeLessThanOrEqual(avkomBoks!.y);
         }
         const velger = page.getByRole("group", { name: t["resultater.velgKryss"], exact: true });
         const status = page.getByText(
