@@ -190,28 +190,28 @@ export function BananflueApp({ lang }: { lang: Lang }) {
     const Heading = side === "velg" ? "h4" : "h3";
     return (
       <div className={valgt ? "h-full rounded-lg ring-2 ring-primary" : "h-full"}>
-        <Card className="h-full">
+        <Card className="@container h-full">
           {kompakt ? (
             /* Heading comes first in reading order; the grid still shows the image on the left. */
-            <CardHeader className="grid grid-cols-[auto_minmax(0,1fr)] content-start items-start gap-x-3 gap-y-2">
-              <Heading className="col-start-2 row-start-1 font-display text-base font-semibold">
+            <CardHeader className="grid grid-cols-1 content-start @xs:grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-2">
+              <Heading className="@xs:col-start-2 @xs:row-start-1 font-display text-base font-semibold">
                 {t("forelder.nr", { nr })} <span aria-hidden="true">{symbol(ind.kjonn)}</span>
                 <span className="sr-only">({t(`kjonn.${ind.kjonn}` as Key)})</span>
               </Heading>
-              <div className="col-start-1 row-span-4 row-start-1 self-center">
+              <div className="@xs:col-start-1 @xs:row-span-4 @xs:row-start-1 @xs:self-center">
                 <Flue f={f} størrelse="w-20 sm:w-32" beskrevet />
               </div>
-              <p aria-hidden="true" className="col-start-2 text-sm text-muted-foreground">
+              <p aria-hidden="true" className="@xs:col-start-2 text-sm text-muted-foreground">
                 {beskriv(f)}
               </p>
               {valgt && (
-                <div className="col-start-2">
+                <div className="@xs:col-start-2">
                   <Badge variant="success">
                     {t("resultater.valgtIndivid", { kjonn: t(`kjonn.${ind.kjonn}` as Key) })}
                   </Badge>
                 </div>
               )}
-              {children && <div className="col-start-2">{children}</div>}
+              {children && <div className="@xs:col-start-2">{children}</div>}
             </CardHeader>
           ) : (
             <CardContent className="flex flex-col items-center gap-3 p-5 text-center">
