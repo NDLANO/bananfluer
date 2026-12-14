@@ -61,8 +61,6 @@
   "resultater.valgtTilNeste": "Valt til neste krysning: {antall} av 2",
   "oppsummering.tittel": "Oppsummering av resultat",
   "oppsummering.ignorer": "Ignorer kjønn (vis berre totalar)",
-  "oppsummering.caption": "Fenotypefordeling for alle krysningar",
-  "tabell.krysning": "Krysning",
   "tabell.fenotype": "Fenotype",
   "tabell.antall": "Tal",
   "tabell.andel": "Del",

@@ -69,17 +69,15 @@ for (const lang of ["nb", "nn"] as const) {
       }
       await nav.getByRole("button", { name: t["nav.oppsummering"], exact: true }).click();
       await expect(velger).toHaveCount(0);
-      const tabell = page.getByRole("table");
-      await expect(tabell).toHaveCount(1);
-      await expect(tabell).toHaveAccessibleName(t["oppsummering.caption"]);
-      const krysninger = tabell.locator("tbody");
+      const krysninger = page.getByRole("table");
       await expect(krysninger).toHaveCount(generasjon);
       for (let nr = 1; nr <= generasjon; nr++) {
-        await expect(krysninger.nth(nr - 1).locator('th[scope="rowgroup"]')).toContainText(
-          t["resultater.kryss"].replace("{nr}", String(nr)),
+        await expect(krysninger.nth(nr - 1)).toHaveAccessibleName(
+          new RegExp(`^${t["resultater.kryss"].replace("{nr}", String(nr))}:`),
         );
       }
-      const rader = krysninger.nth(generasjon - 1).getByRole("row");
+      const tabell = krysninger.nth(generasjon - 1);
+      const rader = tabell.locator("tbody").getByRole("row");
       await expect(rader).toHaveCount(antall.length);
       let tabellSum = 0;
       for (const rad of await rader.all()) {
@@ -94,12 +92,12 @@ for (const lang of ["nb", "nn"] as const) {
       const ignorer = page.getByRole("checkbox", { name: t["oppsummering.ignorer"] });
       await ignorer.focus();
       await page.keyboard.press("Space");
-      await expect(tabell.getByRole("columnheader")).toHaveCount(4);
+      await expect(tabell.getByRole("columnheader")).toHaveCount(3);
       await expect(krysninger).toHaveCount(generasjon);
       const totaler = await rader.locator("td.tabular-nums").allTextContents();
       expect(totaler.reduce((sum, tall, i) => sum + (i % 2 === 0 ? Number(tall) : 0), 0)).toBe(sum);
       await page.keyboard.press("Space");
-      await expect(tabell.getByRole("columnheader")).toHaveCount(8);
+      await expect(tabell.getByRole("columnheader")).toHaveCount(7);
       await nav.getByRole("button", { name: t["nav.resultater"], exact: true }).click();
       if (generasjon < 3) {
         // Velg normalantenne-avkom, én hunn og én hann, fra den faktiske generasjonen.

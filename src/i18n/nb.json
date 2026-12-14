@@ -61,8 +61,6 @@
   "resultater.valgtTilNeste": "Valgt til neste kryss: {antall} av 2",
   "oppsummering.tittel": "Oppsummering av resultater",
   "oppsummering.ignorer": "Ignorer kjønn (vis bare totaler)",
-  "oppsummering.caption": "Fenotypefordeling for alle krysninger",
-  "tabell.krysning": "Krysning",
   "tabell.fenotype": "Fenotype",
   "tabell.antall": "Antall",
   "tabell.andel": "Andel",

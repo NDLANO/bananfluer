@@ -87,7 +87,7 @@ for (const lang of ["nb", "nn"] as const) {
     ).toHaveAttribute("aria-pressed", "true");
     await oppsummering.click();
     await expect(kryssvelger).toHaveCount(0);
-    await expect(page.getByRole("table")).toHaveCount(1);
+    await expect(page.getByRole("table")).toHaveCount(2);
     await expect(illustrasjon).toHaveCount(0);
     await expect(tittel).toHaveCount(0);
     await expect(ingress).toHaveCount(0);
@@ -106,7 +106,7 @@ for (const lang of ["nb", "nn"] as const) {
     expect(tilgjengelighet.violations).toEqual([]);
     await page.keyboard.press("Enter");
     await expect(start).toBeFocused();
-    await expect(page.getByRole("table")).toHaveCount(1);
+    await expect(page.getByRole("table")).toHaveCount(2);
     await resultat.click();
     await expect(kryssvelger.getByRole("button")).toHaveCount(2);
     await foreldre.first().click();

@@ -109,19 +109,20 @@ for (const lang of ["nb", "nn"] as const) {
         ).toBeVisible();
         await kontrollerVisning(page);
         await page.getByRole("button", { name: t["nav.oppsummering"], exact: true }).click();
-        await expect(page.getByRole("table")).toHaveCount(1);
-        await expect(page.getByRole("table").locator("tbody")).toHaveCount(2);
-        const prosentceller = page.getByRole("table").getByRole("cell").filter({ hasText: "%" });
+        await expect(page.getByRole("table")).toHaveCount(2);
+        const prosentceller = page.getByRole("cell").filter({ hasText: "%" });
         const prosenttekster = await prosentceller.allTextContents();
         expect(prosenttekster.length).toBeGreaterThan(0);
         for (const tekst of prosenttekster) expect(tekst).toMatch(/^\d+,\d\u00a0%$/);
         await kontrollerVisning(page);
-        const region = page.getByRole("region", { name: t["oppsummering.caption"], exact: true });
+        const region = page.getByRole("region", {
+          name: new RegExp(`^${t["resultater.kryss"].replace("{nr}", "1")}`),
+        });
         await region.focus();
         await expect(region).toBeFocused();
         await page.keyboard.press("End");
         await page.getByRole("checkbox", { name: t["oppsummering.ignorer"], exact: true }).check();
-        await expect(page.getByRole("table").getByRole("columnheader")).toHaveCount(4);
+        await expect(page.getByRole("table").first().getByRole("columnheader")).toHaveCount(3);
         await kontrollerVisning(page);
       });
     }
