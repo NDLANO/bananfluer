@@ -72,9 +72,10 @@ export function BananflueApp({ lang }: { lang: Lang }) {
   const lisensPanelId = useId();
   const meldingRef = useRef<HTMLDivElement>(null);
   const valgstatusRef = useRef<HTMLDivElement>(null);
+  const startKryssKnapp = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    if (neste.length === 2) valgstatusRef.current?.focus();
+    if (neste.length === 2) (valgstatusRef.current ?? startKryssKnapp.current)?.focus();
   }, [neste.length]);
 
   useEffect(() => {
@@ -396,14 +397,9 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                   {t("velg.tilbakestill")}
                 </Button>
                 {neste.length === 2 && (
-                  <>
-                    <div ref={valgstatusRef} tabIndex={-1}>
-                      <Badge variant="secondary">
-                        {t("resultater.valgtTilNeste", { antall: neste.length })}
-                      </Badge>
-                    </div>
-                    <Button onClick={utfør}>{t("nav.krysning")}</Button>
-                  </>
+                  <Button ref={startKryssKnapp} onClick={utfør}>
+                    {t("nav.krysning")}
+                  </Button>
                 )}
               </div>
             </div>
@@ -450,7 +446,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                     <h2 id="h-res-foreldre" className="font-display text-xl font-semibold">
                       {t("resultater.foreldreBrukt")}
                     </h2>
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-4 px-1 sm:grid-cols-2">
                       {gjeldende.foreldre.map((p, i) => {
                         const erHunn = p.kjonn === "Hunn";
                         const valgt = neste.includes(p);
@@ -480,7 +476,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                     <h2 id="h-res-avkom" className="font-display text-xl font-semibold">
                       {t("resultater.avkom")}
                     </h2>
-                    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <ul className="grid grid-cols-1 gap-4 px-1 sm:grid-cols-2">
                       {grupper(gjeldende.avkom).map((g) => {
                         const b = beskriv(g.fenotype);
                         const hunnValgt = g.hunner.some((ind) => neste.includes(ind));

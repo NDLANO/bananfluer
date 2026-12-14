@@ -39,8 +39,8 @@ for (const lang of ["nb", "nn"] as const) {
     const knapp = screen.getByRole("button", { name: navn });
     expect(knapp).toHaveTextContent(navn);
     const status = oversett(lang, "resultater.valgtTilNeste", { antall: 2 });
-    expect(screen.getByText(status, { exact: true }).parentElement).toHaveFocus();
-    expect(knapp).not.toHaveFocus();
+    expect(screen.queryByText(status, { exact: true })).toBeNull();
+    expect(knapp).toHaveFocus();
     fireEvent.click(knapp);
 
     const foreldre = screen.getByRole("region", {

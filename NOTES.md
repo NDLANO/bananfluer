@@ -1,5 +1,13 @@
 # Endringsnotat
 
+## Valgstatus bare på Resultater og synlig kortkant
+
+- Fjern valgstatusen fra «Velg foreldre». Etter to foreldrevalg får «Gjennomfør krysning» fokus som før. På Resultater får valgstatusen fortsatt fokus, med knappen rett etter i Tab-rekkefølgen.
+- Gjenskapt klipping ved 744 px: foreldrekortet starter på x=0 og valgmarkeringen stikker 2 px utenfor. Gi foreldrenes og avkommets kortlister plass med designsystemets tokenbaserte `px-1`; øvrig innhold beholder venstrekanten. Ingen endring i kortenes utseende eller designsystemet, ingen egne stilverdier.
+- Oppdatert tester til å kreve fravær av valgstatus på startsiden og bevart fokusflyt på Resultater. De to enhetstestene feilet før rettelsen, som forventet.
+- Kontroll i kjørende app består på begge målformer ved 1280, 744 og 320 px: ingen valgstatus på startsiden, knappen får fokus der, status får fokus på Resultater med Tab til knappen, og valgkantene på foreldre og avkom ligger innenfor rammen. Skjermbilde ved 744 px bekrefter hele venstrekanten.
+- `npm run verify` består (exit 0): 25 enhetstester, 24 nettlesertester (inkludert 200 % tekst), typekontroll, produksjonsbygg og sikkerhetskontroll uten sårbarheter. Lint har 0 feil og 2 eksisterende advarsler i designsystemet. Manuell skjermlesertest gjenstår; ikke publisert.
+
 ## Fokus på valgstatus når begge foreldrene er klare
 
 - Fokus flyttes til «Valgt til neste kryss: 2 av 2», ikke til «Gjennomfør krysning». På startsiden vises den samme valgstatusen når begge foreldrene er valgt; i Resultater brukes den eksisterende teksten.

@@ -1,5 +1,9 @@
 # Oppgaver
 
+- [x] Fjern valgstatus fra startsiden, behold fokus på resultatsidens valgstatus
+- [x] Kontroller og rett klipping av valgmarkeringen på foreldre og avkom i iframe
+- [x] Kjør samlet kvalitetskontroll for rettelsene
+
 - [x] Flytt avkomstall og krysningsvalg på Resultater og kontroller smal visning og 200 % tekst
 - [x] Gjør symbolene for hann og hunn tydeligere og kontroller visningen
 

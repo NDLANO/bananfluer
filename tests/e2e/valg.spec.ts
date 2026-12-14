@@ -21,8 +21,7 @@ for (const lang of ["nb", "nn"] as const) {
       const valgstatus = page
         .getByText(t["resultater.valgtTilNeste"].replace("{antall}", "2"), { exact: true })
         .locator("..");
-      await expect(valgstatus).toBeFocused();
-      await page.keyboard.press("Tab");
+      await expect(valgstatus).toHaveCount(0);
       await expect(kryss).toBeFocused();
       await kryss.click();
       await expect(
