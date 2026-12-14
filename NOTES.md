@@ -1,5 +1,13 @@
 # Endringsnotat
 
+## Fokus på valgstatus når begge foreldrene er klare
+
+- Fokus flyttes til «Valgt til neste kryss: 2 av 2», ikke til «Gjennomfør krysning». På startsiden vises den samme valgstatusen når begge foreldrene er valgt; i Resultater brukes den eksisterende teksten.
+- Valgstatusen kan fokuseres programmatisk uten å bli et ekstra Tab-stopp. Neste Tab går til «Gjennomfør krysning». Ingen ekstra live-region, nye stilverdier, avhengigheter eller endring i arvelogikk.
+- Oppdaterte fokuskrav i enhets- og nettlesertestene på begge målformer, både ved første krysning og ved valg fra foreldre og avkom. Enhetstesten feilet med gammel oppførsel før rettelsen.
+- Kontroll i kjørende app består på bokmål og nynorsk ved 1280 og 320 px: fokus går til valgstatusen etter andre valg, neste Tab går til knappen, og Enter gjennomfører første og andre krysning. Designsystemets utseende beholdes uten nye stilverdier eller avvik.
+- Manuell skjermlesertest gjenstår. Samlet kontrollresultat føres inn etter kjøring.
+
 ## Gjeldende valg i nedtrekksmenyer
 
 - Alle fire egenskapsmenyene har en tilgjengelig beskrivelse, «Valgt: …» / «Valt: …», som følger gjeldende verdi og bruker samme oversettelse som alternativet i menyen.

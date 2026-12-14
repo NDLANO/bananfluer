@@ -71,10 +71,10 @@ export function BananflueApp({ lang }: { lang: Lang }) {
   const lisensKnapp = useRef<HTMLButtonElement>(null);
   const lisensPanelId = useId();
   const meldingRef = useRef<HTMLDivElement>(null);
-  const kryssKnapp = useRef<HTMLButtonElement>(null);
+  const valgstatusRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (neste.length === 2) kryssKnapp.current?.focus();
+    if (neste.length === 2) valgstatusRef.current?.focus();
   }, [neste.length]);
 
   useEffect(() => {
@@ -396,9 +396,14 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                   {t("velg.tilbakestill")}
                 </Button>
                 {neste.length === 2 && (
-                  <Button ref={kryssKnapp} onClick={utfør}>
-                    {t("nav.krysning")}
-                  </Button>
+                  <>
+                    <div ref={valgstatusRef} tabIndex={-1}>
+                      <Badge variant="secondary">
+                        {t("resultater.valgtTilNeste", { antall: neste.length })}
+                      </Badge>
+                    </div>
+                    <Button onClick={utfør}>{t("nav.krysning")}</Button>
+                  </>
                 )}
               </div>
             </div>
@@ -427,14 +432,12 @@ export function BananflueApp({ lang }: { lang: Lang }) {
             ) : (
               <>
                 <div className="flex flex-wrap items-center gap-3">
-                  <Badge variant="secondary">
-                    {t("resultater.valgtTilNeste", { antall: neste.length })}
-                  </Badge>
-                  {neste.length === 2 && (
-                    <Button ref={kryssKnapp} onClick={utfør}>
-                      {t("nav.krysning")}
-                    </Button>
-                  )}
+                  <div ref={valgstatusRef} tabIndex={-1}>
+                    <Badge variant="secondary">
+                      {t("resultater.valgtTilNeste", { antall: neste.length })}
+                    </Badge>
+                  </div>
+                  {neste.length === 2 && <Button onClick={utfør}>{t("nav.krysning")}</Button>}
                 </div>
                 <div className="flex flex-wrap items-center gap-3">
                   <Kryssvelger />

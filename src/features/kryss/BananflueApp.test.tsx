@@ -28,7 +28,7 @@ for (const lang of ["nb", "nn"] as const) {
     ).toHaveAccessibleDescription(`${lang === "nb" ? "Valgt" : "Valt"}: Normale.`);
   });
 
-  it(`flytter fokus til Gjennomfør krysning etter to foreldrevalg (${lang})`, () => {
+  it(`flytter fokus til valgstatus etter to foreldrevalg (${lang})`, () => {
     render(<BananflueApp lang={lang} />);
     const navn = "Gjennomfør krysning";
     const leggTil = screen.getByRole("button", { name: oversett(lang, "velg.leggTil") });
@@ -38,7 +38,9 @@ for (const lang of ["nb", "nn"] as const) {
     fireEvent.click(leggTil);
     const knapp = screen.getByRole("button", { name: navn });
     expect(knapp).toHaveTextContent(navn);
-    expect(knapp).toHaveFocus();
+    const status = oversett(lang, "resultater.valgtTilNeste", { antall: 2 });
+    expect(screen.getByText(status, { exact: true }).parentElement).toHaveFocus();
+    expect(knapp).not.toHaveFocus();
     fireEvent.click(knapp);
 
     const foreldre = screen.getByRole("region", {
@@ -55,7 +57,8 @@ for (const lang of ["nb", "nn"] as const) {
         name: new RegExp(`^${oversett(lang, "resultater.velgHann")}:`),
       }),
     );
-    expect(screen.getByRole("button", { name: navn })).toHaveFocus();
+    expect(screen.getByText(status, { exact: true }).parentElement).toHaveFocus();
+    expect(screen.getByRole("button", { name: navn })).not.toHaveFocus();
   });
 
   it(`melder foreldrenummer med bare ett opplesningssignal (${lang})`, () => {
