@@ -306,3 +306,7 @@ Som elev vil jeg velge to P-foreldre, krysse dem, velge avkom til nye kryss og s
 - PROSJEKT.md er nesten tom: formål, LK20-mål, ansvarlig, hosting og lisens mangler.
 - `test:e2e` (Playwright + axe) og `verify` er ikke satt opp ennå.
 - Manuell tastaturtest og skjermlesertest er ikke gjort.
+
+## Mangler i designsystemet: dialog
+
+Det vedlagte NDLA-designsystemet har ingen dialogkomponent (den eldre pakken `@ndla/primitives` hadde en). Lisensdialogen («Opphav og lisens») bruker derfor nettleserens egen `<dialog>` med farger, kantlinje, radius og knapper fra designsystemet. Det samme gjelder Betongblanding. Bakgrunnen bak dialogen er ikke definert i designsystemet. Forslag til eierne av designsystemet: legg til en tilgjengelig dialogkomponent (modal, fokushåndtering, Escape, fokusretur og dempet bakgrunn).
