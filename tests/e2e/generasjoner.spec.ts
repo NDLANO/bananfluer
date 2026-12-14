@@ -83,7 +83,7 @@ for (const lang of ["nb", "nn"] as const) {
       await expect(rader).toHaveCount(antall.length);
       let tabellSum = 0;
       for (const rad of await rader.all()) {
-        const celler = rad.locator("td");
+        const celler = rad.locator("td.tabular-nums");
         if (await celler.count()) {
           const tall = await celler.allTextContents();
           expect(Number(tall[0])).toBe(Number(tall[2]) + Number(tall[4]));
@@ -96,7 +96,7 @@ for (const lang of ["nb", "nn"] as const) {
       await page.keyboard.press("Space");
       await expect(tabell.getByRole("columnheader")).toHaveCount(4);
       await expect(krysninger).toHaveCount(generasjon);
-      const totaler = await rader.locator("td").allTextContents();
+      const totaler = await rader.locator("td.tabular-nums").allTextContents();
       expect(totaler.reduce((sum, tall, i) => sum + (i % 2 === 0 ? Number(tall) : 0), 0)).toBe(sum);
       await page.keyboard.press("Space");
       await expect(tabell.getByRole("columnheader")).toHaveCount(8);

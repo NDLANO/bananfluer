@@ -652,9 +652,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                                     {t("resultater.status", { nr: i + 1, antall: tot })}
                                   </th>
                                 )}
-                                <th scope="row" className="p-3 font-normal">
-                                  {beskriv(g.fenotype)}
-                                </th>
+                                <td className="p-3">{beskriv(g.fenotype)}</td>
                                 <td className="p-3 tabular-nums">{n}</td>
                                 <td className="p-3 tabular-nums">{prosent(n, tot)}</td>
                                 {!ignorerKjonn && (
