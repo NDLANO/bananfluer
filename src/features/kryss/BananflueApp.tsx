@@ -350,7 +350,6 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                   <select
                     id={felt.id}
                     value={valg[felt.key]}
-                    aria-describedby={`${felt.id}-valgt`}
                     onChange={(e) => setValg({ ...valg, [felt.key]: e.target.value })}
                     className="h-11 rounded-md border border-input bg-card px-3 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
@@ -360,11 +359,6 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                       </option>
                     ))}
                   </select>
-                  <span id={`${felt.id}-valgt`} hidden>
-                    {t("felt.valgt", {
-                      verdi: t(`valg.${felt.key}.${valg[felt.key]}` as Key),
-                    })}
-                  </span>
                 </div>
               ))}
             </div>

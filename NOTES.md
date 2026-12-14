@@ -1,5 +1,12 @@
 # Endringsnotat
 
+## Fjern ekstra opplesning av valgt menyalternativ
+
+- Brukeren bekrefter at menyens egen opplesning nå formidler valgt alternativ, men at den ekstra «Valgt: …»-beskrivelsen gjentar samme tekst til slutt. Fjern bare den ekstra beskrivelsen og de to ubrukte oversettelsene. Behold feltetikett, synlig alternativtekst og standard HTML-menyens valgte tilstand.
+- Oppdaterte testen til å kreve ingen ekstra tilgjengelig beskrivelse og korrekt valgt alternativ før endring, etter endring og etter tilbakestilling på begge målformer. Testen feilet før rettelsen fordi den ekstra beskrivelsen fortsatt var til stede. Testkravet er endret for å følge brukerens nye krav, ikke for å skjule en feil.
+- Ingen endring av utseende, fokus, arvelogikk eller designsystem. Kontroll i kjørende app består for alle fire menyer på begge målformer: valgt alternativ er bevart, ekstra tilgjengelig beskrivelse er borte, og piltaster og tilbakestilling fungerer.
+- `npm run verify` består (exit 0): 25 enhetstester, 24 nettlesertester, typekontroll, produksjonsbygg og sikkerhetskontroll uten sårbarheter. Lint har 0 feil og 2 eksisterende advarsler i designsystemet. Nøyaktig opplesning må prøves med brukerens skjermleser; ikke publisert.
+
 ## Mer luft til venstre i grønne statusmerker
 
 - Behold designsystemets avrundede hjørner og øvrige utseende. Juster bare venstre innvendige avstand i de grønne merkene på foreldre og avkom fra tokenklassen `px-3` til `pl-4`; høyre avstand er uendret. Det lilla valgstatusmerket er uendret.
