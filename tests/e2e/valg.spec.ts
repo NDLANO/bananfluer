@@ -25,11 +25,13 @@ for (const lang of ["nb", "nn"] as const) {
       await expect(kryss).toBeFocused();
       await kryss.click();
       await expect(
-        page.getByRole("heading", { name: t["resultater.avkom"], exact: true }),
+        page.getByRole("heading", { name: t["resultater.avkom"].split("{nr}")[0] }),
       ).toBeVisible();
       const seksjon = page.getByRole("region", {
-        name: kilde === "foreldre" ? t["resultater.foreldreBrukt"] : t["resultater.avkom"],
-        exact: true,
+        name:
+          kilde === "foreldre"
+            ? t["resultater.foreldreBrukt"].split("{nr}")[0]
+            : t["resultater.avkom"].split("{nr}")[0],
       });
       const hunn = seksjon
         .getByRole("button", { name: new RegExp(`^${t["resultater.velgHunn"]}:`) })

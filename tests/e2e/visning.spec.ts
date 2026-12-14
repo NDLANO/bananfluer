@@ -70,8 +70,7 @@ for (const lang of ["nb", "nn"] as const) {
         ).toBeVisible();
         await kontrollerVisning(page);
         const foreldre = page.getByRole("region", {
-          name: t["resultater.foreldreBrukt"],
-          exact: true,
+          name: t["resultater.foreldreBrukt"].split("{nr}")[0],
         });
         await foreldre
           .getByRole("button", { name: new RegExp(`^${t["resultater.velgHunn"]}:`) })
@@ -79,7 +78,7 @@ for (const lang of ["nb", "nn"] as const) {
         await foreldre
           .getByRole("button", { name: new RegExp(`^${t["resultater.velgHann"]}:`) })
           .click();
-        const avkom = page.getByRole("region", { name: t["resultater.avkom"], exact: true });
+        const avkom = page.getByRole("region", { name: t["resultater.avkom"].split("{nr}")[0] });
         const valgstatusTekst = t["resultater.valgtTilNeste"].replace("{antall}", "2");
         const valgstatus = page.getByText(valgstatusTekst);
         const kryssknapp = page.getByRole("button", { name: t["nav.krysning"], exact: true });

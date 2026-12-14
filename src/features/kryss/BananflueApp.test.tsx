@@ -62,7 +62,7 @@ for (const lang of ["nb", "nn"] as const) {
     fireEvent.click(knapp);
 
     const foreldre = screen.getByRole("region", {
-      name: oversett(lang, "resultater.foreldreBrukt"),
+      name: oversett(lang, "resultater.foreldreBrukt", { nr: 1 }),
     });
     fireEvent.click(
       within(foreldre).getByRole("button", {

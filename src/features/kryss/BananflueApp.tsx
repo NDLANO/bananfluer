@@ -475,7 +475,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                 <div className="grid grid-cols-1 items-start gap-6">
                   <section className="flex min-w-0 flex-col gap-4" aria-labelledby="h-res-foreldre">
                     <h2 id="h-res-foreldre" className="font-display text-xl font-semibold">
-                      {t("resultater.foreldreBrukt")}
+                      {t("resultater.foreldreBrukt", { nr: aktiv + 1 })}
                     </h2>
                     <div className="grid grid-cols-1 gap-4 px-1 sm:grid-cols-2">
                       {gjeldende.foreldre.map((p, i) => {
@@ -505,7 +505,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                   </section>
                   <section className="flex min-w-0 flex-col gap-4" aria-labelledby="h-res-avkom">
                     <h2 id="h-res-avkom" className="font-display text-xl font-semibold">
-                      {t("resultater.avkom")}
+                      {t("resultater.avkom", { nr: aktiv + 1 })}
                     </h2>
                     <ul className="grid grid-cols-1 gap-4 px-1 sm:grid-cols-2">
                       {grupper(gjeldende.avkom).map((g) => {

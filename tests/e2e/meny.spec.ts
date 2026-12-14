@@ -58,11 +58,11 @@ for (const lang of ["nb", "nn"] as const) {
       page.getByRole("heading", { name: t["resultater.tittel"], exact: true }),
     ).toBeVisible();
     await expect(
-      page.getByRole("heading", { name: t["resultater.avkom"], exact: true }),
+      page.getByRole("heading", { name: t["resultater.avkom"].split("{nr}")[0] }),
     ).toBeVisible();
     // Reusing the two displayed parents is a deterministic second-generation path.
     const foreldre = page
-      .getByRole("region", { name: t["resultater.foreldreBrukt"], exact: true })
+      .getByRole("region", { name: t["resultater.foreldreBrukt"].split("{nr}")[0] })
       .getByRole("button");
     await expect(foreldre).toHaveCount(2);
     for (const forelder of await foreldre.all()) await forelder.click();
@@ -74,7 +74,7 @@ for (const lang of ["nb", "nn"] as const) {
     await expect(tittel).toHaveCount(0);
     await expect(ingress).toHaveCount(0);
     await expect(
-      page.getByRole("heading", { name: t["resultater.avkom"], exact: true }),
+      page.getByRole("heading", { name: t["resultater.avkom"].split("{nr}")[0] }),
     ).toBeVisible();
     const kryssvelger = page.getByRole("group", { name: t["resultater.velgKryss"], exact: true });
     await expect(kryssvelger.getByRole("button")).toHaveCount(2);

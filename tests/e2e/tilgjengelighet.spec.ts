@@ -74,7 +74,7 @@ for (const lang of ["nb", "nn"]) {
       await axe(page);
 
       await expect(
-        page.getByRole("heading", { name: t["resultater.avkom"], exact: true }),
+        page.getByRole("heading", { name: t["resultater.avkom"].split("{nr}")[0] }),
       ).toBeVisible();
       await axe(page);
 
