@@ -151,10 +151,18 @@ export function BananflueApp({ lang }: { lang: Lang }) {
     return <Ikon aria-hidden="true" className="inline-block size-5 align-middle text-foreground" />;
   };
 
-  const Flue = ({ f, størrelse = "w-32" }: { f: Fenotype; størrelse?: string }) => (
+  const Flue = ({
+    f,
+    størrelse = "w-32",
+    beskrevet = false,
+  }: {
+    f: Fenotype;
+    størrelse?: string;
+    beskrevet?: boolean;
+  }) => (
     <img
       src={`/images/${bildekode(f)}.webp`}
-      alt=""
+      alt={beskrevet ? t("bilde.alt", { beskrivelse: beskriv(f) }) : ""}
       width={320}
       height={320}
       loading="lazy"
@@ -183,14 +191,16 @@ export function BananflueApp({ lang }: { lang: Lang }) {
           {kompakt ? (
             <CardHeader className="flex-row flex-wrap items-center gap-3">
               <div className="shrink-0">
-                <Flue f={f} størrelse="w-20 sm:w-32" />
+                <Flue f={f} størrelse="w-20 sm:w-32" beskrevet />
               </div>
               <div className="flex min-w-0 flex-1 basis-32 flex-col items-start gap-2">
                 <Heading className="font-display text-base font-semibold">
                   {t("forelder.nr", { nr })} <span aria-hidden="true">{symbol(ind.kjonn)}</span>
                   <span className="sr-only">({t(`kjonn.${ind.kjonn}` as Key)})</span>
                 </Heading>
-                <p className="text-sm text-muted-foreground">{beskriv(f)}</p>
+                <p aria-hidden="true" className="text-sm text-muted-foreground">
+                  {beskriv(f)}
+                </p>
                 {valgt && (
                   <Badge variant="success">
                     {t("resultater.valgtIndivid", { kjonn: t(`kjonn.${ind.kjonn}` as Key) })}
@@ -205,8 +215,10 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                 {t("forelder.nr", { nr })} <span aria-hidden="true">{symbol(ind.kjonn)}</span>
                 <span className="sr-only">({t(`kjonn.${ind.kjonn}` as Key)})</span>
               </Heading>
-              <Flue f={f} />
-              <p className="text-sm text-muted-foreground">{beskriv(f)}</p>
+              <Flue f={f} beskrevet />
+              <p aria-hidden="true" className="text-sm text-muted-foreground">
+                {beskriv(f)}
+              </p>
               {valgt && (
                 <Badge variant="success">
                   {t("resultater.valgtIndivid", { kjonn: t(`kjonn.${ind.kjonn}` as Key) })}
