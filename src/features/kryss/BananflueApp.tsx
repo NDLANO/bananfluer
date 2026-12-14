@@ -353,7 +353,8 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                 >
                   {(["Hunn", "Hann"] as const).map((k) => (
                     <label key={k} className="flex min-h-6 cursor-pointer items-center gap-2">
-                      <RadioGroupItem value={k} /> {t(`kjonn.${k}` as Key)}{" "}
+                      <RadioGroupItem value={k} aria-labelledby={`kjonn-tekst-${k}`} />
+                      <span id={`kjonn-tekst-${k}`}>{t(`kjonn.${k}` as Key)}</span>{" "}
                       <span aria-hidden="true">{symbol(k)}</span>
                     </label>
                   ))}
