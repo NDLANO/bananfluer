@@ -100,7 +100,8 @@ for (const lang of ["nb", "nn"] as const) {
     const bekreft = page.getByRole("button", { name: "Ja, start på nytt", exact: true });
     await start.focus();
     await page.keyboard.press("Enter");
-    await expect(page.getByText(advarsel, { exact: true })).toBeVisible();
+    const dialog = page.getByRole("alertdialog", { name: advarsel });
+    await expect(dialog).toBeVisible();
     await expect(avbryt).toBeFocused();
     await page.waitForFunction(() => document.getAnimations().length === 0);
     const tilgjengelighet = await new AxeBuilder({ page })
@@ -118,6 +119,10 @@ for (const lang of ["nb", "nn"] as const) {
     await avbryt.click();
     await expect(foreldre).toHaveCount(1);
     await expect(kryssvelger.getByRole("button")).toHaveCount(2);
+    await start.click();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveCount(0);
+    await expect(start).toBeFocused();
     await start.click();
     await bekreft.focus();
     await page.keyboard.press("Enter");

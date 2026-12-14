@@ -72,6 +72,8 @@ export function BananflueApp({ lang }: { lang: Lang }) {
   const [bekreftÅpen, setBekreftÅpen] = useState(false);
   const startKnapp = useRef<HTMLButtonElement>(null);
   const avbrytKnapp = useRef<HTMLButtonElement>(null);
+  const omstartDialog = useRef<HTMLDialogElement>(null);
+  const omstartId = useId();
   const startTittel = useRef<HTMLHeadingElement>(null);
   const lisensKnapp = useRef<HTMLButtonElement>(null);
   const lisensDialog = useRef<HTMLDialogElement>(null);
@@ -125,7 +127,14 @@ export function BananflueApp({ lang }: { lang: Lang }) {
   const sistValgt = neste.length === 1 ? neste[0] : undefined;
 
   useEffect(() => {
-    if (bekreftÅpen) avbrytKnapp.current?.focus();
+    const dialog = omstartDialog.current;
+    if (!dialog) return;
+    if (bekreftÅpen && !dialog.open) {
+      dialog.showModal();
+      avbrytKnapp.current?.focus();
+    } else if (!bekreftÅpen && dialog.open) {
+      dialog.close();
+    }
   }, [bekreftÅpen]);
 
   const avbrytOmstart = () => {
@@ -345,27 +354,30 @@ export function BananflueApp({ lang }: { lang: Lang }) {
       </header>
 
       <main className="flex flex-1 flex-col gap-6">
-        {bekreftÅpen && (
-          <Alert
-            onKeyDown={(event) => {
-              if (event.key === "Escape") {
-                event.preventDefault();
-                avbrytOmstart();
-              }
-            }}
-          >
-            <AlertDescription>
-              <p>{t("omstart.advarsel")}</p>
-              <p>{t("omstart.forklaring")}</p>
-              <div className="mt-4 flex flex-wrap gap-3">
-                <Button ref={avbrytKnapp} variant="outline" onClick={avbrytOmstart}>
-                  {t("omstart.avbryt")}
-                </Button>
-                <Button onClick={tilbakestill}>{t("omstart.bekreft")}</Button>
-              </div>
-            </AlertDescription>
-          </Alert>
-        )}
+        <dialog
+          ref={omstartDialog}
+          role="alertdialog"
+          aria-labelledby={`${omstartId}-tittel`}
+          aria-describedby={`${omstartId}-forklaring`}
+          onCancel={(event) => {
+            event.preventDefault();
+            avbrytOmstart();
+          }}
+          className="fixed m-auto w-full max-w-md rounded-md border border-border bg-popover p-6 text-popover-foreground backdrop:bg-muted"
+        >
+          <h2 id={`${omstartId}-tittel`} className="mb-4 font-display text-xl font-semibold">
+            {t("omstart.advarsel")}
+          </h2>
+          <p id={`${omstartId}-forklaring`} className="leading-relaxed">
+            {t("omstart.forklaring")}
+          </p>
+          <div className="mt-6 flex flex-wrap justify-end gap-3">
+            <Button ref={avbrytKnapp} variant="outline" onClick={avbrytOmstart}>
+              {t("omstart.avbryt")}
+            </Button>
+            <Button onClick={tilbakestill}>{t("omstart.bekreft")}</Button>
+          </div>
+        </dialog>
         {side === "velg" && (
           <section className="flex flex-col gap-5" aria-labelledby="h-velg">
             <div>
