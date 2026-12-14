@@ -154,7 +154,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
   const Flue = ({ f, størrelse = "w-32" }: { f: Fenotype; størrelse?: string }) => (
     <img
       src={`/images/${bildekode(f)}.webp`}
-      alt={t("bilde.alt", { beskrivelse: beskriv(f) })}
+      alt=""
       width={320}
       height={320}
       loading="lazy"
