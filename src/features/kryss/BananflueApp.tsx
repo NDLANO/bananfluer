@@ -350,7 +350,11 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                   <select
                     id={felt.id}
                     value={valg[felt.key]}
-                    aria-label={`${t(felt.label)}: ${t(`valg.${felt.key}.${valg[felt.key]}` as Key)}`}
+                    aria-label={
+                      felt.key === "oye"
+                        ? undefined
+                        : `${t(felt.label)}: ${t(`valg.${felt.key}.${valg[felt.key]}` as Key)}`
+                    }
                     onChange={(e) => setValg({ ...valg, [felt.key]: e.target.value })}
                     className="h-11 rounded-md border border-input bg-card px-3 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >

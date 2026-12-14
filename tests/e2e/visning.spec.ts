@@ -46,7 +46,7 @@ for (const lang of ["nb", "nn"] as const) {
           .getByRole("combobox", { name: new RegExp(`^${t["felt.antenner"]}:`) })
           .selectOption("Aristapedia");
         await page
-          .getByRole("combobox", { name: new RegExp(`^${t["felt.oyefarge"]}:`) })
+          .getByRole("combobox", { name: t["felt.oyefarge"], exact: true })
           .selectOption("Hvit");
         await page.getByRole("button", { name: t["velg.leggTil"], exact: true }).click();
         await page.getByRole("radio", { name: t["kjonn.Hann"], exact: true }).check();
@@ -54,7 +54,7 @@ for (const lang of ["nb", "nn"] as const) {
           .getByRole("combobox", { name: new RegExp(`^${t["felt.antenner"]}:`) })
           .selectOption("Normal");
         await page
-          .getByRole("combobox", { name: new RegExp(`^${t["felt.oyefarge"]}:`) })
+          .getByRole("combobox", { name: t["felt.oyefarge"], exact: true })
           .selectOption("Rød");
         await page.getByRole("button", { name: t["velg.leggTil"], exact: true }).click();
         await page.getByRole("button", { name: t["nav.krysning"], exact: true }).click();

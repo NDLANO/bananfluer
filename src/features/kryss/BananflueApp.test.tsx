@@ -16,12 +16,12 @@ for (const lang of ["nb", "nn"] as const) {
     ] as const) {
       const label = oversett(lang, `felt.${felt}`);
       const meny = screen.getByRole("combobox", { name: new RegExp(`^${label}`) });
-      expect(meny).toHaveAccessibleName(`${label}: ${standard}`);
+      expect(meny).toHaveAccessibleName(felt === "oyefarge" ? label : `${label}: ${standard}`);
       expect(meny).toHaveAccessibleDescription("");
       expect(within(meny).getByRole("option", { name: standard })).toHaveProperty("selected", true);
       const option = within(meny).getByRole("option", { name: alternativ });
       fireEvent.change(meny, { target: { value: option.getAttribute("value") } });
-      expect(meny).toHaveAccessibleName(`${label}: ${alternativ}`);
+      expect(meny).toHaveAccessibleName(felt === "oyefarge" ? label : `${label}: ${alternativ}`);
       expect(meny).toHaveAccessibleDescription("");
       expect(option).toHaveProperty("selected", true);
     }
@@ -34,6 +34,14 @@ for (const lang of ["nb", "nn"] as const) {
       "selected",
       true,
     );
+    const oyefarge = screen.getByRole("combobox", {
+      name: oversett(lang, "felt.oyefarge"),
+    });
+    expect(oyefarge).not.toHaveAttribute("aria-label");
+    expect(oyefarge).toHaveAccessibleDescription("");
+    expect(
+      within(oyefarge).getByRole("option", { name: lang === "nb" ? "Rød" : "Raud" }),
+    ).toHaveProperty("selected", true);
   });
 
   it(`flytter fokus til valgstatus etter to foreldrevalg (${lang})`, () => {

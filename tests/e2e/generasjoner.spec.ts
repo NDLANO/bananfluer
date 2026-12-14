@@ -17,7 +17,7 @@ for (const lang of ["nb", "nn"] as const) {
       .getByRole("combobox", { name: new RegExp(`^${t["felt.antenner"]}:`) })
       .selectOption("Aristapedia");
     await page
-      .getByRole("combobox", { name: new RegExp(`^${t["felt.oyefarge"]}:`) })
+      .getByRole("combobox", { name: t["felt.oyefarge"], exact: true })
       .selectOption("Hvit");
     await page
       .getByRole("combobox", { name: new RegExp(`^${t["felt.kropp"]}:`) })
@@ -31,9 +31,7 @@ for (const lang of ["nb", "nn"] as const) {
     await page
       .getByRole("combobox", { name: new RegExp(`^${t["felt.antenner"]}:`) })
       .selectOption("Normal");
-    await page
-      .getByRole("combobox", { name: new RegExp(`^${t["felt.oyefarge"]}:`) })
-      .selectOption("Rød");
+    await page.getByRole("combobox", { name: t["felt.oyefarge"], exact: true }).selectOption("Rød");
     await page
       .getByRole("combobox", { name: new RegExp(`^${t["felt.kropp"]}:`) })
       .selectOption("Grå");

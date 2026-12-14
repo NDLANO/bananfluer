@@ -1,5 +1,13 @@
 # Endringsnotat
 
+## Avgrenset prøve med Øyefarge og NVDA
+
+- Bare Øyefarge/Augefarge bruker nå den synlige feltetiketten som tilgjengelig navn. Valgt verdi formidles gjennom standard HTML-meny, uten ekstra beskrivelse eller verdi i navnet. De tre andre menyene er uendret, slik at brukeren kan sammenligne.
+- Testkravene er endret for denne godkjente prøven. To enhetstester feilet som forventet før rettelsen. Kontrollene krever at navn og valgt alternativ er separate, både før og etter endring på begge målformer.
+- Ingen endring av utseende, fokusrekkefølge, alternativtekst, designsystem eller arvelogikk. Ingen nye avhengigheter.
+- Faktisk opplesning med NVDA på PC i Chrome, med Tab og NVDA-piltaster, venter på brukeren. Prøven tvinger ikke fram ordet «valgt» eller en bestemt opplesningsrekkefølge.
+- Kontroll i kjørende app består på begge målformer ved 1280 og 320 px: Tab til Øyefarge, piltastvalg, separat feltnavn og valgt-tilstand, samt tilbakestilling. `npm run verify` består (exit 0): 25 enhetstester, 24 nettlesertester, typekontroll, produksjonsbygg og sikkerhetskontroll uten sårbarheter. Lint har 0 feil og 2 eksisterende advarsler i designsystemet. Den siste presiseringen av enhetstesten er også kjørt og består. Ikke publisert.
+
 ## Fokusmarkering på egenskapsmenyer og NVDA
 
 - Brukeren tester med NVDA på PC og Chrome og melder at valgt verdi ikke leses ved ankomst med verken Tab eller NVDA-piltaster. Gi hver meny et tilgjengelig navn som kombinerer feltetiketten og valgt alternativ fra den samme oversatte teksten. Ikke legg tilbake den ekstra sluttbeskrivelsen. Behold standard HTML-meny og valgt-tilstand; faktisk NVDA-tale må brukeren bekrefte, inkludert eventuell gjentakelse av nettleserens egen verdi.

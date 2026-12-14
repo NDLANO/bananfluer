@@ -1,5 +1,8 @@
 # Oppgaver
 
+- [x] Kontroller avgrenset prøve på Øyefarge med tastatur og enhetstester på begge målformer
+- [ ] Bekreft Øyefarge-prøvens faktiske opplesning med NVDA/Chrome (venter på brukeren)
+
 - [x] Rett klippet fokusmarkering på egenskapsmenyene og kontroller smal skjerm
 - [x] Ta med valgt verdi i menyens tilgjengelige navn uten ekstra sluttbeskrivelse
 - [ ] Bekreft faktisk opplesning med NVDA/Chrome ved Tab og piltaster (venter på brukerens skjermlesertest)
