@@ -374,7 +374,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                 {neste.length === 2 && <Button onClick={utfør}>{t("nav.krysning")}</Button>}
               </div>
             </div>
-            <div className="flex flex-col gap-2">
+            <div>
               <h3 className="font-display text-xl font-semibold">{t("velg.valgte")}</h3>
               {pForeldre.length === 0 ? (
                 <p className="text-muted-foreground">{t("velg.ingen")}</p>
