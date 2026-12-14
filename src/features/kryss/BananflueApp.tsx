@@ -275,7 +275,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
           </div>
         )}
         {side !== "velg" && (
-          <nav aria-label={t("nav.label")} className="flex flex-wrap gap-2">
+          <nav aria-label={t("nav.label")} className="flex flex-wrap gap-2 px-1">
             <Button
               ref={startKnapp}
               variant="ghost"
@@ -341,7 +341,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
               </h2>
               <p className="text-muted-foreground">{t("velg.ingress")}</p>
             </div>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 px-1 sm:grid-cols-2 lg:grid-cols-4">
               {FELT.map((felt) => (
                 <div key={felt.id} className="flex flex-col gap-1.5">
                   <label htmlFor={felt.id} className="text-sm font-semibold">
@@ -350,6 +350,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                   <select
                     id={felt.id}
                     value={valg[felt.key]}
+                    aria-label={`${t(felt.label)}: ${t(`valg.${felt.key}.${valg[felt.key]}` as Key)}`}
                     onChange={(e) => setValg({ ...valg, [felt.key]: e.target.value })}
                     className="h-11 rounded-md border border-input bg-card px-3 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
@@ -362,7 +363,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                 </div>
               ))}
             </div>
-            <div className="flex flex-col gap-5 sm:flex-row sm:items-end">
+            <div className="flex flex-col gap-5 px-1 sm:flex-row sm:items-end">
               <fieldset className="flex flex-col gap-2">
                 <legend className="mb-1 text-sm font-semibold">{t("felt.kjonn")}</legend>
                 <RadioGroup
@@ -421,7 +422,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
               <p>{t("resultater.ingen")}</p>
             ) : (
               <>
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3 px-1">
                   <div ref={valgstatusRef} tabIndex={-1}>
                     <Badge variant="secondary">
                       {t("resultater.valgtTilNeste", { antall: neste.length })}
@@ -429,7 +430,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                   </div>
                   {neste.length === 2 && <Button onClick={utfør}>{t("nav.krysning")}</Button>}
                 </div>
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3 px-1">
                   <Kryssvelger />
                   <p aria-hidden="true">
                     {t("resultater.status", { nr: aktiv + 1, antall: gjeldende.avkom.length })}
@@ -562,7 +563,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
               <p>{t("resultater.ingen")}</p>
             ) : (
               <>
-                <label className="flex min-h-6 cursor-pointer items-center gap-2">
+                <label className="mx-1 flex min-h-6 cursor-pointer items-center gap-2">
                   <Checkbox
                     checked={ignorerKjonn}
                     onCheckedChange={(v) => setIgnorerKjonn(v === true)}
@@ -573,7 +574,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                   role="region"
                   aria-label={t("oppsummering.caption")}
                   tabIndex={0}
-                  className="overflow-x-auto rounded-md border border-border bg-card"
+                  className="mx-1 overflow-x-auto rounded-md border border-border bg-card"
                 >
                   <table className="w-full text-left text-sm">
                     <caption className="sr-only">{t("oppsummering.caption")}</caption>

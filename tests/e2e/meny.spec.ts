@@ -32,7 +32,9 @@ for (const lang of ["nb", "nn"] as const) {
         Object.keys(button).some((key) => key.startsWith("__reactProps$")),
       ),
     );
-    await page.getByLabel(t["felt.oyefarge"], { exact: true }).selectOption("Hvit");
+    await page
+      .getByRole("combobox", { name: new RegExp(`^${t["felt.oyefarge"]}:`) })
+      .selectOption("Hvit");
     await leggTil.click();
     await expect(krysning).toHaveCount(0);
     await expect(leggTil).toBeVisible();
@@ -126,7 +128,9 @@ for (const lang of ["nb", "nn"] as const) {
     await expect(nav).toHaveCount(0);
     await expect(kryssvelger).toHaveCount(0);
     await expect(page.getByRole("radio", { name: t["kjonn.Hunn"], exact: true })).toBeChecked();
-    await expect(page.getByLabel(t["felt.oyefarge"], { exact: true })).toHaveValue("Rød");
+    await expect(
+      page.getByRole("combobox", { name: new RegExp(`^${t["felt.oyefarge"]}:`) }),
+    ).toHaveValue("Rød");
     await leggTil.click();
     await page.getByRole("radio", { name: t["kjonn.Hann"], exact: true }).check();
     await leggTil.click();

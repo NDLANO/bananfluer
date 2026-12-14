@@ -1,5 +1,9 @@
 # Oppgaver
 
+- [x] Rett klippet fokusmarkering på egenskapsmenyene og kontroller smal skjerm
+- [x] Ta med valgt verdi i menyens tilgjengelige navn uten ekstra sluttbeskrivelse
+- [ ] Bekreft faktisk opplesning med NVDA/Chrome ved Tab og piltaster (venter på brukerens skjermlesertest)
+
 - [x] Fjern valgstatus fra startsiden, behold fokus på resultatsidens valgstatus
 - [x] Kontroller og rett klipping av valgmarkeringen på foreldre og avkom i iframe
 - [x] Kjør samlet kvalitetskontroll for rettelsene

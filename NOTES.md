@@ -1,5 +1,14 @@
 # Endringsnotat
 
+## Fokusmarkering på egenskapsmenyer og NVDA
+
+- Brukeren tester med NVDA på PC og Chrome og melder at valgt verdi ikke leses ved ankomst med verken Tab eller NVDA-piltaster. Gi hver meny et tilgjengelig navn som kombinerer feltetiketten og valgt alternativ fra den samme oversatte teksten. Ikke legg tilbake den ekstra sluttbeskrivelsen. Behold standard HTML-meny og valgt-tilstand; faktisk NVDA-tale må brukeren bekrefte, inkludert eventuell gjentakelse av nettleserens egen verdi.
+- Gjenskapt klipping av menyens fokusmarkering ved 1280, 744 og 320 px: første meny starter på x=0 og fokusmarkeringen stikker 2 px utenfor. Gi hele egenskapsrutenettet samme tokenbaserte `px-1` som kortlistene, uten å endre selve menyene eller øvrig venstrekant.
+- Felles regel: hele valg- og fokusmarkeringen skal være synlig innenfor appens ramme. Lest alle berørte steder: egenskapsmenyene og kjønn på startsiden, hovedmenyen, valgstatus og krysningvelger på Resultater, foreldre- og avkomkort, avkrysningsboksen og tabellen i Oppsummering, bekreftelser, lisensknappen og feilsidene. Menyer, kjønn, hovedmeny, krysningvelger, valgstatus, avkrysningsboks og tabell trengte plass ved kanten og får tokenbasert `px-1` eller `mx-1`. Kortlistene har allerede plass; knapper i kort, bekreftelser og lisensknappen er allerede plassert innenfor rammen. Feilsiden har `p-4`. Bekreftelsen og starttittelen har ingen ytre fokuslinje i den kjørende appen og er uendret.
+- Kontroll i kjørende app består for alle fire egenskapsmenyer, kjønn, hovedmeny, krysningvelger, valgstatus, Oppsummeringsvalg og tabell på begge målformer ved 1280, 744 og 320 px. Valgt verdi inngår i menyens navn før/etter endring og tilbakestilling, uten ekstra beskrivelse. Fokusmarkeringene har plass innenfor rammen; skjermbilde ved 744 px bekrefter hele venstrekanten på Antenner.
+- Stilgjennomgang: bare tokenbasert plassering rundt kontroller er endret; ingen nye stilverdier, endring av designsystemets utseende, data eller logikk. Testene får tydeligere menyoppslag fordi navnene nå inkluderer valgt verdi. To enhetstester feilet før navnerettelsen.
+- `npm run verify` består (exit 0): 25 enhetstester, 24 nettlesertester, typekontroll, produksjonsbygg og sikkerhetskontroll uten sårbarheter. Lint har 0 feil og 2 eksisterende advarsler i designsystemet. Faktisk opplesning med NVDA/Chrome gjenstår, og endringen er ikke publisert.
+
 ## Fjern ekstra opplesning av valgt menyalternativ
 
 - Brukeren bekrefter at menyens egen opplesning nå formidler valgt alternativ, men at den ekstra «Valgt: …»-beskrivelsen gjentar samme tekst til slutt. Fjern bare den ekstra beskrivelsen og de to ubrukte oversettelsene. Behold feltetikett, synlig alternativtekst og standard HTML-menyens valgte tilstand.

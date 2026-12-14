@@ -42,12 +42,20 @@ for (const lang of ["nb", "nn"] as const) {
           await heading.evaluate((el) => parseFloat(getComputedStyle(el).fontSize)),
         ).toBeCloseTo(original * scale);
         await kontrollerVisning(page);
-        await page.getByLabel(t["felt.antenner"], { exact: true }).selectOption("Aristapedia");
-        await page.getByLabel(t["felt.oyefarge"], { exact: true }).selectOption("Hvit");
+        await page
+          .getByRole("combobox", { name: new RegExp(`^${t["felt.antenner"]}:`) })
+          .selectOption("Aristapedia");
+        await page
+          .getByRole("combobox", { name: new RegExp(`^${t["felt.oyefarge"]}:`) })
+          .selectOption("Hvit");
         await page.getByRole("button", { name: t["velg.leggTil"], exact: true }).click();
         await page.getByRole("radio", { name: t["kjonn.Hann"], exact: true }).check();
-        await page.getByLabel(t["felt.antenner"], { exact: true }).selectOption("Normal");
-        await page.getByLabel(t["felt.oyefarge"], { exact: true }).selectOption("Rød");
+        await page
+          .getByRole("combobox", { name: new RegExp(`^${t["felt.antenner"]}:`) })
+          .selectOption("Normal");
+        await page
+          .getByRole("combobox", { name: new RegExp(`^${t["felt.oyefarge"]}:`) })
+          .selectOption("Rød");
         await page.getByRole("button", { name: t["velg.leggTil"], exact: true }).click();
         await page.getByRole("button", { name: t["nav.krysning"], exact: true }).click();
         await expect(

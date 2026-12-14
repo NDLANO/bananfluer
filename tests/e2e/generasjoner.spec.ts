@@ -13,17 +13,33 @@ for (const lang of ["nb", "nn"] as const) {
         Object.keys(button).some((key) => key.startsWith("__reactProps$")),
       ),
     );
-    await page.getByLabel(t["felt.antenner"], { exact: true }).selectOption("Aristapedia");
-    await page.getByLabel(t["felt.oyefarge"], { exact: true }).selectOption("Hvit");
-    await page.getByLabel(t["felt.kropp"], { exact: true }).selectOption("Sort");
-    await page.getByLabel(t["felt.vinger"], { exact: true }).selectOption("Redusert");
+    await page
+      .getByRole("combobox", { name: new RegExp(`^${t["felt.antenner"]}:`) })
+      .selectOption("Aristapedia");
+    await page
+      .getByRole("combobox", { name: new RegExp(`^${t["felt.oyefarge"]}:`) })
+      .selectOption("Hvit");
+    await page
+      .getByRole("combobox", { name: new RegExp(`^${t["felt.kropp"]}:`) })
+      .selectOption("Sort");
+    await page
+      .getByRole("combobox", { name: new RegExp(`^${t["felt.vinger"]}:`) })
+      .selectOption("Redusert");
     const add = page.getByRole("button", { name: t["velg.leggTil"], exact: true });
     await add.click();
     await page.getByRole("radio", { name: t["kjonn.Hann"], exact: true }).check();
-    await page.getByLabel(t["felt.antenner"], { exact: true }).selectOption("Normal");
-    await page.getByLabel(t["felt.oyefarge"], { exact: true }).selectOption("Rød");
-    await page.getByLabel(t["felt.kropp"], { exact: true }).selectOption("Grå");
-    await page.getByLabel(t["felt.vinger"], { exact: true }).selectOption("Normal");
+    await page
+      .getByRole("combobox", { name: new RegExp(`^${t["felt.antenner"]}:`) })
+      .selectOption("Normal");
+    await page
+      .getByRole("combobox", { name: new RegExp(`^${t["felt.oyefarge"]}:`) })
+      .selectOption("Rød");
+    await page
+      .getByRole("combobox", { name: new RegExp(`^${t["felt.kropp"]}:`) })
+      .selectOption("Grå");
+    await page
+      .getByRole("combobox", { name: new RegExp(`^${t["felt.vinger"]}:`) })
+      .selectOption("Normal");
     await add.click();
     const kryss = page.getByRole("button", { name: t["nav.krysning"], exact: true });
     const nav = page.getByRole("navigation");
