@@ -127,7 +127,15 @@ for (const lang of ["nb", "nn"] as const) {
     await bekreft.focus();
     await page.keyboard.press("Enter");
     await expect(tittel).toBeVisible();
-    await expect(tittel).toBeFocused();
+    const tilbakestilt = page.getByText("Alt er tilbakestilt.");
+    await expect(tilbakestilt).toBeVisible();
+    await expect(page.locator(":focus")).toContainText("Alt er tilbakestilt.");
+    const over = await page.evaluate(() => {
+      const fokus = document.activeElement!;
+      const h2 = document.getElementById("h-velg")!;
+      return !!(fokus.compareDocumentPosition(h2) & Node.DOCUMENT_POSITION_FOLLOWING);
+    });
+    expect(over).toBe(true);
     await expect(ingress).toBeVisible();
     await expect(leggTil).toBeVisible();
     await expect(illustrasjon).toBeVisible();

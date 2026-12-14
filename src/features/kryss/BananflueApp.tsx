@@ -177,7 +177,9 @@ export function BananflueApp({ lang }: { lang: Lang }) {
     );
   };
 
-  const tilbakestill = () => {
+  const tilbakestill = (fraOmstart = false) => {
+    // Close first, so the dialog's focus return cannot override the focus set below.
+    omstartDialog.current?.close();
     setPForeldre([]);
     setNeste([]);
     setAlleKryss([]);
@@ -187,8 +189,13 @@ export function BananflueApp({ lang }: { lang: Lang }) {
     setIgnorerKjonn(false);
     setBekreftÅpen(false);
     setSide("velg");
-    requestAnimationFrame(() => startTittel.current?.focus());
-    vis(t("melding.tilbakestilt"), "ok");
+    if (fraOmstart) {
+      // After «Start på nytt»: focus the confirmation, placed above «Velg foreldre».
+      vis(t("melding.tilbakestilt"), "ok", true);
+    } else {
+      requestAnimationFrame(() => startTittel.current?.focus());
+      vis(t("melding.tilbakestilt"), "ok");
+    }
   };
 
   const utfør = () => {
@@ -375,18 +382,19 @@ export function BananflueApp({ lang }: { lang: Lang }) {
             <Button ref={avbrytKnapp} variant="outline" onClick={avbrytOmstart}>
               {t("omstart.avbryt")}
             </Button>
-            <Button onClick={tilbakestill}>{t("omstart.bekreft")}</Button>
+            <Button onClick={() => tilbakestill(true)}>{t("omstart.bekreft")}</Button>
           </div>
         </dialog>
         {side === "velg" && (
           <section className="flex flex-col gap-5" aria-labelledby="h-velg">
+            {melding?.fokus === true && meldingsfelt}
             <div>
               <h2 id="h-velg" className="break-words font-display text-2xl font-semibold">
                 {t("velg.tittel")}
               </h2>
               <p className="text-muted-foreground">{t("velg.ingress")}</p>
             </div>
-            {meldingsfelt}
+            {melding?.fokus !== true && meldingsfelt}
             <div className="grid grid-cols-1 gap-4 px-1 sm:grid-cols-2 lg:grid-cols-4">
               {FELT.map((felt) => (
                 <div key={felt.id} className="flex flex-col gap-1.5">
@@ -433,7 +441,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                     {t("velg.leggTil")}
                   </Button>
                 )}
-                <Button variant="outline" onClick={tilbakestill}>
+                <Button variant="outline" onClick={() => tilbakestill()}>
                   {t("velg.tilbakestill")}
                 </Button>
                 {neste.length === 2 && (
