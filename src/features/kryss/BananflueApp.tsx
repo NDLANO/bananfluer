@@ -73,6 +73,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
   const startKnapp = useRef<HTMLButtonElement>(null);
   const avbrytKnapp = useRef<HTMLButtonElement>(null);
   const omstartDialog = useRef<HTMLDialogElement>(null);
+  const fokusTittel = useRef(false);
   const omstartId = useId();
   const lisensKnapp = useRef<HTMLButtonElement>(null);
   const lisensDialog = useRef<HTMLDialogElement>(null);
@@ -160,7 +161,15 @@ export function BananflueApp({ lang }: { lang: Lang }) {
     setMelding(null);
     setBekreftÅpen(false);
     setSide(s);
+    fokusTittel.current = true;
   };
+
+  // After a menu choice, move focus to the new page's h1 so the page name is announced.
+  useEffect(() => {
+    if (!fokusTittel.current) return;
+    fokusTittel.current = false;
+    document.getElementById(side === "oppsummering" ? "h-opp" : "h-res")?.focus();
+  }, [side]);
 
   const leggTil = () => {
     const feil = kanLeggeTil(pForeldre, kjonn);
@@ -426,11 +435,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                 </RadioGroup>
               </fieldset>
               <div className="flex flex-wrap justify-end gap-3 sm:ml-auto">
-                {pForeldre.length < 2 && (
-                  <Button onClick={leggTil}>
-                    {t("velg.leggTil")}
-                  </Button>
-                )}
+                {pForeldre.length < 2 && <Button onClick={leggTil}>{t("velg.leggTil")}</Button>}
                 {neste.length === 2 && (
                   <Button ref={startKryssKnapp} onClick={utfør}>
                     {t("nav.krysning")}
@@ -458,7 +463,11 @@ export function BananflueApp({ lang }: { lang: Lang }) {
 
         {side === "resultater" && (
           <section className="flex flex-col gap-5" aria-labelledby="h-res">
-            <h1 id="h-res" className="break-words font-display text-2xl font-semibold">
+            <h1
+              id="h-res"
+              tabIndex={-1}
+              className="break-words font-display text-2xl font-semibold"
+            >
               {t("resultater.tittel")}
             </h1>
             {meldingsfelt}
@@ -599,7 +608,11 @@ export function BananflueApp({ lang }: { lang: Lang }) {
 
         {side === "oppsummering" && (
           <section className="flex flex-col gap-5" aria-labelledby="h-opp">
-            <h1 id="h-opp" className="break-words font-display text-2xl font-semibold">
+            <h1
+              id="h-opp"
+              tabIndex={-1}
+              className="break-words font-display text-2xl font-semibold"
+            >
               {t("oppsummering.tittel")}
             </h1>
             {meldingsfelt}
