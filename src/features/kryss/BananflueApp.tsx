@@ -31,7 +31,7 @@ import {
 import { kanÅpneSide, type Side } from "./navigasjon";
 import illustrasjon from "./fluer-og-arv.webp.asset.json";
 const SIDER: Side[] = ["resultater", "oppsummering"];
-type Melding = { tekst: string; type: "ok" | "feil"; id: number } | null;
+type Melding = { tekst: string; type: "ok" | "feil"; id: number; fokus: boolean } | null;
 
 const STANDARD: Fenotype = { ant: "Normal", oye: "Rød", kropp: "Grå", vinge: "Normal" };
 
@@ -71,11 +71,9 @@ export function BananflueApp({ lang }: { lang: Lang }) {
   const lisensKnapp = useRef<HTMLButtonElement>(null);
   const lisensPanelId = useId();
   const meldingRef = useRef<HTMLDivElement>(null);
-  const fokuserMelding = useRef(false);
 
   useEffect(() => {
-    if (melding && fokuserMelding.current) {
-      fokuserMelding.current = false;
+    if (melding?.fokus) {
       meldingRef.current?.focus();
     }
   }, [melding]);
@@ -89,11 +87,12 @@ export function BananflueApp({ lang }: { lang: Lang }) {
     startKnapp.current?.focus();
   };
 
-  const vis = (tekst: string, type: "ok" | "feil") =>
+  const vis = (tekst: string, type: "ok" | "feil", fokus = false) =>
     setMelding({
       tekst: t(type === "ok" ? "melding.ok" : "melding.feil", { tekst }),
       type,
       id: Date.now(),
+      fokus,
     });
 
   const gåTil = (s: Side) => {
@@ -109,7 +108,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
     const ny = [...pForeldre, lagPForelder(valg, kjonn)];
     setPForeldre(ny);
     if (ny.length === 2) setNeste(ny);
-    vis(t("melding.lagtTil"), "ok");
+    vis(t("melding.lagtTil", { nr: ny.length }), "ok");
   };
 
   const tilbakestill = () => {
@@ -135,8 +134,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
     setAktiv(ny.length - 1);
     setNeste([]);
     setSide("resultater");
-    fokuserMelding.current = true;
-    vis(t("melding.kryssFerdig", { nr: ny.length }), "ok");
+    vis(t("melding.kryssFerdig", { nr: ny.length }), "ok", true);
   };
 
   const velgNeste = (ind: Individ) => {
@@ -316,10 +314,11 @@ export function BananflueApp({ lang }: { lang: Lang }) {
             </AlertDescription>
           </Alert>
         )}
-        <div aria-live="polite">
+        {/* Use one announcement channel: live updates, or focus after a crossing. */}
+        <div aria-live={melding?.fokus ? "off" : "polite"} aria-atomic="true">
           {melding && (
             <div key={melding.id} ref={meldingRef} tabIndex={-1}>
-              <Alert variant={melding.type === "ok" ? "success" : "destructive"}>
+              <Alert role="none" variant={melding.type === "ok" ? "success" : "destructive"}>
                 <AlertDescription>{melding.tekst}</AlertDescription>
               </Alert>
             </div>

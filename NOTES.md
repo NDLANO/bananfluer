@@ -1,5 +1,12 @@
 # Endringsnotat
 
+## Nummererte bekreftelser uten doble opplesningssignaler
+
+- Bekreftelsen oppgir Forelder 1 eller Forelder 2 på begge målformer.
+- Meldingen hadde både en ytre live-region og designsystemets indre alert-rolle. Fjern den indre rollen i appens bruk, uten å endre designsystemet eller utseendet.
+- Meldinger etter krysning beholder fokusflytting, men bruker ikke samtidig automatisk live-opplesning.
+- Tester dekker nummerering og ett opplesningssignal på begge målformer. Manuell skjermlesertest gjenstår.
+
 ## Plassering på resultatsiden
 
 - Endelig `npm run verify` består (exit 0): 20 enhetstester og 24 nettlesertester, inkludert plassering på begge målformer ved 320/744 px og 100/200 % tekst, tastatur og axe. Typekontroll, bygg og sikkerhetskontroll består; lint har 0 feil og 2 eksisterende advarsler i designsystemet.
