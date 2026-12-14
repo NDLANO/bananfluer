@@ -80,7 +80,9 @@ for (const lang of ["nb", "nn"] as const) {
           .getByRole("button", { name: new RegExp(`^${t["resultater.velgHann"]}:`) })
           .click();
         const avkom = page.getByRole("region", { name: t["resultater.avkom"], exact: true });
-        const valgstatusTekst = t["resultater.valgtTilNeste"].replace("{antall}", "2");
+        const valgstatusTekst =
+          t["melding.ok"].replace("{tekst}", "") +
+          t["resultater.valgtTilNeste"].replace("{antall}", "2");
         const valgstatus = page.getByText(valgstatusTekst, {
           exact: true,
         });

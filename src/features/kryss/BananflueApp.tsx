@@ -35,7 +35,8 @@ type Melding = {
   tekst: string;
   type: "ok" | "feil";
   id: number;
-  fokus: boolean;
+  /** true: focus the message; "annet": something else gets focus, so stay silent. */
+  fokus: boolean | "annet";
   tillegg: string | undefined;
 } | null;
 
@@ -85,7 +86,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
   }, [neste.length]);
 
   useEffect(() => {
-    if (melding?.fokus) {
+    if (melding?.fokus === true) {
       meldingRef.current?.focus();
     }
   }, [melding]);
@@ -107,6 +108,21 @@ export function BananflueApp({ lang }: { lang: Lang }) {
       </Badge>
     </div>
   );
+  // Use one announcement channel: live updates, or focus after a crossing.
+  const meldingsfelt = (
+    <div aria-live={melding?.fokus ? "off" : "polite"} aria-atomic="true">
+      {melding && (
+        <div key={melding.id} ref={meldingRef} tabIndex={-1}>
+          <Alert role="none" variant={melding.type === "ok" ? "success" : "destructive"}>
+            <AlertDescription>
+              {melding.tekst}
+              {melding.tillegg && <span className="sr-only"> {melding.tillegg}</span>}
+            </AlertDescription>
+          </Alert>
+        </div>
+      )}
+    </div>
+  );
   const sistValgt = neste.length === 1 ? neste[0] : undefined;
 
   useEffect(() => {
@@ -118,7 +134,12 @@ export function BananflueApp({ lang }: { lang: Lang }) {
     startKnapp.current?.focus();
   };
 
-  const vis = (tekst: string, type: "ok" | "feil", fokus = false, tillegg?: string) =>
+  const vis = (
+    tekst: string,
+    type: "ok" | "feil",
+    fokus: boolean | "annet" = false,
+    tillegg?: string,
+  ) =>
     setMelding({
       tillegg,
       tekst: t(type === "ok" ? "melding.ok" : "melding.feil", { tekst }),
@@ -178,12 +199,8 @@ export function BananflueApp({ lang }: { lang: Lang }) {
     const feil = kanLeggeTil(neste, ind.kjonn);
     if (feil) return vis(t(feil === "fullt" ? "melding.harTo" : "melding.motsatt"), "feil");
     setNeste([...neste, ind]);
-    // The chosen button becomes disabled and loses focus, so focus the confirmation instead.
-    vis(
-      t("melding.valgtNeste", { kjonn: t(`kjonn.${ind.kjonn}` as Key) }),
-      "ok",
-      neste.length === 0,
-    );
+    // The chosen button becomes disabled; focus moves to the green label or the selection status instead.
+    vis(t("melding.valgtNeste", { kjonn: t(`kjonn.${ind.kjonn}` as Key) }), "ok", "annet");
   };
 
   const symbol = (k: Kjonn) => {
@@ -350,20 +367,6 @@ export function BananflueApp({ lang }: { lang: Lang }) {
             </AlertDescription>
           </Alert>
         )}
-        {/* Use one announcement channel: live updates, or focus after a crossing. */}
-        <div aria-live={melding?.fokus ? "off" : "polite"} aria-atomic="true">
-          {melding && (
-            <div key={melding.id} ref={meldingRef} tabIndex={-1}>
-              <Alert role="none" variant={melding.type === "ok" ? "success" : "destructive"}>
-                <AlertDescription>
-                  {melding.tekst}
-                  {melding.tillegg && <span className="sr-only"> {melding.tillegg}</span>}
-                </AlertDescription>
-              </Alert>
-            </div>
-          )}
-        </div>
-
         {side === "velg" && (
           <section className="flex flex-col gap-5" aria-labelledby="h-velg">
             <div>
@@ -372,6 +375,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
               </h2>
               <p className="text-muted-foreground">{t("velg.ingress")}</p>
             </div>
+            {meldingsfelt}
             <div className="grid grid-cols-1 gap-4 px-1 sm:grid-cols-2 lg:grid-cols-4">
               {FELT.map((felt) => (
                 <div key={felt.id} className="flex flex-col gap-1.5">
@@ -448,6 +452,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
             <h1 id="h-res" className="break-words font-display text-2xl font-semibold">
               {t("resultater.tittel")}
             </h1>
+            {meldingsfelt}
             {!gjeldende ? (
               <p>{t("resultater.ingen")}</p>
             ) : (
@@ -455,6 +460,9 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                 <div className="flex flex-wrap items-center gap-3 px-1">
                   <div ref={valgstatusRef} tabIndex={-1}>
                     <Badge variant="secondary">
+                      {neste.length === 2 && (
+                        <span className="sr-only">{t("melding.ok", { tekst: "" })}</span>
+                      )}
                       {t("resultater.valgtTilNeste", { antall: neste.length })}
                     </Badge>
                   </div>
@@ -583,6 +591,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
             <h1 id="h-opp" className="break-words font-display text-2xl font-semibold">
               {t("oppsummering.tittel")}
             </h1>
+            {meldingsfelt}
             {alleKryss.length === 0 ? (
               <p>{t("resultater.ingen")}</p>
             ) : (
