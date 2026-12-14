@@ -47,7 +47,7 @@
   "resultater.ingen": "Ingen krysningar enno.",
   "resultater.velgKryss": "Vel krysning",
   "resultater.kryss": "Krysning {nr}",
-  "resultater.status": "Krysning {nr}: {antall} levande avkom.",
+  "resultater.status": "Krysning {nr}: {antall} levande avkom",
   "resultater.foreldreBrukt": "Foreldre brukte i krysning {nr}",
   "resultater.avkom": "Avkom frå krysning {nr}",
   "resultater.antall": "Tal: {antall}",
