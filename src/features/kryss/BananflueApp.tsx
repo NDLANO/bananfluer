@@ -219,7 +219,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
               </p>
               {valgt && (
                 <div className="@xs:col-start-2">
-                  <Badge variant="success" className="pl-4">
+                  <Badge variant="success" className="pl-4" aria-hidden="true">
                     {t("resultater.valgtIndivid", { kjonn: t(`kjonn.${ind.kjonn}` as Key) })}
                   </Badge>
                 </div>
@@ -237,7 +237,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                 {beskriv(f)}
               </p>
               {valgt && (
-                <Badge variant="success" className="pl-4">
+                <Badge variant="success" className="pl-4" aria-hidden="true">
                   {t("resultater.valgtIndivid", { kjonn: t(`kjonn.${ind.kjonn}` as Key) })}
                 </Badge>
               )}
@@ -514,12 +514,12 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                                   {t("resultater.hunner", { antall: g.hunner.length })}
                                 </p>
                                 {hunnValgt && (
-                                  <Badge variant="success" className="pl-4">
+                                  <Badge variant="success" className="pl-4" aria-hidden="true">
                                     {t("resultater.valgtIndivid", { kjonn: t("kjonn.Hunn") })}
                                   </Badge>
                                 )}
                                 {hannValgt && (
-                                  <Badge variant="success" className="pl-4">
+                                  <Badge variant="success" className="pl-4" aria-hidden="true">
                                     {t("resultater.valgtIndivid", { kjonn: t("kjonn.Hann") })}
                                   </Badge>
                                 )}
