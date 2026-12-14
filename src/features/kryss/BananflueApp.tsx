@@ -460,9 +460,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                 <div className="flex flex-wrap items-center gap-3 px-1">
                   <div ref={valgstatusRef} tabIndex={-1}>
                     <Badge variant="secondary">
-                      {neste.length === 2 && (
-                        <span className="sr-only">{t("melding.ok", { tekst: "" })}</span>
-                      )}
+                      {neste.length === 2 && <span className="sr-only">{melding?.tekst} </span>}
                       {t("resultater.valgtTilNeste", { antall: neste.length })}
                     </Badge>
                   </div>

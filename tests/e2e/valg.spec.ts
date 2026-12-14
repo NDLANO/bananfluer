@@ -19,11 +19,7 @@ for (const lang of ["nb", "nn"] as const) {
       await add.click();
       const kryss = page.getByRole("button", { name: t["nav.krysning"], exact: true });
       const valgstatus = page
-        .getByText(
-          t["melding.ok"].replace("{tekst}", "") +
-            t["resultater.valgtTilNeste"].replace("{antall}", "2"),
-          { exact: true },
-        )
+        .getByText(t["resultater.valgtTilNeste"].replace("{antall}", "2"))
         .locator("..");
       await expect(valgstatus).toHaveCount(0);
       await expect(kryss).toBeFocused();
