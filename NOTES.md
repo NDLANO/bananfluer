@@ -6,6 +6,8 @@
 - Behold standard HTML-meny, feltetikett og native valgt-tilstand. Beskrivelsen knyttes med aria-describedby til skjult tekst, uten eget live-signal eller en ekstra stopp i leserekkefølgen. Ingen endring i utseende, modell, designsystem eller avhengigheter.
 - Den nye testen feilet først fordi beskrivelsen manglet. Den dekker standardvalg, endring i alle fire menyer og tilbakestilling på begge målformer.
 - Alle 25 enhetstester består. Kontroll i kjørende app består på begge målformer for alle menyer, standardvalg, endrede valg og tilbakestilling; piltastene er også kontrollert. Axe finner ingen WCAG A/AA-brudd på startsiden på begge målformer. Plattformens byggkontroll er grønn.
+- Samlet kontroll er avsluttet: lint og typekontroll består, 25 enhetstester og 18 av 24 nettlesertester består. De samme seks tidligere feilene gjenstår: to tvetydige oppslag på Forelder 1 og fire tester av vannrett rulling ved 200 % tekst. Produksjonsbygg og audit ble ikke kjørt fordi verify stoppet ved nettlesertestene.
+- Stilgjennomgang bekrefter at denne rettelsen ikke legger til eller endrer stilverdier, klasser eller komponentutseende. Den eksisterende className-linjen i diffens kontekst er uendret; hidden er semantisk skjuling av beskrivelsesteksten, ikke en ny stilverdi.
 - Manuell skjermlesertest gjenstår: faktisk ordlyd og eventuell gjentakelse fra nettleserens egen verdiopplesning avhenger av skjermleser og innstillinger.
 
 ## Fokus på Gjennomfør krysning
