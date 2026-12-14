@@ -74,7 +74,6 @@ export function BananflueApp({ lang }: { lang: Lang }) {
   const avbrytKnapp = useRef<HTMLButtonElement>(null);
   const omstartDialog = useRef<HTMLDialogElement>(null);
   const omstartId = useId();
-  const startTittel = useRef<HTMLHeadingElement>(null);
   const lisensKnapp = useRef<HTMLButtonElement>(null);
   const lisensDialog = useRef<HTMLDialogElement>(null);
   const lisensPanelId = useId();
@@ -177,9 +176,9 @@ export function BananflueApp({ lang }: { lang: Lang }) {
     );
   };
 
-  const tilbakestill = (fraOmstart = false) => {
+  const tilbakestill = () => {
     // Close first, so the dialog's focus return cannot override the focus set below.
-    omstartDialog.current?.close();
+    if (omstartDialog.current?.open) omstartDialog.current.close();
     setPForeldre([]);
     setNeste([]);
     setAlleKryss([]);
@@ -189,13 +188,8 @@ export function BananflueApp({ lang }: { lang: Lang }) {
     setIgnorerKjonn(false);
     setBekreftÅpen(false);
     setSide("velg");
-    if (fraOmstart) {
-      // After «Start på nytt»: focus the confirmation, placed above «Velg foreldre».
-      vis(t("melding.tilbakestilt"), "ok", true);
-    } else {
-      requestAnimationFrame(() => startTittel.current?.focus());
-      vis(t("melding.tilbakestilt"), "ok");
-    }
+    // Focus the confirmation, placed above «Velg foreldre».
+    vis(t("melding.tilbakestilt"), "ok", true);
   };
 
   const utfør = () => {
@@ -325,11 +319,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
       <header className="flex flex-col gap-4">
         {side === "velg" && (
           <div className="flex flex-col gap-1">
-            <h1
-              ref={startTittel}
-              tabIndex={-1}
-              className="break-words font-display text-3xl font-bold sm:text-4xl"
-            >
+            <h1 className="break-words font-display text-3xl font-bold sm:text-4xl">
               {t("app.tittel")}
             </h1>
             <p className="text-muted-foreground">{t("app.ingress")}</p>
@@ -382,7 +372,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
             <Button ref={avbrytKnapp} variant="outline" onClick={avbrytOmstart}>
               {t("omstart.avbryt")}
             </Button>
-            <Button onClick={() => tilbakestill(true)}>{t("omstart.bekreft")}</Button>
+            <Button onClick={tilbakestill}>{t("omstart.bekreft")}</Button>
           </div>
         </dialog>
         {side === "velg" && (
@@ -441,7 +431,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                     {t("velg.leggTil")}
                   </Button>
                 )}
-                <Button variant="outline" onClick={() => tilbakestill()}>
+                <Button variant="outline" onClick={tilbakestill}>
                   {t("velg.tilbakestill")}
                 </Button>
                 {neste.length === 2 && (

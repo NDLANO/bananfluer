@@ -156,3 +156,20 @@ for (const lang of ["nb", "nn"] as const) {
     );
   });
 }
+
+test("Tilbakestill på startsiden gir fokus på bekreftelsen over Velg foreldre", async ({
+  page,
+}) => {
+  await page.goto(`/?lang=nb`, { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: nb["velg.leggTil"], exact: true }).click();
+  await page.getByRole("button", { name: nb["velg.tilbakestill"], exact: true }).click();
+  await expect(page.locator(":focus")).toContainText("Alt er tilbakestilt.");
+  const over = await page.evaluate(
+    () =>
+      !!(
+        document.activeElement!.compareDocumentPosition(document.getElementById("h-velg")!) &
+        Node.DOCUMENT_POSITION_FOLLOWING
+      ),
+  );
+  expect(over).toBe(true);
+});
