@@ -1,5 +1,12 @@
 # Endringsnotat
 
+## Mer luft til venstre i grønne statusmerker
+
+- Behold designsystemets avrundede hjørner og øvrige utseende. Juster bare venstre innvendige avstand i de grønne merkene på foreldre og avkom fra tokenklassen `px-3` til `pl-4`; høyre avstand er uendret. Det lilla valgstatusmerket er uendret.
+- Dette er brukerens uttrykkelig godkjente avvik fra statusmerkets standardavstand, utført i appen med tokenbasert klasse, uten egne stilverdier eller endring av designsystemets filer.
+- Kontrollert i kjørende app på bokmål og nynorsk ved 1280, 744 og 320 px. Venstre avstand er 16 px mot uendret 12 px til høyre; fullt avrundede hjørner er beholdt. Skjermbilde bekrefter tekstplasseringen ved 744 px.
+- `npm run verify` består (exit 0): 25 enhetstester, 24 nettlesertester, typekontroll, produksjonsbygg og sikkerhetskontroll uten sårbarheter. Lint har 0 feil og 2 eksisterende advarsler i designsystemet. Endringen er ikke publisert.
+
 ## Valgstatus bare på Resultater og synlig kortkant
 
 - Fjern valgstatusen fra «Velg foreldre». Etter to foreldrevalg får «Gjennomfør krysning» fokus som før. På Resultater får valgstatusen fortsatt fokus, med knappen rett etter i Tab-rekkefølgen.
