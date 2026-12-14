@@ -9,7 +9,6 @@ import {
   CardContent,
   CardDescription,
   CardHeader,
-  CardTitle,
   Checkbox,
   RadioGroup,
   RadioGroupItem,
@@ -522,7 +521,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                             <Card className="h-full">
                               <CardContent className="flex h-full flex-col items-center gap-3 p-5 text-center">
                                 <Flue f={g.fenotype} />
-                                <CardTitle className="text-base">{b}</CardTitle>
+                                <h3 className="font-display text-base font-semibold leading-tight">{b}</h3>
                                 <p className="font-display text-2xl font-bold">
                                   {t("resultater.antall", {
                                     antall: g.hanner.length + g.hunner.length,
