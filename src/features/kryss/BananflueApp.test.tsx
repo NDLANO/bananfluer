@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, it } from "vitest";
 import { oversett } from "@/i18n";
 import { BananflueApp } from "./BananflueApp";
@@ -6,6 +6,36 @@ import { BananflueApp } from "./BananflueApp";
 afterEach(cleanup);
 
 for (const lang of ["nb", "nn"] as const) {
+  it(`flytter fokus til Gjennomfør krysning etter to foreldrevalg (${lang})`, () => {
+    render(<BananflueApp lang={lang} />);
+    const navn = "Gjennomfør krysning";
+    const leggTil = screen.getByRole("button", { name: oversett(lang, "velg.leggTil") });
+    fireEvent.click(leggTil);
+    expect(screen.queryByRole("button", { name: navn })).toBeNull();
+    fireEvent.click(screen.getByRole("radio", { name: oversett(lang, "kjonn.Hann") }));
+    fireEvent.click(leggTil);
+    const knapp = screen.getByRole("button", { name: navn });
+    expect(knapp).toHaveTextContent(navn);
+    expect(knapp).toHaveFocus();
+    fireEvent.click(knapp);
+
+    const foreldre = screen.getByRole("region", {
+      name: oversett(lang, "resultater.foreldreBrukt"),
+    });
+    fireEvent.click(
+      within(foreldre).getByRole("button", {
+        name: new RegExp(`^${oversett(lang, "resultater.velgHunn")}:`),
+      }),
+    );
+    expect(screen.queryByRole("button", { name: navn })).toBeNull();
+    fireEvent.click(
+      within(foreldre).getByRole("button", {
+        name: new RegExp(`^${oversett(lang, "resultater.velgHann")}:`),
+      }),
+    );
+    expect(screen.getByRole("button", { name: navn })).toHaveFocus();
+  });
+
   it(`melder foreldrenummer med bare ett opplesningssignal (${lang})`, () => {
     const { container } = render(<BananflueApp lang={lang} />);
     const leggTil = screen.getByRole("button", { name: oversett(lang, "velg.leggTil") });

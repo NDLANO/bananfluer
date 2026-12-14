@@ -1,5 +1,13 @@
 # Endringsnotat
 
+## Fokus på Gjennomfør krysning
+
+- Knappen heter «Gjennomfør krysning» på begge målformer. Synlig tekst gir også skjermlesernavnet.
+- Fokus flyttes til knappen når den andre forelderen velges, både på startsiden og i Resultater. Andre oppdateringer flytter ikke fokus tilbake.
+- Ingen endring i arvelogikk, stilverdier, designsystem eller avhengigheter. Tester dekker begge valgflyter og målformer. Manuell skjermlesertest gjenstår.
+- Kontrollert i kjørende app på begge målformer ved 1280 og 320 px: knappen får fokus, og Enter gjennomfører første og neste krysning.
+- Samlet kontroll: lint og typekontroll består, alle 23 enhetstester og 18 av 24 nettlesertester består. Alle fire valgtester med nye fokuskrav består. Seks tidligere testproblemer gjenstår: to tvetydige oppslag på «Forelder 1» og fire visningstester med vannrett rulling ved 200 % tekst. Produksjonsbygg og audit ble ikke kjørt fordi verify stopper ved nettlesertestene. Plattformens byggkontroll er grønn.
+
 ## Nummererte bekreftelser uten doble opplesningssignaler
 
 - Bekreftelsen oppgir Forelder 1 eller Forelder 2 på begge målformer.

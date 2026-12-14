@@ -71,6 +71,11 @@ export function BananflueApp({ lang }: { lang: Lang }) {
   const lisensKnapp = useRef<HTMLButtonElement>(null);
   const lisensPanelId = useId();
   const meldingRef = useRef<HTMLDivElement>(null);
+  const kryssKnapp = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (neste.length === 2) kryssKnapp.current?.focus();
+  }, [neste.length]);
 
   useEffect(() => {
     if (melding?.fokus) {
@@ -384,7 +389,11 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                 <Button variant="outline" onClick={tilbakestill}>
                   {t("velg.tilbakestill")}
                 </Button>
-                {neste.length === 2 && <Button onClick={utfør}>{t("nav.krysning")}</Button>}
+                {neste.length === 2 && (
+                  <Button ref={kryssKnapp} onClick={utfør}>
+                    {t("nav.krysning")}
+                  </Button>
+                )}
               </div>
             </div>
             <div>
@@ -415,7 +424,11 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                   <Badge variant="secondary">
                     {t("resultater.valgtTilNeste", { antall: neste.length })}
                   </Badge>
-                  {neste.length === 2 && <Button onClick={utfør}>{t("nav.krysning")}</Button>}
+                  {neste.length === 2 && (
+                    <Button ref={kryssKnapp} onClick={utfør}>
+                      {t("nav.krysning")}
+                    </Button>
+                  )}
                 </div>
                 <div className="flex flex-wrap items-center gap-3">
                   <Kryssvelger />

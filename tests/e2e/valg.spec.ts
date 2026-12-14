@@ -18,6 +18,7 @@ for (const lang of ["nb", "nn"] as const) {
       await page.getByRole("radio", { name: t["kjonn.Hann"], exact: true }).check();
       await add.click();
       const kryss = page.getByRole("button", { name: t["nav.krysning"], exact: true });
+      await expect(kryss).toBeFocused();
       await kryss.click();
       await expect(
         page.getByRole("heading", { name: t["resultater.avkom"], exact: true }),
@@ -61,6 +62,7 @@ for (const lang of ["nb", "nn"] as const) {
       await hann.focus();
       await page.keyboard.press("Enter");
       await expect(hann).toHaveAttribute("aria-pressed", "true");
+      await expect(kryss).toBeFocused();
       await expect(hann).toBeDisabled();
       await expect(page.getByText(`${t["kjonn.Hann"]} ${valgt}`, { exact: true })).toHaveCount(1);
       const andreValg = page.getByRole("button", {
