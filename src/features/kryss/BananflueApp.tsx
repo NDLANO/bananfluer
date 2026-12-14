@@ -9,7 +9,6 @@ import {
   CardContent,
   CardDescription,
   CardHeader,
-  CardTitle,
   Checkbox,
   RadioGroup,
   RadioGroupItem,
@@ -519,27 +518,44 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                               hunnValgt || hannValgt ? "rounded-lg ring-2 ring-primary" : undefined
                             }
                           >
-                            <Card className="h-full">
-                              <CardContent className="flex h-full flex-col items-center gap-3 p-5 text-center">
-                                <Flue f={g.fenotype} />
-                                <CardTitle className="text-base">{b}</CardTitle>
-                                <p className="font-display text-2xl font-bold">
+                            {/* Same layout as the parent cards: heading first, image on the left. */}
+                            <Card className="@container h-full">
+                              <CardHeader className="grid h-full grid-cols-1 content-start @xs:grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-2">
+                                <h3 className="@xs:col-start-2 @xs:row-start-1 font-display text-base font-semibold">
+                                  {b}
+                                </h3>
+                                <div className="@xs:col-start-1 @xs:row-span-6 @xs:row-start-1 @xs:self-center">
+                                  <Flue f={g.fenotype} størrelse="w-20 sm:w-32" />
+                                </div>
+                                <p className="@xs:col-start-2 text-sm">
                                   {t("resultater.antall", {
                                     antall: g.hanner.length + g.hunner.length,
                                   })}
                                 </p>
-                                <p className="text-sm text-muted-foreground">
+                                <p className="@xs:col-start-2 text-sm text-muted-foreground">
                                   {symbol("Hann")}{" "}
                                   {t("resultater.hanner", { antall: g.hanner.length })}
                                   {" · "}
                                   {symbol("Hunn")}{" "}
                                   {t("resultater.hunner", { antall: g.hunner.length })}
                                 </p>
-                                {hunnValgt &&
-                                  valgtMerke("Hunn", !!sistValgt && g.hunner.includes(sistValgt))}
-                                {hannValgt &&
-                                  valgtMerke("Hann", !!sistValgt && g.hanner.includes(sistValgt))}
-                                <div className="mt-auto flex flex-wrap justify-center gap-2">
+                                {hunnValgt && (
+                                  <div className="@xs:col-start-2">
+                                    {valgtMerke(
+                                      "Hunn",
+                                      !!sistValgt && g.hunner.includes(sistValgt),
+                                    )}
+                                  </div>
+                                )}
+                                {hannValgt && (
+                                  <div className="@xs:col-start-2">
+                                    {valgtMerke(
+                                      "Hann",
+                                      !!sistValgt && g.hanner.includes(sistValgt),
+                                    )}
+                                  </div>
+                                )}
+                                <div className="@xs:col-start-2 flex flex-wrap gap-2">
                                   <Button
                                     size="sm"
                                     variant={hunnValgt ? "default" : "secondary"}
@@ -571,7 +587,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                                     {t("resultater.velgHann")}
                                   </Button>
                                 </div>
-                              </CardContent>
+                              </CardHeader>
                             </Card>
                           </li>
                         );
