@@ -69,12 +69,12 @@ export function BananflueApp({ lang }: { lang: Lang }) {
   const [aktiv, setAktiv] = useState(0);
   const [ignorerKjonn, setIgnorerKjonn] = useState(false);
   const [melding, setMelding] = useState<Melding>(null);
-  const [lisensÅpen, setLisensÅpen] = useState(false);
   const [bekreftÅpen, setBekreftÅpen] = useState(false);
   const startKnapp = useRef<HTMLButtonElement>(null);
   const avbrytKnapp = useRef<HTMLButtonElement>(null);
   const startTittel = useRef<HTMLHeadingElement>(null);
   const lisensKnapp = useRef<HTMLButtonElement>(null);
+  const lisensDialog = useRef<HTMLDialogElement>(null);
   const lisensPanelId = useId();
   const meldingRef = useRef<HTMLDivElement>(null);
   const valgstatusRef = useRef<HTMLDivElement>(null);
@@ -176,7 +176,6 @@ export function BananflueApp({ lang }: { lang: Lang }) {
     setValg(STANDARD);
     setKjonn("Hunn");
     setIgnorerKjonn(false);
-    setLisensÅpen(false);
     setBekreftÅpen(false);
     setSide("velg");
     requestAnimationFrame(() => startTittel.current?.focus());
@@ -337,11 +336,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
               ))}
             </nav>
             <div className="ml-auto">
-              <Button
-                ref={startKnapp}
-                variant="ghost"
-                onClick={() => setBekreftÅpen(true)}
-              >
+              <Button ref={startKnapp} variant="ghost" onClick={() => setBekreftÅpen(true)}>
                 {t("nav.startPaNytt")}
               </Button>
             </div>
@@ -697,38 +692,37 @@ export function BananflueApp({ lang }: { lang: Lang }) {
           </div>
         )}
       </main>
-      <footer
-        className="sticky bottom-0 z-10 mt-auto shrink-0 bg-background"
-        onKeyDown={(e) => {
-          if (e.key === "Escape" && lisensÅpen) {
-            setLisensÅpen(false);
-            lisensKnapp.current?.focus();
-          }
-        }}
-      >
-        <div className="relative flex w-full items-center gap-2">
+      <footer className="sticky bottom-0 z-10 mt-auto shrink-0 bg-background">
+        <div className="flex w-full items-center gap-2">
           <div aria-hidden="true" className="h-1 flex-1 bg-primary" />
           <Button
             ref={lisensKnapp}
             type="button"
             variant="outline"
             size="icon"
-            aria-expanded={lisensÅpen}
-            aria-controls={lisensPanelId}
-            onClick={() => setLisensÅpen((åpen) => !åpen)}
+            onClick={() => lisensDialog.current?.showModal()}
           >
             <Copyright aria-hidden="true" />
             <span className="sr-only">{t("kreditering.knapp")}</span>
           </Button>
-          {lisensÅpen && (
-            <Card id={lisensPanelId} className="absolute right-0 bottom-full mb-2 w-full max-w-xs">
-              <CardHeader>
-                <CardDescription>{t("kreditering")}</CardDescription>
-                <CardDescription>{t("kreditering.illustrasjon")}</CardDescription>
-              </CardHeader>
-            </Card>
-          )}
         </div>
+        <dialog
+          ref={lisensDialog}
+          aria-labelledby={`${lisensPanelId}-tittel`}
+          onClose={() => lisensKnapp.current?.focus()}
+          className="fixed m-auto w-full max-w-md rounded-md border border-border bg-popover p-6 text-popover-foreground backdrop:bg-muted"
+        >
+          <h2 id={`${lisensPanelId}-tittel`} className="mb-4 font-display text-xl font-semibold">
+            {t("kreditering.knapp")}
+          </h2>
+          <p className="mt-2 leading-relaxed">{t("kreditering")}</p>
+          <p className="mt-2 leading-relaxed">{t("kreditering.illustrasjon")}</p>
+          <div className="mt-6 flex justify-end">
+            <Button variant="outline" onClick={() => lisensDialog.current?.close()}>
+              {t("kreditering.lukk")}
+            </Button>
+          </div>
+        </dialog>
       </footer>
     </div>
   );
