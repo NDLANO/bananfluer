@@ -59,7 +59,7 @@
   "resultater.velgHannLabel": "Velg hann: {beskrivelse}",
   "resultater.valgtIndivid": "{kjonn} valgt til neste kryss",
   "resultater.valgtTilNeste": "Valgt til neste kryss: {antall} av 2",
-  "oppsummering.tittel": "Resultater – oppsummering",
+  "oppsummering.tittel": "Oppsummering av resultater",
   "oppsummering.ignorer": "Ignorer kjønn (vis bare totaler)",
   "oppsummering.caption": "Fenotypefordeling for alle krysninger",
   "tabell.krysning": "Krysning",
