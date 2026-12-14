@@ -95,11 +95,11 @@ export function BananflueApp({ lang }: { lang: Lang }) {
     if (neste.length === 1) document.querySelector<HTMLElement>("[data-sist-valgt]")?.focus();
   }, [neste]);
 
-  const valgtMerke = (kjonn: Kjonn, sist: boolean) => (
+  const valgtMerke = (kjonn: Kjonn, sist: boolean, lesAlltid = false) => (
     <div
       tabIndex={sist ? -1 : undefined}
       data-sist-valgt={sist ? "" : undefined}
-      aria-hidden={sist ? undefined : true}
+      aria-hidden={sist || lesAlltid ? undefined : true}
     >
       <Badge variant="success" className="pl-4">
         {sist && <span className="sr-only">{t("melding.ok", { tekst: "" })}</span>}
@@ -258,7 +258,9 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                 {beskriv(f)}
               </p>
               {valgt && (
-                <div className="@xs:col-start-2">{valgtMerke(ind.kjonn, ind === sistValgt)}</div>
+                <div className="@xs:col-start-2">
+                  {valgtMerke(ind.kjonn, ind === sistValgt, true)}
+                </div>
               )}
               {children && <div className="@xs:col-start-2">{children}</div>}
             </CardHeader>
@@ -272,7 +274,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
               <p aria-hidden="true" className="text-sm text-muted-foreground">
                 {beskriv(f)}
               </p>
-              {valgt && valgtMerke(ind.kjonn, ind === sistValgt)}
+              {valgt && valgtMerke(ind.kjonn, ind === sistValgt, true)}
               {children}
             </CardContent>
           )}
@@ -319,28 +321,32 @@ export function BananflueApp({ lang }: { lang: Lang }) {
           </div>
         )}
         {side !== "velg" && (
-          <nav aria-label={t("nav.label")} className="flex flex-wrap gap-2 px-1">
-            <Button
-              ref={startKnapp}
-              variant="ghost"
-              aria-expanded={bekreftÅpen}
-              onClick={() => setBekreftÅpen(true)}
-            >
-              {t("nav.startPaNytt")}
-            </Button>
-            {SIDER.map((s) => (
+          <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+            <nav aria-label={t("nav.label")} className="flex flex-wrap gap-2">
+              {SIDER.map((s) => (
+                <Button
+                  key={s}
+                  size="sm"
+                  variant={s === side ? "default" : "ghost"}
+                  aria-current={s === side ? "page" : undefined}
+                  disabled={!kanÅpneSide(s, alleKryss.length)}
+                  onClick={() => gåTil(s)}
+                >
+                  {t(`nav.${s}` as Key)}
+                </Button>
+              ))}
+            </nav>
+            <div className="ml-auto">
               <Button
-                key={s}
-                size="sm"
-                variant={s === side ? "default" : "ghost"}
-                aria-current={s === side ? "page" : undefined}
-                disabled={!kanÅpneSide(s, alleKryss.length)}
-                onClick={() => gåTil(s)}
+                ref={startKnapp}
+                variant="ghost"
+                aria-expanded={bekreftÅpen}
+                onClick={() => setBekreftÅpen(true)}
               >
-                {t(`nav.${s}` as Key)}
+                {t("nav.startPaNytt")}
               </Button>
-            ))}
-          </nav>
+            </div>
+          </div>
         )}
       </header>
 
@@ -482,21 +488,23 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                         const valgt = neste.includes(p);
                         return (
                           <ForelderKort key={i} ind={p} nr={i + 1} valgt={valgt} kompakt>
-                            <Button
-                              size="sm"
-                              variant={valgt ? "default" : "secondary"}
-                              aria-pressed={valgt}
-                              disabled={kanLeggeTil(neste, p.kjonn) !== null}
-                              aria-label={t(
-                                erHunn ? "resultater.velgHunnLabel" : "resultater.velgHannLabel",
-                                { beskrivelse: beskriv(fenotype(p)) },
-                              )}
-                              onClick={() => {
-                                if (!valgt) velgNeste(p);
-                              }}
-                            >
-                              {t(erHunn ? "resultater.velgHunn" : "resultater.velgHann")}
-                            </Button>
+                            {!valgt && (
+                              <Button
+                                size="sm"
+                                variant={valgt ? "default" : "secondary"}
+                                aria-pressed={valgt}
+                                disabled={kanLeggeTil(neste, p.kjonn) !== null}
+                                aria-label={t(
+                                  erHunn ? "resultater.velgHunnLabel" : "resultater.velgHannLabel",
+                                  { beskrivelse: beskriv(fenotype(p)) },
+                                )}
+                                onClick={() => {
+                                  if (!valgt) velgNeste(p);
+                                }}
+                              >
+                                {t(erHunn ? "resultater.velgHunn" : "resultater.velgHann")}
+                              </Button>
+                            )}
                           </ForelderKort>
                         );
                       })}

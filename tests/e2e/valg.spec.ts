@@ -39,13 +39,21 @@ for (const lang of ["nb", "nn"] as const) {
       const hann = seksjon
         .getByRole("button", { name: new RegExp(`^${t["resultater.velgHann"]}:`) })
         .first();
+      // Valgte foreldre mister knappen sin; det grønne merket viser valget.
+      const erValgt = async (knapp: typeof hunn) => {
+        if (kilde === "foreldre") {
+          await expect(knapp).toHaveCount(0);
+        } else {
+          await expect(knapp).toHaveAttribute("aria-pressed", "true");
+          await expect(knapp).toBeDisabled();
+        }
+      };
       await expect(hunn).toHaveText(t["resultater.velgHunn"]);
       await expect(hann).toHaveText(t["resultater.velgHann"]);
       await expect(hunn).toHaveAttribute("aria-pressed", "false");
       await hunn.focus();
       await page.keyboard.press("Enter");
-      await expect(hunn).toHaveAttribute("aria-pressed", "true");
-      await expect(hunn).toBeDisabled();
+      await erValgt(hunn);
       await expect(hann).toHaveAttribute("aria-pressed", "false");
       await expect(hann).toBeEnabled();
       const andreHunner = page.getByRole("button", {
@@ -65,15 +73,13 @@ for (const lang of ["nb", "nn"] as const) {
         .getByRole("navigation")
         .getByRole("button", { name: t["nav.resultater"], exact: true })
         .click();
-      await expect(hunn).toHaveAttribute("aria-pressed", "true");
-      await expect(hunn).toBeDisabled();
+      await erValgt(hunn);
       await hann.focus();
       await page.keyboard.press("Enter");
-      await expect(hann).toHaveAttribute("aria-pressed", "true");
+      await erValgt(hann);
       await expect(valgstatus).toBeFocused();
       await page.keyboard.press("Tab");
       await expect(kryss).toBeFocused();
-      await expect(hann).toBeDisabled();
       await expect(page.getByText(`${t["kjonn.Hann"]} ${valgt}`, { exact: true })).toHaveCount(1);
       const andreValg = page.getByRole("button", {
         pressed: false,

@@ -19,7 +19,7 @@ for (const lang of ["nb", "nn"] as const) {
       return bilde?.complete && bilde.naturalWidth > 0;
     });
     const nav = page.getByRole("navigation", { name: t["nav.label"], exact: true });
-    const start = nav.getByRole("button", { name: "Start på nytt", exact: true });
+    const start = page.getByRole("button", { name: "Start på nytt", exact: true });
     const resultat = nav.getByRole("button", { name: t["nav.resultater"], exact: true });
     const oppsummering = nav.getByRole("button", { name: t["nav.oppsummering"], exact: true });
     const leggTil = page.getByRole("button", { name: t["velg.leggTil"], exact: true });
@@ -65,7 +65,10 @@ for (const lang of ["nb", "nn"] as const) {
       .getByRole("region", { name: t["resultater.foreldreBrukt"].split("{nr}")[0] })
       .getByRole("button");
     await expect(foreldre).toHaveCount(2);
-    for (const forelder of await foreldre.all()) await forelder.click();
+    await foreldre.first().click();
+    await expect(foreldre).toHaveCount(1);
+    await foreldre.first().click();
+    await expect(foreldre).toHaveCount(0);
     await expect(krysning).toBeVisible();
     await krysning.focus();
     await page.keyboard.press("Enter");
@@ -110,11 +113,10 @@ for (const lang of ["nb", "nn"] as const) {
     await resultat.click();
     await expect(kryssvelger.getByRole("button")).toHaveCount(2);
     await foreldre.first().click();
-    const valgt = foreldre.first();
-    await expect(valgt).toHaveAttribute("aria-pressed", "true");
+    await expect(foreldre).toHaveCount(1);
     await start.click();
     await avbryt.click();
-    await expect(valgt).toHaveAttribute("aria-pressed", "true");
+    await expect(foreldre).toHaveCount(1);
     await expect(kryssvelger.getByRole("button")).toHaveCount(2);
     await start.click();
     await bekreft.focus();
