@@ -427,7 +427,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
               </fieldset>
               <div className="flex flex-wrap justify-end gap-3 sm:ml-auto">
                 {pForeldre.length < 2 && (
-                  <Button size="sm" onClick={leggTil}>
+                  <Button onClick={leggTil}>
                     {t("velg.leggTil")}
                   </Button>
                 )}
