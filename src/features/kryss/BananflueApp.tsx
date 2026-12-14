@@ -431,14 +431,14 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                     {t("velg.leggTil")}
                   </Button>
                 )}
-                <Button variant="outline" onClick={tilbakestill}>
-                  {t("velg.tilbakestill")}
-                </Button>
                 {neste.length === 2 && (
                   <Button ref={startKryssKnapp} onClick={utfør}>
                     {t("nav.krysning")}
                   </Button>
                 )}
+                <Button variant="outline" onClick={tilbakestill}>
+                  {t("velg.tilbakestill")}
+                </Button>
               </div>
             </div>
             <div>
