@@ -85,14 +85,18 @@ for (const lang of ["nb", "nn"] as const) {
     fireEvent.click(leggTil);
     const live = container.querySelector('[aria-live="polite"]');
     expect(live).toHaveTextContent(
-      lang === "nb" ? "Forelder 1 er lagt til." : "Forelder 1 er lagd til.",
+      `${lang === "nb" ? "Forelder 1 er lagt til." : "Forelder 1 er lagd til."} ${oversett(lang, "melding.fortsattPaKnapp", { knapp: oversett(lang, "velg.leggTil") })}`,
     );
+    expect(leggTil).toBeInTheDocument();
     expect(live?.querySelector('[role="alert"], [role="status"], [aria-live]')).toBeNull();
     expect(live?.contains(document.activeElement)).toBe(false);
     fireEvent.click(screen.getByRole("radio", { name: oversett(lang, "kjonn.Hann") }));
     fireEvent.click(leggTil);
     expect(live).toHaveTextContent(
       lang === "nb" ? "Forelder 2 er lagt til." : "Forelder 2 er lagd til.",
+    );
+    expect(live).not.toHaveTextContent(
+      oversett(lang, "melding.fortsattPaKnapp", { knapp: "" }).split(" knappen")[0],
     );
     fireEvent.click(screen.getByRole("button", { name: oversett(lang, "nav.krysning") }));
     expect(document.activeElement).toHaveTextContent(

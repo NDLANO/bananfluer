@@ -73,6 +73,7 @@
   "melding.ok": "Utført: {tekst}",
   "melding.feil": "Kan ikke utføres: {tekst}",
   "melding.lagtTil": "Forelder {nr} er lagt til.",
+  "melding.fortsattPaKnapp": "Du står fortsatt på knappen {knapp}.",
   "melding.bareTo": "Du kan bare velge to foreldre.",
   "melding.motsattP": "Forelder 2 må ha motsatt kjønn av forelder 1.",
   "melding.harTo": "Du har allerede valgt to foreldre til neste kryss.",

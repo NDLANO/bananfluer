@@ -73,6 +73,7 @@
   "melding.ok": "Utført: {tekst}",
   "melding.feil": "Kan ikkje utførast: {tekst}",
   "melding.lagtTil": "Forelder {nr} er lagd til.",
+  "melding.fortsattPaKnapp": "Du står framleis på knappen {knapp}.",
   "melding.bareTo": "Du kan berre velje to foreldre.",
   "melding.motsattP": "Forelder 2 må ha motsett kjønn av forelder 1.",
   "melding.harTo": "Du har alt valt to foreldre til neste krysning.",

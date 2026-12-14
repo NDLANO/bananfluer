@@ -31,7 +31,13 @@ import {
 import { kanÅpneSide, type Side } from "./navigasjon";
 import illustrasjon from "./fluer-og-arv.webp.asset.json";
 const SIDER: Side[] = ["resultater", "oppsummering"];
-type Melding = { tekst: string; type: "ok" | "feil"; id: number; fokus: boolean } | null;
+type Melding = {
+  tekst: string;
+  type: "ok" | "feil";
+  id: number;
+  fokus: boolean;
+  tillegg?: string;
+} | null;
 
 const STANDARD: Fenotype = { ant: "Normal", oye: "Rød", kropp: "Grå", vinge: "Normal" };
 
@@ -93,8 +99,9 @@ export function BananflueApp({ lang }: { lang: Lang }) {
     startKnapp.current?.focus();
   };
 
-  const vis = (tekst: string, type: "ok" | "feil", fokus = false) =>
+  const vis = (tekst: string, type: "ok" | "feil", fokus = false, tillegg?: string) =>
     setMelding({
+      tillegg,
       tekst: t(type === "ok" ? "melding.ok" : "melding.feil", { tekst }),
       type,
       id: Date.now(),
@@ -114,7 +121,12 @@ export function BananflueApp({ lang }: { lang: Lang }) {
     const ny = [...pForeldre, lagPForelder(valg, kjonn)];
     setPForeldre(ny);
     if (ny.length === 2) setNeste(ny);
-    vis(t("melding.lagtTil", { nr: ny.length }), "ok");
+    vis(
+      t("melding.lagtTil", { nr: ny.length }),
+      "ok",
+      false,
+      ny.length < 2 ? t("melding.fortsattPaKnapp", { knapp: t("velg.leggTil") }) : undefined,
+    );
   };
 
   const tilbakestill = () => {
@@ -327,7 +339,10 @@ export function BananflueApp({ lang }: { lang: Lang }) {
           {melding && (
             <div key={melding.id} ref={meldingRef} tabIndex={-1}>
               <Alert role="none" variant={melding.type === "ok" ? "success" : "destructive"}>
-                <AlertDescription>{melding.tekst}</AlertDescription>
+                <AlertDescription>
+                  {melding.tekst}
+                  {melding.tillegg && <span className="sr-only"> {melding.tillegg}</span>}
+                </AlertDescription>
               </Alert>
             </div>
           )}
