@@ -52,7 +52,9 @@ for (const lang of ["nb", "nn"] as const) {
       });
       for (const knapp of await andreHunner.all()) await expect(knapp).toBeDisabled();
       const valgt = lang === "nb" ? "valgt til neste kryss" : "valt til neste krysning";
-      await expect(page.getByText(`${t["kjonn.Hunn"]} ${valgt}`, { exact: true })).toHaveCount(1);
+      await expect(page.locator(":focus")).toHaveText(
+        `${t["melding.ok"].replace("{tekst}", "")}${t["kjonn.Hunn"]} ${valgt}`,
+      );
       await page
         .getByRole("navigation")
         .getByRole("button", { name: t["nav.oppsummering"], exact: true })

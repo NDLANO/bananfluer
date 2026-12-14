@@ -1,6 +1,13 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, type Locator, test, type Page } from "@playwright/test";
 import nb from "../../src/i18n/nb.json" with { type: "json" };
 import nn from "../../src/i18n/nn.json" with { type: "json" };
+
+// Page coordinates, so a focus scroll between measurements does not matter.
+const sideBoks = (l: Locator) =>
+  l.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    return { y: r.top + window.scrollY, height: r.height };
+  });
 
 async function kontrollerVisning(page: Page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
@@ -73,14 +80,16 @@ for (const lang of ["nb", "nn"] as const) {
           .getByRole("button", { name: new RegExp(`^${t["resultater.velgHann"]}:`) })
           .click();
         const avkom = page.getByRole("region", { name: t["resultater.avkom"], exact: true });
-        const valgstatus = page.getByText(t["resultater.valgtTilNeste"].replace("{antall}", "2"), {
+        const valgstatusTekst = t["resultater.valgtTilNeste"].replace("{antall}", "2");
+        const valgstatus = page.getByText(valgstatusTekst, {
           exact: true,
         });
         const kryssknapp = page.getByRole("button", { name: t["nav.krysning"], exact: true });
-        const foreldreBoks = await foreldre.boundingBox();
-        const avkomBoks = await avkom.boundingBox();
+        await expect(page.locator(":focus")).toContainText(valgstatusTekst);
+        const foreldreBoks = await sideBoks(foreldre);
+        const avkomBoks = await sideBoks(avkom);
         for (const element of [valgstatus, kryssknapp]) {
-          const boks = await element.boundingBox();
+          const boks = await sideBoks(element);
           expect(boks!.y + boks!.height).toBeLessThanOrEqual(foreldreBoks!.y);
           expect(boks!.y + boks!.height).toBeLessThanOrEqual(avkomBoks!.y);
         }

@@ -90,6 +90,25 @@ export function BananflueApp({ lang }: { lang: Lang }) {
     }
   }, [melding]);
 
+  // After the first choice the chosen button is disabled, so focus its green label (runs after the message effect).
+  useEffect(() => {
+    if (neste.length === 1) document.querySelector<HTMLElement>("[data-sist-valgt]")?.focus();
+  }, [neste]);
+
+  const valgtMerke = (kjonn: Kjonn, sist: boolean) => (
+    <div
+      tabIndex={sist ? -1 : undefined}
+      data-sist-valgt={sist ? "" : undefined}
+      aria-hidden={sist ? undefined : true}
+    >
+      <Badge variant="success" className="pl-4">
+        {sist && <span className="sr-only">{t("melding.ok", { tekst: "" })}</span>}
+        {t("resultater.valgtIndivid", { kjonn: t(`kjonn.${kjonn}` as Key) })}
+      </Badge>
+    </div>
+  );
+  const sistValgt = neste.length === 1 ? neste[0] : undefined;
+
   useEffect(() => {
     if (bekreftÅpen) avbrytKnapp.current?.focus();
   }, [bekreftÅpen]);
@@ -223,11 +242,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                 {beskriv(f)}
               </p>
               {valgt && (
-                <div className="@xs:col-start-2">
-                  <Badge variant="success" className="pl-4" aria-hidden="true">
-                    {t("resultater.valgtIndivid", { kjonn: t(`kjonn.${ind.kjonn}` as Key) })}
-                  </Badge>
-                </div>
+                <div className="@xs:col-start-2">{valgtMerke(ind.kjonn, ind === sistValgt)}</div>
               )}
               {children && <div className="@xs:col-start-2">{children}</div>}
             </CardHeader>
@@ -241,11 +256,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
               <p aria-hidden="true" className="text-sm text-muted-foreground">
                 {beskriv(f)}
               </p>
-              {valgt && (
-                <Badge variant="success" className="pl-4" aria-hidden="true">
-                  {t("resultater.valgtIndivid", { kjonn: t(`kjonn.${ind.kjonn}` as Key) })}
-                </Badge>
-              )}
+              {valgt && valgtMerke(ind.kjonn, ind === sistValgt)}
               {children}
             </CardContent>
           )}
@@ -518,16 +529,10 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                                   {symbol("Hunn")}{" "}
                                   {t("resultater.hunner", { antall: g.hunner.length })}
                                 </p>
-                                {hunnValgt && (
-                                  <Badge variant="success" className="pl-4" aria-hidden="true">
-                                    {t("resultater.valgtIndivid", { kjonn: t("kjonn.Hunn") })}
-                                  </Badge>
-                                )}
-                                {hannValgt && (
-                                  <Badge variant="success" className="pl-4" aria-hidden="true">
-                                    {t("resultater.valgtIndivid", { kjonn: t("kjonn.Hann") })}
-                                  </Badge>
-                                )}
+                                {hunnValgt &&
+                                  valgtMerke("Hunn", !!sistValgt && g.hunner.includes(sistValgt))}
+                                {hannValgt &&
+                                  valgtMerke("Hann", !!sistValgt && g.hanner.includes(sistValgt))}
                                 <div className="mt-auto flex flex-wrap justify-center gap-2">
                                   <Button
                                     size="sm"
