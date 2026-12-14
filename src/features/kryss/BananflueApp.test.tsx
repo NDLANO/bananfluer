@@ -96,7 +96,7 @@ for (const lang of ["nb", "nn"] as const) {
       lang === "nb" ? "Forelder 2 er lagt til." : "Forelder 2 er lagd til.",
     );
     expect(live).not.toHaveTextContent(
-      oversett(lang, "melding.fortsattPaKnapp", { knapp: "" }).split(" knappen")[0],
+      oversett(lang, "melding.fortsattPaKnapp", { knapp: "" }).split(" knappen")[0] ?? "",
     );
     fireEvent.click(screen.getByRole("button", { name: oversett(lang, "nav.krysning") }));
     expect(document.activeElement).toHaveTextContent(

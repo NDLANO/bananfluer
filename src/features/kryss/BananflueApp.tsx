@@ -36,7 +36,7 @@ type Melding = {
   type: "ok" | "feil";
   id: number;
   fokus: boolean;
-  tillegg?: string;
+  tillegg: string | undefined;
 } | null;
 
 const STANDARD: Fenotype = { ant: "Normal", oye: "Rød", kropp: "Grå", vinge: "Normal" };
