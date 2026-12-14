@@ -159,7 +159,12 @@ export function BananflueApp({ lang }: { lang: Lang }) {
     const feil = kanLeggeTil(neste, ind.kjonn);
     if (feil) return vis(t(feil === "fullt" ? "melding.harTo" : "melding.motsatt"), "feil");
     setNeste([...neste, ind]);
-    vis(t("melding.valgtNeste", { kjonn: t(`kjonn.${ind.kjonn}` as Key) }), "ok");
+    // The chosen button becomes disabled and loses focus, so focus the confirmation instead.
+    vis(
+      t("melding.valgtNeste", { kjonn: t(`kjonn.${ind.kjonn}` as Key) }),
+      "ok",
+      neste.length === 0,
+    );
   };
 
   const symbol = (k: Kjonn) => {
