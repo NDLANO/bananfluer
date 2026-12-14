@@ -62,7 +62,7 @@
   "oppsummering.tittel": "Oppsummering av resultater",
   "oppsummering.tabellNavn": "Tabell for krysning {nr}",
   "oppsummering.krysningTittel": "Krysning {nr}: {antall} levende avkom",
-  "oppsummering.ignorer": "Ignorer kjønn (vis bare totaler)",
+  "oppsummering.ignorer": "Ignorer kjønn og vis bare totaler",
   "tabell.fenotype": "Fenotype",
   "tabell.antall": "Antall",
   "tabell.andel": "Andel",
