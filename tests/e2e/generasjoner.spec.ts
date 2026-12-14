@@ -14,29 +14,25 @@ for (const lang of ["nb", "nn"] as const) {
       ),
     );
     await page
-      .getByRole("combobox", { name: new RegExp(`^${t["felt.antenner"]}:`) })
+      .getByRole("combobox", { name: t["felt.antenner"], exact: true })
       .selectOption("Aristapedia");
     await page
       .getByRole("combobox", { name: t["felt.oyefarge"], exact: true })
       .selectOption("Hvit");
+    await page.getByRole("combobox", { name: t["felt.kropp"], exact: true }).selectOption("Sort");
     await page
-      .getByRole("combobox", { name: new RegExp(`^${t["felt.kropp"]}:`) })
-      .selectOption("Sort");
-    await page
-      .getByRole("combobox", { name: new RegExp(`^${t["felt.vinger"]}:`) })
+      .getByRole("combobox", { name: t["felt.vinger"], exact: true })
       .selectOption("Redusert");
     const add = page.getByRole("button", { name: t["velg.leggTil"], exact: true });
     await add.click();
     await page.getByRole("radio", { name: t["kjonn.Hann"], exact: true }).check();
     await page
-      .getByRole("combobox", { name: new RegExp(`^${t["felt.antenner"]}:`) })
+      .getByRole("combobox", { name: t["felt.antenner"], exact: true })
       .selectOption("Normal");
     await page.getByRole("combobox", { name: t["felt.oyefarge"], exact: true }).selectOption("Rød");
+    await page.getByRole("combobox", { name: t["felt.kropp"], exact: true }).selectOption("Grå");
     await page
-      .getByRole("combobox", { name: new RegExp(`^${t["felt.kropp"]}:`) })
-      .selectOption("Grå");
-    await page
-      .getByRole("combobox", { name: new RegExp(`^${t["felt.vinger"]}:`) })
+      .getByRole("combobox", { name: t["felt.vinger"], exact: true })
       .selectOption("Normal");
     await add.click();
     const kryss = page.getByRole("button", { name: t["nav.krysning"], exact: true });

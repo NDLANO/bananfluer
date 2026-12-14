@@ -16,18 +16,20 @@ for (const lang of ["nb", "nn"] as const) {
     ] as const) {
       const label = oversett(lang, `felt.${felt}`);
       const meny = screen.getByRole("combobox", { name: new RegExp(`^${label}`) });
-      expect(meny).toHaveAccessibleName(felt === "oyefarge" ? label : `${label}: ${standard}`);
+      expect(meny).toHaveAccessibleName(label);
+      expect(meny).not.toHaveAttribute("aria-label");
       expect(meny).toHaveAccessibleDescription("");
       expect(within(meny).getByRole("option", { name: standard })).toHaveProperty("selected", true);
       const option = within(meny).getByRole("option", { name: alternativ });
       fireEvent.change(meny, { target: { value: option.getAttribute("value") } });
-      expect(meny).toHaveAccessibleName(felt === "oyefarge" ? label : `${label}: ${alternativ}`);
+      expect(meny).toHaveAccessibleName(label);
+      expect(meny).not.toHaveAttribute("aria-label");
       expect(meny).toHaveAccessibleDescription("");
       expect(option).toHaveProperty("selected", true);
     }
     fireEvent.click(screen.getByRole("button", { name: oversett(lang, "velg.tilbakestill") }));
     const antenner = screen.getByRole("combobox", {
-      name: `${oversett(lang, "felt.antenner")}: Normale`,
+      name: oversett(lang, "felt.antenner"),
     });
     expect(antenner).toHaveAccessibleDescription("");
     expect(within(antenner).getByRole("option", { name: "Normale" })).toHaveProperty(

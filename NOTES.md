@@ -1,5 +1,13 @@
 # Endringsnotat
 
+## Samme opplesningsgrunnlag i alle egenskapsmenyer
+
+- Brukeren bekrefter at Øyefarge-prøven er best fordi verdien ikke gjentas, og ber om samme løsning i Antenner, Kropp og Vinger. Alle fire standard HTML-menyer bruker nå den synlige feltetiketten som navn og menyens egen valgt-tilstand. Ingen ekstra verdi i navnet eller sluttbeskrivelse.
+- Oppdaterte tester for begge målformer før rettelsen; to enhetstester feilet som forventet. Testene krever separat feltnavn og valgt alternativ før og etter endring. Nettlesertestenes menyoppslag følger de nye navnene.
+- Utseende, fokusrekkefølge, alternativtekster, arvelogikk og designsystem er uendret. Ingen nye avhengigheter. Faktisk NVDA-opplesning i de tre øvrige menyene må bekreftes av brukeren.
+- Kontroll i kjørende app består for alle fire menyer på bokmål og nynorsk ved 1280 og 320 px: Tab-rekkefølge, piltastvalg, valgt verdi, navn uten ekstra verdi og tilbakestilling. Alle 25 enhetstester består.
+- `npm run verify` består (exit 0): 25 enhetstester, 24 nettlesertester, typekontroll, produksjonsbygg og sikkerhetskontroll uten sårbarheter. Lint har 0 feil og 2 eksisterende advarsler i designsystemet. Endringen er ikke publisert.
+
 ## Avgrenset prøve med Øyefarge og NVDA
 
 - Bare Øyefarge/Augefarge bruker nå den synlige feltetiketten som tilgjengelig navn. Valgt verdi formidles gjennom standard HTML-meny, uten ekstra beskrivelse eller verdi i navnet. De tre andre menyene er uendret, slik at brukeren kan sammenligne.

@@ -43,7 +43,7 @@ for (const lang of ["nb", "nn"] as const) {
         ).toBeCloseTo(original * scale);
         await kontrollerVisning(page);
         await page
-          .getByRole("combobox", { name: new RegExp(`^${t["felt.antenner"]}:`) })
+          .getByRole("combobox", { name: t["felt.antenner"], exact: true })
           .selectOption("Aristapedia");
         await page
           .getByRole("combobox", { name: t["felt.oyefarge"], exact: true })
@@ -51,7 +51,7 @@ for (const lang of ["nb", "nn"] as const) {
         await page.getByRole("button", { name: t["velg.leggTil"], exact: true }).click();
         await page.getByRole("radio", { name: t["kjonn.Hann"], exact: true }).check();
         await page
-          .getByRole("combobox", { name: new RegExp(`^${t["felt.antenner"]}:`) })
+          .getByRole("combobox", { name: t["felt.antenner"], exact: true })
           .selectOption("Normal");
         await page
           .getByRole("combobox", { name: t["felt.oyefarge"], exact: true })
