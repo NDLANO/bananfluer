@@ -599,8 +599,11 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                   <Checkbox
                     checked={ignorerKjonn}
                     onCheckedChange={(v) => setIgnorerKjonn(v === true)}
+                    aria-labelledby="ignorer-tekst"
                   />
-                  {t("oppsummering.ignorer")}
+                  <span id="ignorer-tekst" aria-hidden="true">
+                    {t("oppsummering.ignorer")}
+                  </span>
                 </label>
                 {alleKryss.map((k, i) => {
                   const tot = k.avkom.length;
@@ -609,7 +612,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                   return (
                     <div key={i} className="flex flex-col gap-2">
                       <h2 id={hid} className="mx-1 font-display text-lg font-semibold">
-                        {t("resultater.status", { nr: i + 1, antall: tot })}
+                        {t("oppsummering.krysningTittel", { nr: i + 1, antall: tot })}
                       </h2>
                       <div
                         role="region"
