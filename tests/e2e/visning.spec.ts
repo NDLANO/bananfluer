@@ -116,7 +116,8 @@ for (const lang of ["nb", "nn"] as const) {
         for (const tekst of prosenttekster) expect(tekst).toMatch(/^\d+,\d\u00a0%$/);
         await kontrollerVisning(page);
         const region = page.getByRole("region", {
-          name: new RegExp(`^${t["resultater.kryss"].replace("{nr}", "1")}`),
+          name: t["oppsummering.tabellNavn"].replace("{nr}", "1"),
+          exact: true,
         });
         await region.focus();
         await expect(region).toBeFocused();

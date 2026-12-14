@@ -60,6 +60,7 @@
   "resultater.valgtIndivid": "{kjonn} valgt til neste kryss",
   "resultater.valgtTilNeste": "Valgt til neste kryss: {antall} av 2",
   "oppsummering.tittel": "Oppsummering av resultater",
+  "oppsummering.tabellNavn": "Tabell for krysning {nr}",
   "oppsummering.ignorer": "Ignorer kjønn (vis bare totaler)",
   "tabell.fenotype": "Fenotype",
   "tabell.antall": "Antall",

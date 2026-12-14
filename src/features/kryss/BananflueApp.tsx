@@ -613,11 +613,11 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                       </h2>
                       <div
                         role="region"
-                        aria-labelledby={hid}
+                        aria-label={t("oppsummering.tabellNavn", { nr: i + 1 })}
                         tabIndex={0}
                         className="mx-1 overflow-x-auto rounded-md border border-border bg-card"
                       >
-                        <table aria-labelledby={hid} className="w-full text-left text-sm">
+                        <table className="w-full text-left text-sm">
                           <thead className="bg-muted">
                             <tr>
                               {(ignorerKjonn

@@ -72,9 +72,18 @@ for (const lang of ["nb", "nn"] as const) {
       const krysninger = page.getByRole("table");
       await expect(krysninger).toHaveCount(generasjon);
       for (let nr = 1; nr <= generasjon; nr++) {
-        await expect(krysninger.nth(nr - 1)).toHaveAccessibleName(
-          new RegExp(`^${t["resultater.kryss"].replace("{nr}", String(nr))}:`),
-        );
+        await expect(
+          page.getByRole("region", {
+            name: t["oppsummering.tabellNavn"].replace("{nr}", String(nr)),
+            exact: true,
+          }),
+        ).toBeVisible();
+        await expect(
+          page.getByRole("heading", {
+            level: 2,
+            name: new RegExp(`^${t["resultater.kryss"].replace("{nr}", String(nr))}:`),
+          }),
+        ).toBeVisible();
       }
       const tabell = krysninger.nth(generasjon - 1);
       const rader = tabell.locator("tbody").getByRole("row");
