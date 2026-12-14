@@ -340,7 +340,6 @@ export function BananflueApp({ lang }: { lang: Lang }) {
               <Button
                 ref={startKnapp}
                 variant="ghost"
-                aria-expanded={bekreftÅpen}
                 onClick={() => setBekreftÅpen(true)}
               >
                 {t("nav.startPaNytt")}
