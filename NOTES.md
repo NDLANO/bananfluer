@@ -1,5 +1,13 @@
 # Endringsnotat
 
+## Gjeldende valg i nedtrekksmenyer
+
+- Alle fire egenskapsmenyene har en tilgjengelig beskrivelse, «Valgt: …» / «Valt: …», som følger gjeldende verdi og bruker samme oversettelse som alternativet i menyen.
+- Behold standard HTML-meny, feltetikett og native valgt-tilstand. Beskrivelsen knyttes med aria-describedby til skjult tekst, uten eget live-signal eller en ekstra stopp i leserekkefølgen. Ingen endring i utseende, modell, designsystem eller avhengigheter.
+- Den nye testen feilet først fordi beskrivelsen manglet. Den dekker standardvalg, endring i alle fire menyer og tilbakestilling på begge målformer.
+- Alle 25 enhetstester består. Kontroll i kjørende app består på begge målformer for alle menyer, standardvalg, endrede valg og tilbakestilling; piltastene er også kontrollert. Axe finner ingen WCAG A/AA-brudd på startsiden på begge målformer. Plattformens byggkontroll er grønn.
+- Manuell skjermlesertest gjenstår: faktisk ordlyd og eventuell gjentakelse fra nettleserens egen verdiopplesning avhenger av skjermleser og innstillinger.
+
 ## Fokus på Gjennomfør krysning
 
 - Knappen heter «Gjennomfør krysning» på begge målformer. Synlig tekst gir også skjermlesernavnet.

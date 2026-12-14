@@ -6,6 +6,28 @@ import { BananflueApp } from "./BananflueApp";
 afterEach(cleanup);
 
 for (const lang of ["nb", "nn"] as const) {
+  it(`beskriver gjeldende valg i alle nedtrekksmenyene (${lang})`, () => {
+    render(<BananflueApp lang={lang} />);
+    for (const [felt, standard, alternativ] of [
+      ["antenner", "Normale", "Aristapedia"],
+      ["oyefarge", lang === "nb" ? "Rød" : "Raud", lang === "nb" ? "Hvit" : "Kvit"],
+      ["kropp", "Grå", lang === "nb" ? "Sort" : "Svart"],
+      ["vinger", "Normale", "Reduserte"],
+    ] as const) {
+      const meny = screen.getByRole("combobox", { name: oversett(lang, `felt.${felt}`) });
+      const valgt = lang === "nb" ? "Valgt" : "Valt";
+      expect(meny).toHaveAccessibleDescription(`${valgt}: ${standard}.`);
+      const option = within(meny).getByRole("option", { name: alternativ });
+      fireEvent.change(meny, { target: { value: option.getAttribute("value") } });
+      expect(meny).toHaveAccessibleDescription(`${valgt}: ${alternativ}.`);
+      expect(option).toHaveProperty("selected", true);
+    }
+    fireEvent.click(screen.getByRole("button", { name: oversett(lang, "velg.tilbakestill") }));
+    expect(
+      screen.getByRole("combobox", { name: oversett(lang, "felt.antenner") }),
+    ).toHaveAccessibleDescription(`${lang === "nb" ? "Valgt" : "Valt"}: Normale.`);
+  });
+
   it(`flytter fokus til Gjennomfør krysning etter to foreldrevalg (${lang})`, () => {
     render(<BananflueApp lang={lang} />);
     const navn = "Gjennomfør krysning";
