@@ -233,11 +233,12 @@ export function BananflueApp({ lang }: { lang: Lang }) {
 
   const Kryssvelger = () => (
     <div role="group" aria-label={t("resultater.velgKryss")} className="flex flex-wrap gap-2">
-      {alleKryss.map((_, i) => (
+      {alleKryss.map((k, i) => (
         <Button
           key={i}
           size="sm"
           variant={i === aktiv ? "default" : "outline"}
+          aria-label={t("resultater.status", { nr: i + 1, antall: k.avkom.length })}
           aria-pressed={i === aktiv}
           onClick={() => setAktiv(i)}
         >
@@ -418,7 +419,9 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                 </div>
                 <div className="flex flex-wrap items-center gap-3">
                   <Kryssvelger />
-                  <p>{t("resultater.status", { nr: aktiv + 1, antall: gjeldende.avkom.length })}</p>
+                  <p aria-hidden="true">
+                    {t("resultater.status", { nr: aktiv + 1, antall: gjeldende.avkom.length })}
+                  </p>
                 </div>
                 <div className="grid grid-cols-1 items-start gap-6">
                   <section className="flex min-w-0 flex-col gap-4" aria-labelledby="h-res-foreldre">

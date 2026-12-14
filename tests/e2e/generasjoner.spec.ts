@@ -36,8 +36,9 @@ for (const lang of ["nb", "nn"] as const) {
       await expect(velger.getByRole("button")).toHaveCount(generasjon);
       await expect(
         velger.getByRole("button", {
-          name: t["resultater.kryss"].replace("{nr}", String(generasjon)),
-          exact: true,
+          name: new RegExp(
+            `^${t["resultater.status"].replace("{nr}", String(generasjon)).replace("{antall}", "\\d+")}$`,
+          ),
         }),
       ).toHaveAttribute("aria-pressed", "true");
       const grupper = page.getByRole("listitem");
@@ -112,7 +113,11 @@ for (const lang of ["nb", "nn"] as const) {
     // Fluer fra en tidligere krysning kan velges til en ny krysning.
     const velger = page.getByRole("group", { name: t["resultater.velgKryss"], exact: true });
     await velger
-      .getByRole("button", { name: t["resultater.kryss"].replace("{nr}", "1"), exact: true })
+      .getByRole("button", {
+        name: new RegExp(
+          `^${t["resultater.status"].replace("{nr}", "1").replace("{antall}", "\\d+")}$`,
+        ),
+      })
       .click();
     const avkom = page.getByRole("region", { name: t["resultater.avkom"], exact: true });
     await avkom
@@ -127,8 +132,9 @@ for (const lang of ["nb", "nn"] as const) {
     await expect(velger.getByRole("button")).toHaveCount(4);
     await expect(
       velger.getByRole("button", {
-        name: t["resultater.kryss"].replace("{nr}", "4"),
-        exact: true,
+        name: new RegExp(
+          `^${t["resultater.status"].replace("{nr}", "4").replace("{antall}", "\\d+")}$`,
+        ),
       }),
     ).toHaveAttribute("aria-pressed", "true");
   });

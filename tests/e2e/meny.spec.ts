@@ -78,8 +78,9 @@ for (const lang of ["nb", "nn"] as const) {
     await expect(kryssvelger.getByRole("button")).toHaveCount(2);
     await expect(
       kryssvelger.getByRole("button", {
-        name: t["resultater.kryss"].replace("{nr}", "2"),
-        exact: true,
+        name: new RegExp(
+          `^${t["resultater.status"].replace("{nr}", "2").replace("{antall}", "\\d+")}$`,
+        ),
       }),
     ).toHaveAttribute("aria-pressed", "true");
     await oppsummering.click();

@@ -27,5 +27,14 @@ for (const lang of ["nb", "nn"] as const) {
     );
     expect(document.activeElement?.closest('[aria-live="off"]')).not.toBeNull();
     expect(document.activeElement?.querySelector('[role="alert"]')).toBeNull();
+
+    const statusMønster = new RegExp(
+      `^${oversett(lang, "resultater.status", { nr: 1, antall: 0 }).replace("0", "\\d+")}$`,
+    );
+    const kryssKnapp = screen.getByRole("button", { name: statusMønster });
+    expect(kryssKnapp).toHaveTextContent(oversett(lang, "resultater.kryss", { nr: 1 }));
+    const statusTekst = screen.getByText(statusMønster);
+    expect(statusTekst).toHaveAttribute("aria-hidden", "true");
+    expect(kryssKnapp).toHaveAccessibleName(statusTekst.textContent ?? "");
   });
 }
