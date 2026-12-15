@@ -1,5 +1,8 @@
 # Oppgaver
 
+- [x] Erstatt alle 16 fluebilder og oppdater kreditering etter avklaring
+- [x] Kontroller nye bilder i appen og kjør kvalitetskontrollen
+
 - [x] Kontroller avgrenset prøve på Øyefarge med tastatur og enhetstester på begge målformer
 - [x] Bekreft Øyefarge-prøvens faktiske opplesning med NVDA/Chrome (brukeren foretrekker prøven uten repetert verdi)
 - [x] Gi de tre andre egenskapsmenyene samme løsning og kjør kvalitetskontrollen

@@ -58,7 +58,7 @@ Testene dekker arvereglene, begge målformer, flere generasjoner, valgte og lås
 ## Lisenser og kreditering
 
 - Tekster: Johan Vikan / NDLA, CC BY-SA 4.0, se `LICENSE-CONTENT.md`.
-- Fluebilder: BioRender, se `LICENSE-CONTENT.md`. Rettigheter til videre distribusjon må være dokumentert før endelig leveranse.
+- Fluebilder: Johan Vikan / NDLA, CC BY-SA 4.0, hentet fra johanrei78/bananflueweb og bekreftet 15. desember 2026. Se `LICENSE-CONTENT.md`.
 - Kildekode: GPL-3.0, se `LICENSE`.
 - Oppstartsillustrasjon «Fluer og arv»: laget med KI i Lovable (OpenAI), CC BY-SA 4.0. Dekorativ, ikke en faglig framstilling av arvefordeling.
 - Satoshi-fontene er selvhostet i `public/fonts/`; lisensdokumentasjon må avklares.

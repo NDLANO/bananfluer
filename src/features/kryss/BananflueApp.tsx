@@ -29,6 +29,7 @@ import {
 
 import { kanÅpneSide, type Side } from "./navigasjon";
 import illustrasjon from "./fluer-og-arv.webp.asset.json";
+import { fluebilder } from "./fluebilder";
 const SIDER: Side[] = ["resultater", "oppsummering"];
 type Melding = {
   tekst: string;
@@ -235,7 +236,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
     beskrevet?: boolean;
   }) => (
     <img
-      src={`/images/${bildekode(f)}.webp`}
+      src={fluebilder[bildekode(f)]}
       alt={beskrevet ? t("bilde.alt", { beskrivelse: beskriv(f) }) : ""}
       width={320}
       height={320}

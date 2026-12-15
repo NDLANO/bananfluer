@@ -4,7 +4,10 @@ Tekster og forklaringer i appen (`src/i18n/nb.json` og `src/i18n/nn.json`) er la
 Creative Commons Navngivelse-DelPåSammeVilkår 4.0 Internasjonal (CC BY-SA 4.0):
 https://creativecommons.org/licenses/by-sa/4.0/deed.no
 
-Fluebildene i `public/images/` har BioRender som opphaver.
+De nye fluebildene er laget av Johan Vikan / NDLA og deles under CC BY-SA 4.0,
+med samme kreditering og lisens som tekstinnholdet (bekreftet 15. desember 2026).
+Kilde: https://github.com/johanrei78/bananflueweb/tree/main/images
+Bildene brukes via pekere i `src/features/kryss/fluebilder/`.
 
 Kildekoden er lisensiert under GPL-3.0 (se `LICENSE`).
 

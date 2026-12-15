@@ -1,5 +1,15 @@
 # Endringsnotat
 
+## Nye fluebilder
+
+- Erstatt alle 16 fluebilder fra johanrei78/bananflueweb med tapsfri WebP. Filnavn og kobling til egenskaper beholdes; arveregler og gruppering endres ikke.
+- Brukeren har bekreftet samme opphav og lisens som tekstinnholdet: Johan Vikan / NDLA, CC BY-SA 4.0. Oppdater begge målformer, lisensdokumentasjon og README.
+- Bildene lastes fra appens eget opphav via Lovables bildepekere. Ingen nye avhengigheter eller endringer i utforming.
+- Kontrollen i kjørende app består for alle 16 bildevarianter, første krysning, kreditering og 320 px uten vannrett rulling.
+- `npm run verify` består med installert Chromium via `CHROMIUM_PATH`: 25 enhetstester, 26 nettlesertester, lint (0 feil, 2 eksisterende advarsler), typekontroll, produksjonsbygg og audit uten sårbarheter. Lisensdialogtesten venter nå på klientens aktive knapp i stedet for networkidle. Ingen endring i appens fokus eller dialogoppførsel.
+- Endringen er ikke publisert. Tidligere åpne krav om fagsjekk, nynorsk språkvask, menneskelig skjermlesertest og NDLA-hosting gjelder fortsatt.
+
+
 ## Samme opplesningsgrunnlag i alle egenskapsmenyer
 
 - Brukeren bekrefter at Øyefarge-prøven er best fordi verdien ikke gjentas, og ber om samme løsning i Antenner, Kropp og Vinger. Alle fire standard HTML-menyer bruker nå den synlige feltetiketten som navn og menyens egen valgt-tilstand. Ingen ekstra verdi i navnet eller sluttbeskrivelse.
