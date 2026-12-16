@@ -336,3 +336,4 @@ Det vedlagte NDLA-designsystemet har ingen dialogkomponent (den eldre pakken `@n
 - Tekstområdet i header og hovedinnhold får `pl-0.5` fra den tokenbaserte avstandsskalaen (2 px ved vanlig tekststørrelse).
 - Stripene øverst og nederst beholder plassering og bredde. Ingen komponenter er omskinnet; ingen tekst eller logikk er endret.
 - Nettleserkontroll ved 1280, 632 og 320 px bekrefter 2 px innrykk, uendret start på begge stripene og ingen vannrett rulling. Krysninger og Oppsummering er også kontrollert med samme innrykk. Plattformens byggkontroll er grønn.
+- Hele `npm run verify` besto med `CHROMIUM_PATH=/usr/bin/chromium`: 25 enhetstester, 26 nettlesertester, lint, typesjekk, produksjonsbygg og avhengighetskontroll. Første kjøring stoppet fordi testmiljøets standardsti til Chromium ikke fantes.
