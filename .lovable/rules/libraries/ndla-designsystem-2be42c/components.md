@@ -105,6 +105,8 @@ import { Checkbox } from "@/design-system/ndla-designsystem-2be42c"
 import { FullscreenButton } from "@/design-system/ndla-designsystem-2be42c"
 ```
 
+Bruk for å åpne innbygd innhold i eget vindu, og derfra gå til eller avslutte ekte fullskjerm. Ikonet følger handlingen i den aktuelle visningsformen.
+
 **Props:**
 
 | Prop | Type | Default |
@@ -112,6 +114,19 @@ import { FullscreenButton } from "@/design-system/ndla-designsystem-2be42c"
 | `embeddedLabel` | string | `Åpne i eget vindu` |
 | `fullscreenLabel` | string | `Åpne i fullskjerm` |
 | `exitLabel` | string | `Gå ut av fullskjerm` |
+| `ref` | any | `—` |
+
+**Examples:**
+
+_Vindus- og fullskjermkontroll_
+```tsx
+<FullscreenButton embeddedLabel="Åpne i eget vindu" fullscreenLabel="Åpne i fullskjerm" exitLabel="Gå ut av fullskjerm" />
+```
+
+**Avoid:**
+
+- Ikke vis fullskjermikon for handlingen som åpner eget vindu fra en iframe.
+- Ikke erstatt den felles kontrollen med en egen knapp med avvikende ikon eller handling.
 
 ### Input
 
