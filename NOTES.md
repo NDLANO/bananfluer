@@ -325,6 +325,7 @@ Som elev vil jeg velge to P-foreldre, krysse dem, velge avkom til nye kryss og s
 - Ingen nye tekster, avhengigheter eller endringer i genetikkmodellen.
 - Nettleserkontroll på bokmål og nynorsk ved 1280, 632 og 320 px: bakgrunnslaget er halvgjennomsiktig, dialogen passer i bredden, Avbryt får fokus, Escape returnerer fokus til Start på nytt, og bekreftet omstart fokuserer tilbakestillingsmeldingen. Visningen er også kontrollert i skjermbilder.
 - Faktisk opplesning i NVDA må fortsatt kontrolleres av et menneske.
+- `npm run verify` besto: lint uten feil (to eksisterende Fast Refresh-advarsler), typesjekk, 25 enhetstester, 26 nettlesertester med tilgjengelighetskontroller, produksjonsbygg og avhengighetskontroll uten funn på høy alvorlighet.
 
 ## Mangler i designsystemet: dialog
 
