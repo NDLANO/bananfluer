@@ -38,4 +38,36 @@ for (const lang of ["nb", "nn"]) {
     await expect(dialog).toHaveCount(0);
     await expect(button).toBeFocused();
   });
+
+  test(`knapp for eget vindu i iframe og fullskjerm i eget vindu (${lang})`, async ({
+    page,
+    context,
+    baseURL,
+  }) => {
+    const egetVindu = lang === "nb" ? "Åpne i eget vindu" : "Opne i eige vindauge";
+    const fullskjerm = lang === "nb" ? "Åpne i fullskjerm" : "Opne i fullskjerm";
+
+    // I eget vindu: knappen tilbyr fullskjerm og er tastaturbetjent.
+    await page.goto(`/?lang=${lang}`, { waitUntil: "domcontentloaded" });
+    const fsButton = page.getByRole("button", { name: fullskjerm });
+    await expect(fsButton).toBeVisible();
+    const boks = await fsButton.boundingBox();
+    expect(boks?.width).toBeGreaterThanOrEqual(24);
+    expect(boks?.height).toBeGreaterThanOrEqual(24);
+
+    // I iframe: knappen tilbyr å åpne i eget vindu og åpner ny fane ved klikk.
+    const src = new URL(`/?lang=${lang}`, baseURL).toString();
+    const embedPage = await context.newPage();
+    await embedPage.setContent(
+      `<iframe title="Bananfluer" src="${src}" style="width:744px;height:600px;border:0"></iframe>`,
+    );
+    const frame = embedPage.frameLocator('iframe[title="Bananfluer"]');
+    const embedButton = frame.getByRole("button", { name: egetVindu });
+    await expect(embedButton).toBeVisible();
+    const [popup] = await Promise.all([context.waitForEvent("page"), embedButton.click()]);
+    await expect(popup).toHaveURL(new RegExp(`[?&]lang=${lang}(?:&|$)`));
+    await expect(popup.getByRole("button", { name: fullskjerm })).toBeVisible();
+    await popup.close();
+    await embedPage.close();
+  });
 }

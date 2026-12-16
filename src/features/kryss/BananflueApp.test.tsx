@@ -114,4 +114,30 @@ for (const lang of ["nb", "nn"] as const) {
     expect(statusTekst).toHaveAttribute("aria-hidden", "true");
     expect(kryssKnapp).toHaveAccessibleName(statusTekst.textContent ?? "");
   });
+
+  it(`viser fullskjermknapp med riktig tekst i eget vindu og fullskjerm (${lang})`, () => {
+    Object.defineProperty(document, "fullscreenElement", {
+      configurable: true,
+      value: null,
+    });
+    render(<BananflueApp lang={lang} />);
+    const knapp = screen.getByRole("button", { name: oversett(lang, "visning.fullskjerm") });
+    expect(knapp).toBeInTheDocument();
+
+    Object.defineProperty(document, "fullscreenElement", {
+      configurable: true,
+      value: document.documentElement,
+    });
+    fireEvent(document, new Event("fullscreenchange"));
+    expect(screen.getByRole("button", { name: oversett(lang, "visning.avsluttFullskjerm") })).toBe(
+      knapp,
+    );
+
+    Object.defineProperty(document, "fullscreenElement", {
+      configurable: true,
+      value: null,
+    });
+    fireEvent(document, new Event("fullscreenchange"));
+    expect(screen.getByRole("button", { name: oversett(lang, "visning.fullskjerm") })).toBe(knapp);
+  });
 }

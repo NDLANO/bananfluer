@@ -10,6 +10,7 @@ import {
   CardDescription,
   CardHeader,
   Checkbox,
+  FullscreenButton,
   RadioGroup,
   RadioGroupItem,
 } from "@/design-system/ndla-designsystem-2be42c";
@@ -735,6 +736,11 @@ export function BananflueApp({ lang }: { lang: Lang }) {
             <Copyright aria-hidden="true" />
             <span className="sr-only">{t("kreditering.knapp")}</span>
           </Button>
+          <FullscreenButton
+            embeddedLabel={t("visning.egetVindu")}
+            fullscreenLabel={t("visning.fullskjerm")}
+            exitLabel={t("visning.avsluttFullskjerm")}
+          />
         </div>
         <dialog
           ref={lisensDialog}

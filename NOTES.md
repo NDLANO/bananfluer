@@ -337,3 +337,10 @@ Det vedlagte NDLA-designsystemet har ingen dialogkomponent (den eldre pakken `@n
 - Stripene øverst og nederst beholder plassering og bredde. Ingen komponenter er omskinnet; ingen tekst eller logikk er endret.
 - Nettleserkontroll ved 1280, 632 og 320 px bekrefter 2 px innrykk, uendret start på begge stripene og ingen vannrett rulling. Krysninger og Oppsummering er også kontrollert med samme innrykk. Plattformens byggkontroll er grønn.
 - Hele `npm run verify` besto med `CHROMIUM_PATH=/usr/bin/chromium`: 25 enhetstester, 26 nettlesertester, lint, typesjekk, produksjonsbygg og avhengighetskontroll. Første kjøring stoppet fordi testmiljøets standardsti til Chromium ikke fantes.
+
+## Knapp for eget vindu og fullskjerm – 16. desember 2026
+
+- Lagt til designsystemets `FullscreenButton` i bunnlinjen ved siden av «Opphav og lisens». Ingen stiloverstyringer eller nye avhengigheter.
+- Tekster lagt til i `src/i18n/nb.json` og `src/i18n/nn.json` (`visning.egetVindu`, `visning.fullskjerm`, `visning.avsluttFullskjerm`). `TODO(nn-språkvask)` for de tre nye nynorsktekstene.
+- I iframe viser knappen ikon for å åpne i eget vindu og åpner samme adresse med valgt målform i ny fane. I eget vindu viser den fullskjermikon og veksler mellom fullskjerm og vanlig visning.
+- Dekket av enhetstester (`src/features/kryss/BananflueApp.test.tsx`) og nettlesertester (`tests/e2e/kreditering.spec.ts`) på bokmål og nynorsk, inkludert visuell kontroll i eget vindu og i iframe.
