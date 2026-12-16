@@ -317,6 +317,15 @@ Som elev vil jeg velge to P-foreldre, krysse dem, velge avkom til nye kryss og s
 - `test:e2e` (Playwright + axe) og `verify` er ikke satt opp ennå.
 - Manuell tastaturtest og skjermlesertest er ikke gjort.
 
+## Omstart som overlay – 16. desember 2026
+
+- Omstartsdialogen beholder native `alertdialog`, Avbryt, Escape og eksisterende fokusstyring.
+- Bakgrunnslaget bruker `backdrop:bg-foreground/50` og dialogen `shadow-hard`, som i Populasjonsgenetikk (a194d046). Siden er synlig bak dialogen, men kan ikke betjenes før dialogen lukkes.
+- Fargen og skyggen kommer fra NDLA-designsystemet. Halv gjennomsiktighet er et bevisst avvik etter brukerens ønske om samme overlay som referanseprosjektet; designsystemet definerer ikke en egen dialogbakgrunn.
+- Ingen nye tekster, avhengigheter eller endringer i genetikkmodellen.
+- Nettleserkontroll på bokmål og nynorsk ved 1280, 632 og 320 px: bakgrunnslaget er halvgjennomsiktig, dialogen passer i bredden, Avbryt får fokus, Escape returnerer fokus til Start på nytt, og bekreftet omstart fokuserer tilbakestillingsmeldingen. Visningen er også kontrollert i skjermbilder.
+- Faktisk opplesning i NVDA må fortsatt kontrolleres av et menneske.
+
 ## Mangler i designsystemet: dialog
 
 Det vedlagte NDLA-designsystemet har ingen dialogkomponent (den eldre pakken `@ndla/primitives` hadde en). Lisensdialogen («Opphav og lisens») bruker derfor nettleserens egen `<dialog>` med farger, kantlinje, radius og knapper fra designsystemet. Det samme gjelder Betongblanding. Bakgrunnen bak dialogen er ikke definert i designsystemet. Forslag til eierne av designsystemet: legg til en tilgjengelig dialogkomponent (modal, fokushåndtering, Escape, fokusretur og dempet bakgrunn).

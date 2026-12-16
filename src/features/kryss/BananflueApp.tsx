@@ -370,7 +370,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
             event.preventDefault();
             avbrytOmstart();
           }}
-          className="fixed m-auto w-full max-w-md rounded-md border border-border bg-popover p-6 text-popover-foreground backdrop:bg-muted"
+          className="fixed m-auto w-full max-w-md rounded-md border border-border bg-popover p-6 text-popover-foreground shadow-hard backdrop:bg-foreground/50"
         >
           <h2 id={`${omstartId}-tittel`} className="mb-4 font-display text-xl font-semibold">
             {t("omstart.advarsel")}
