@@ -326,7 +326,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
   return (
     <div className="flex min-h-screen max-w-5xl flex-col gap-6 py-6 pr-4 sm:pr-6">
       <div aria-hidden="true" className="h-1 w-full shrink-0 bg-primary" />
-      <header className="flex flex-col gap-4">
+      <header className="flex flex-col gap-4 pl-0.5">
         {side === "velg" && (
           <div className="flex flex-col gap-1">
             <h1 className="break-words font-display text-3xl font-bold sm:text-4xl">
@@ -360,7 +360,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
         )}
       </header>
 
-      <main className="flex flex-1 flex-col gap-6">
+      <main className="flex flex-1 flex-col gap-6 pl-0.5">
         <dialog
           ref={omstartDialog}
           role="alertdialog"

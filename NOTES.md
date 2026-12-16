@@ -330,3 +330,9 @@ Som elev vil jeg velge to P-foreldre, krysse dem, velge avkom til nye kryss og s
 ## Mangler i designsystemet: dialog
 
 Det vedlagte NDLA-designsystemet har ingen dialogkomponent (den eldre pakken `@ndla/primitives` hadde en). Lisensdialogen («Opphav og lisens») bruker derfor nettleserens egen `<dialog>` med farger, kantlinje, radius og knapper fra designsystemet. Det samme gjelder Betongblanding. Bakgrunnen bak dialogen er ikke definert i designsystemet. Forslag til eierne av designsystemet: legg til en tilgjengelig dialogkomponent (modal, fokushåndtering, Escape, fokusretur og dempet bakgrunn).
+
+## Lite venstreinnrykk – 16. desember 2026
+
+- Tekstområdet i header og hovedinnhold får `pl-0.5` fra den tokenbaserte avstandsskalaen (2 px ved vanlig tekststørrelse).
+- Stripene øverst og nederst beholder plassering og bredde. Ingen komponenter er omskinnet; ingen tekst eller logikk er endret.
+- Nettleserkontroll ved 1280, 632 og 320 px bekrefter 2 px innrykk, uendret start på begge stripene og ingen vannrett rulling. Krysninger og Oppsummering er også kontrollert med samme innrykk. Plattformens byggkontroll er grønn.
