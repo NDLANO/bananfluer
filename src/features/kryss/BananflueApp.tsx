@@ -726,6 +726,11 @@ export function BananflueApp({ lang }: { lang: Lang }) {
       <footer className="sticky bottom-0 z-10 mt-auto shrink-0 bg-background">
         <div className="flex w-full items-center gap-2">
           <div aria-hidden="true" className="h-1 flex-1 bg-primary" />
+          <FullscreenButton
+            embeddedLabel={t("visning.egetVindu")}
+            fullscreenLabel={t("visning.fullskjerm")}
+            exitLabel={t("visning.avsluttFullskjerm")}
+          />
           <Button
             ref={lisensKnapp}
             type="button"
@@ -736,11 +741,6 @@ export function BananflueApp({ lang }: { lang: Lang }) {
             <Copyright aria-hidden="true" />
             <span className="sr-only">{t("kreditering.knapp")}</span>
           </Button>
-          <FullscreenButton
-            embeddedLabel={t("visning.egetVindu")}
-            fullscreenLabel={t("visning.fullskjerm")}
-            exitLabel={t("visning.avsluttFullskjerm")}
-          />
         </div>
         <dialog
           ref={lisensDialog}

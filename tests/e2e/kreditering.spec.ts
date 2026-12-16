@@ -50,10 +50,13 @@ for (const lang of ["nb", "nn"]) {
     // I eget vindu: knappen tilbyr fullskjerm og er tastaturbetjent.
     await page.goto(`/?lang=${lang}`, { waitUntil: "domcontentloaded" });
     const fsButton = page.getByRole("button", { name: fullskjerm });
+    const lisensButton = page.getByRole("button", { name: "Opphav og lisens" });
     await expect(fsButton).toBeVisible();
     const boks = await fsButton.boundingBox();
+    const lisensBoks = await lisensButton.boundingBox();
     expect(boks?.width).toBeGreaterThanOrEqual(24);
     expect(boks?.height).toBeGreaterThanOrEqual(24);
+    expect(lisensBoks?.x).toBeGreaterThan(boks?.x ?? 0);
 
     // I iframe: knappen tilbyr å åpne i eget vindu og åpner ny fane ved klikk.
     const src = new URL(`/?lang=${lang}`, baseURL).toString();
