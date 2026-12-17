@@ -1,5 +1,13 @@
 # Endringsnotat
 
+## Hvit flate med lilla over og under – 17. desember 2026
+
+- Erstatter topp- og bunnstripene med en hvit innholdsflate og lys lilla bakgrunn fra designsystemets `card`- og `muted`-tokens, inspirert av Traktorsimulator.
+- Etter brukerens presisering er det ingen sideinnramming, ekstra sidemarg, sidekant eller skygge. Den hvite flaten bruker hele iframe-bredden; tekstinnrykket og eksisterende høyreavstand beholdes.
+- Copyrightknappen ligger fortsatt lengst til høyre. Ingen tekster, komponentutseender, fokusregler eller genetikk er endret, og ingen nye avhengigheter er lagt til.
+- Nettleserkontroll består på alle tre sider på bokmål og nynorsk ved 1280, 632 og 320 px: full sidebredde, lilla bare over og under og ingen vannrett rulling. Skjermbilder av startsiden, Krysninger og Oppsummering er gjennomgått.
+- Eksisterende åpne punkter om fagsjekk, nynorsk språkvask og menneskelig skjermlesertest gjelder fortsatt.
+
 ## Nye fluebilder
 
 - Erstatt alle 16 fluebilder fra johanrei78/bananflueweb med tapsfri WebP. Filnavn og kobling til egenskaper beholdes; arveregler og gruppering endres ikke.

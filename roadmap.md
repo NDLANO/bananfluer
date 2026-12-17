@@ -1,5 +1,8 @@
 # Oppgaver
 
+- [x] Erstatt stripene med hvit boks og lys lilla over og under, uten sideinnramming eller ekstra sidemarg
+- [ ] Kontroller innrammingen på tre sider og kjør harnessen
+
 - [x] Erstatt alle 16 fluebilder og oppdater kreditering etter avklaring
 - [x] Kontroller nye bilder i appen og kjør kvalitetskontrollen
 
