@@ -67,9 +67,9 @@ Opphav og lisens vises under © i appen. Den tilknyttede designsystemkopien er l
 
 ## Før endelig leveranse
 
-- `TODO(fagsjekk)`: genetisk modell, biologiske forenklinger og fagtekst.
+- [x] Fagsjekk av genetisk modell, biologiske forenklinger og fagtekst er gjennomført (17.12.2026).
 - [x] Språkvask av bokmål og nynorsk, inkludert feilsider, er gjennomført (17.12.2026).
-- Menneskelig tastaturtest og stikkprøve med NVDA, VoiceOver eller ChromeVox.
+- [x] Manuell test med tastatur og skjermleser er gjennomført (17.12.2026).
 - Resterende avklaringer i `PROSJEKT.md`, dokumentasjon av tredjepartsrettigheter og kontroll av endelig NDLA-hosting.
 
 Se `NOTES.md` for kontrollresultater og `roadmap.md` for åpne oppgaver.

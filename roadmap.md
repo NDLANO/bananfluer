@@ -17,7 +17,7 @@
 - [x] Gi de tre andre egenskapsmenyene samme løsning og kjør kvalitetskontrollen
 
 - [x] Rett klippet fokusmarkering på egenskapsmenyene og kontroller smal skjerm
-- [ ] Bekreft faktisk opplesning i de tre øvrige menyene med NVDA/Chrome ved Tab og piltaster (venter på brukerens skjermlesertest)
+- [x] Bekreft faktisk opplesning i de tre øvrige menyene med NVDA/Chrome ved Tab og piltaster (manuell skjermlesertest meldt gjennomført 17.12.2026)
 
 - [x] Fjern valgstatus fra startsiden, behold fokus på resultatsidens valgstatus
 - [x] Kontroller og rett klipping av valgmarkeringen på foreldre og avkom i iframe
