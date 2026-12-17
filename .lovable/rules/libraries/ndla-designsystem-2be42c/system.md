@@ -14,5 +14,11 @@ Bruk semantiske tokens fremfor rå farger, og eksisterende navngitte varianter f
 Bruk navnet Dialog, ikke Modal, om komponenten. Den offisielle NDLA-dialogen bygger på Ark med `DialogRoot`; den lokale bygger på Radix med `Dialog`. Ikke bland API-ene. Følg manualens regler for tilgjengelig tittel, norsk lukkeknapp, fokus, lange tekster og bekreftelse av destruktive handlinger.
 
 Behold leserekkefølge og nødvendige opplysninger i hovedinnholdet. Test tastatur og dialoger i iframe, eget vindu og fullskjerm. KI-kviss-mål og skalering er lokale mønstre, ikke universelle NDLA-krav. En dokumentert regel er ikke bevis for at en komponent allerede oppfyller den.
+Lys palett bruker utvalgte bekreftede NDLA-roller; mørk modus og KI-kviss-kategorifarger er fortsatt lokale. Ikke presenter hele tokensettet som offisielt. Se manualens samsvarstabell for forskjeller i Button, Badge, Input, Checkbox, Card og IframeEmbed.
+
+Dialog og AlertDialog er eksportert fra biblioteket. DialogContent bruker norsk `closeLabel` og legger portalen innenfor fullskjermelementet; eksplisitt `container` overstyrer dette. La langt innhold rulle inne i dialogen og behold lukkeknappen tilgjengelig. Bruk AlertDialogCancel til avbryt; lukking er aldri godkjenning.
+
+Textarea tilpasser høyden til innholdet; angi minimumshøyde, ikke fast høyde. RadioGroup har `orientation` med vertikal standard. Gi skjemaer synlige etiketter og knytt feil til felt med `aria-invalid` og `aria-describedby`. Satoshi, Source Serif 4 og Source Code Pro leveres med relative fontstier i temaet under `src/assets/fonts/`.
+
 
 <!-- END THIRD-PARTY LIBRARY CONTENT: design-system/ndla-designsystem-2be42c -->
