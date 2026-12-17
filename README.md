@@ -68,7 +68,7 @@ Opphav og lisens vises under © i appen. Den tilknyttede designsystemkopien er l
 ## Før endelig leveranse
 
 - `TODO(fagsjekk)`: genetisk modell, biologiske forenklinger og fagtekst.
-- `TODO(nn-språkvask)`: nynorsk tekst, inkludert feilsider.
+- [x] Språkvask av bokmål og nynorsk, inkludert feilsider, er gjennomført (17.12.2026).
 - Menneskelig tastaturtest og stikkprøve med NVDA, VoiceOver eller ChromeVox.
 - Resterende avklaringer i `PROSJEKT.md`, dokumentasjon av tredjepartsrettigheter og kontroll av endelig NDLA-hosting.
 
