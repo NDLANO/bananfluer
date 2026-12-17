@@ -18,7 +18,7 @@ for (const lang of ["nb", "nn"]) {
     await expect(dialog).toBeVisible();
     await expect(dialog).toContainText("Johan Vikan / NDLA");
     await expect(dialog).not.toContainText("BioRender");
-    await expect(dialog).toContainText("CC BY-SA 4.0");
+    await expect(dialog).toContainText("CC BY–SA 4.0");
     await expect(dialog).toBeInViewport();
     await expect(dialog.getByRole("button", { name: "Lukk", exact: true })).toBeFocused();
     await page.waitForFunction(() => document.getAnimations().length === 0);

@@ -9,10 +9,10 @@ for (const lang of ["nb", "nn"] as const) {
   it(`formidler valgt alternativ uten ekstra beskrivelse i nedtrekksmenyene (${lang})`, () => {
     render(<BananflueApp lang={lang} />);
     for (const [felt, standard, alternativ] of [
-      ["antenner", "Normale", "Aristapedia"],
-      ["oyefarge", lang === "nb" ? "Rød" : "Raud", lang === "nb" ? "Hvit" : "Kvit"],
-      ["kropp", "Grå", lang === "nb" ? "Sort" : "Svart"],
-      ["vinger", "Normale", "Reduserte"],
+      ["antenner", "normale", "med fotledd"],
+      ["oyefarge", lang === "nb" ? "rød" : "raud", lang === "nb" ? "hvit" : "kvit"],
+      ["kropp", "grå", "svart"],
+      ["vinger", "normale", "reduserte"],
     ] as const) {
       const label = oversett(lang, `felt.${felt}`);
       const meny = screen.getByRole("combobox", { name: new RegExp(`^${label}`) });
@@ -32,7 +32,7 @@ for (const lang of ["nb", "nn"] as const) {
       name: oversett(lang, "felt.antenner"),
     });
     expect(antenner).toHaveAccessibleDescription("");
-    expect(within(antenner).getByRole("option", { name: "Normale" })).toHaveProperty(
+    expect(within(antenner).getByRole("option", { name: "normale" })).toHaveProperty(
       "selected",
       true,
     );
@@ -42,7 +42,7 @@ for (const lang of ["nb", "nn"] as const) {
     expect(oyefarge).not.toHaveAttribute("aria-label");
     expect(oyefarge).toHaveAccessibleDescription("");
     expect(
-      within(oyefarge).getByRole("option", { name: lang === "nb" ? "Rød" : "Raud" }),
+      within(oyefarge).getByRole("option", { name: lang === "nb" ? "rød" : "raud" }),
     ).toHaveProperty("selected", true);
   });
 

@@ -1,5 +1,11 @@
 # Endringsnotat
 
+## Språkvaskede tekster – 17. desember 2026
+
+- La inn alle språkvaskede tekster fra `Bananfluer_-_sprakvaska_tekster.pages` i `src/i18n/nb.json` (43 endringer) og `src/i18n/nn.json` (41 endringer), inkludert «med fotledd» / «antenner med fotledd», «svart», «hunn»/«ho», kolon etter overskrifter, små bokstaver i nedtrekksvalg og tabellhoder, ny feilmeldingsmal og oppdaterte dialog- og feilsidetekster.
+- Oppdaterte enhetstest og nettlesertester (`BananflueApp.test.tsx`, `kreditering.spec.ts`, `meny.spec.ts`) som sjekket konkrete gamle formuleringer.
+- Åpent: `TODO(nn-språkvask)` gjenstår bare for de tre nye knappetekstene som kom til etter at språkvaskdokumentet ble laget (`visning.egetVindu`, `visning.fullskjerm`, `visning.avsluttFullskjerm`). Merk også at `melding.harTo` og `melding.motsatt` har stor forbokstav etter «fordi » i `melding.feil` slik de står i språkvaskdokumentet.
+
 ## Blå streker tilbake – 17. desember 2026
 
 - Gjeninnfører de tydelige topp- og bunnstrekene med `bg-primary` og `h-1` fra designsystemet, slik de var før forsøket med lys lilla innramming. Den lyse lilla topp- og bunnbakgrunnen fjernes.

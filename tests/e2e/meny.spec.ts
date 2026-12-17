@@ -94,8 +94,7 @@ for (const lang of ["nb", "nn"] as const) {
     await expect(illustrasjon).toHaveCount(0);
     await expect(tittel).toHaveCount(0);
     await expect(ingress).toHaveCount(0);
-    const advarsel =
-      lang === "nb" ? "Vil du virkelig starte på nytt?" : "Vil du verkeleg starte på nytt?";
+    const advarsel = t["omstart.advarsel"];
     const avbryt = page.getByRole("button", { name: "Avbryt", exact: true });
     const bekreft = page.getByRole("button", { name: "Ja, start på nytt", exact: true });
     await start.focus();
