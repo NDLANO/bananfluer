@@ -6,6 +6,7 @@
 - Etter brukerens presisering er det ingen sideinnramming, ekstra sidemarg, sidekant eller skygge. Den hvite flaten bruker hele iframe-bredden; tekstinnrykket og eksisterende høyreavstand beholdes.
 - Copyrightknappen ligger fortsatt lengst til høyre. Ingen tekster, komponentutseender, fokusregler eller genetikk er endret, og ingen nye avhengigheter er lagt til.
 - Nettleserkontroll består på alle tre sider på bokmål og nynorsk ved 1280, 632 og 320 px: full sidebredde, lilla bare over og under og ingen vannrett rulling. Skjermbilder av startsiden, Krysninger og Oppsummering er gjennomgått.
+- `CHROMIUM_PATH=/usr/bin/chromium npm run verify` besto: 27 enhetstester og 28 nettlesertester, inkludert tilgjengelighet og 200 % tekst, typekontroll, produksjonsbygg og avhengighetskontroll. Lint har ingen feil og to eksisterende advarsler i designsystemkopien.
 - Eksisterende åpne punkter om fagsjekk, nynorsk språkvask og menneskelig skjermlesertest gjelder fortsatt.
 
 ## Nye fluebilder
