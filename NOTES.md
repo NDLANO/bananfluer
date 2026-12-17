@@ -6,6 +6,7 @@
 - Beholder venstreluften i eget vindu og fullskjerm, kompakt iframe-visning og copyrightknappen lengst til høyre. Ingen tekster, fokusregler, komponentutseender eller arveregler endres.
 - Nettleserkontroll består på alle tre sider på bokmål og nynorsk ved 1280, 632 og 320 px: begge streker er synlige, lys lilla topp og bunn er fjernet, og det er ingen vannrett rulling.
 - Harnessen stoppet først på formatering, som er rettet. Neste kjøring besto 27 enhetstester og 26 av 28 nettlesertester, men to tester av retur fra feilsiden feilet. Begge returer er deretter kontrollert i nettleseren med tastatur, og begge feilsidetestene besto separat uten kode- eller testendringer. Årsaken til den første returfeilen er ikke bekreftet; samlet kontroll kjøres på nytt.
+- Ny samlet `CHROMIUM_PATH=/usr/bin/chromium npm run verify` besto: 27 enhetstester, alle 28 nettlesertester, typekontroll, produksjonsbygg og avhengighetskontroll. Ingen lintfeil; to eksisterende advarsler i designsystemkopien. Ingen endring av feilsidene eller testkravene var nødvendig.
 
 ## Venstreluft i eget vindu og fullskjerm – 17. desember 2026
 
