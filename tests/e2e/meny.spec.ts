@@ -176,7 +176,7 @@ test("Tilbakestill på startsiden gir fokus på bekreftelsen over Velg foreldre"
 test("menyvalg flytter fokus til overskriften på den nye siden", async ({ page }) => {
   await page.goto(`/?lang=nb`, { waitUntil: "networkidle" });
   await page.getByRole("button", { name: nb["velg.leggTil"], exact: true }).click();
-  await page.getByRole("radio", { name: "Hann", exact: true }).check();
+  await page.getByRole("radio", { name: nb["kjonn.Hann"], exact: true }).check();
   await page.getByRole("button", { name: nb["velg.leggTil"], exact: true }).click();
   await page.getByRole("button", { name: nb["nav.krysning"], exact: true }).click();
   const nav = page.getByRole("navigation", { name: nb["nav.label"], exact: true });

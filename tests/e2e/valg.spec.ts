@@ -61,9 +61,10 @@ for (const lang of ["nb", "nn"] as const) {
         name: new RegExp(`^${t["resultater.velgHunn"]}:`),
       });
       for (const knapp of await andreHunner.all()) await expect(knapp).toBeDisabled();
-      const valgt = lang === "nb" ? "valgt til neste kryss" : "valt til neste krysning";
+      const valgtHunn = t["resultater.valgtIndivid"].replace("{kjonn}", t["kjonn.Hunn"]);
+      const valgtHann = t["resultater.valgtIndivid"].replace("{kjonn}", t["kjonn.Hann"]);
       await expect(page.locator(":focus")).toHaveText(
-        `${t["melding.ok"].replace("{tekst}", "")}${t["kjonn.Hunn"]} ${valgt}`,
+        t["melding.ok"].replace("{tekst}", valgtHunn),
       );
       await page
         .getByRole("navigation")
@@ -80,7 +81,7 @@ for (const lang of ["nb", "nn"] as const) {
       await expect(valgstatus).toBeFocused();
       await page.keyboard.press("Tab");
       await expect(kryss).toBeFocused();
-      await expect(page.getByText(`${t["kjonn.Hann"]} ${valgt}`, { exact: true })).toHaveCount(1);
+      await expect(page.getByText(valgtHann, { exact: true })).toHaveCount(1);
       const andreValg = page.getByRole("button", {
         pressed: false,
         name: new RegExp(`^(${t["resultater.velgHunn"]}:|${t["resultater.velgHann"]}:)`),
@@ -92,8 +93,8 @@ for (const lang of ["nb", "nn"] as const) {
         .analyze();
       expect(resultat.violations).toEqual([]);
       await kryss.click();
-      await expect(page.getByText(`${t["kjonn.Hunn"]} ${valgt}`, { exact: true })).toHaveCount(0);
-      await expect(page.getByText(`${t["kjonn.Hann"]} ${valgt}`, { exact: true })).toHaveCount(0);
+      await expect(page.getByText(valgtHunn, { exact: true })).toHaveCount(0);
+      await expect(page.getByText(valgtHann, { exact: true })).toHaveCount(0);
       await expect(page.getByRole("main").getByRole("button", { pressed: true })).toHaveCount(1);
     });
   }
