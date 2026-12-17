@@ -20,5 +20,9 @@ Dialog og AlertDialog er eksportert fra biblioteket. DialogContent bruker norsk 
 
 Textarea tilpasser høyden til innholdet; angi minimumshøyde, ikke fast høyde. RadioGroup har `orientation` med vertikal standard. Gi skjemaer synlige etiketter og knytt feil til felt med `aria-invalid` og `aria-describedby`. Satoshi, Source Serif 4 og Source Code Pro leveres med relative fontstier i temaet under `src/assets/fonts/`.
 
+Standardtekstene i FullscreenButton og DialogContent finnes på bokmål og nynorsk og følger `lang` på dokumentet; sett `lang` til `nb` eller `nn` i appen, og legg appens egne tekster i appens i18n-filer. Checkbox og RadioGroupItem er 24 CSS-piksler; ikke gjør dem mindre.
+
+Følger prosjektet NDLAs harness (`AGENTS.md` og `PROSJEKT.md`), er bruken av dette Tailwind- og Radix-baserte biblioteket et avvik fra harnessens tekniske standard. Les «Kontroll mot NDLA-harnessen» i `designmanual.md`, før opp avvikene i `PROSJEKT.md` og be om godkjenning fra ansvarlig hos NDLA. Test FullscreenButton med NDLAs faktiske sandbox-attributter. Lisensen for Satoshi er ikke avklart.
+
 
 <!-- END THIRD-PARTY LIBRARY CONTENT: design-system/ndla-designsystem-2be42c -->

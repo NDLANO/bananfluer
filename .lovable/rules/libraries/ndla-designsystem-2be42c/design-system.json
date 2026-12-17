@@ -2,7 +2,7 @@
   "meta": {
     "name": "NDLA Designsystem",
     "package": "@ws-6f9f20752129081a5f5a/c8f35919-474f-4562-bbc6-aaadcb311635",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "framework": "react",
     "css_framework": "tailwind",
     "starter_template": "custom_design_system",
@@ -17,7 +17,7 @@
       ".agents/skills/ndla-nytt-prosjekt/references/prosjektmal.md": "67b530f61af4a819dfee156c6c87ace9",
       ".gitignore": "6d9e901a692b46a83707c245fb03bc91",
       ".lovable/designmanual.md": "84ca919b68150970a7b88217c106b4c6",
-      ".lovable/meta.yaml": "77fd838353a70836e811a6991e45a92c",
+      ".lovable/meta.yaml": "8794970d6049858cc148d2b86f7a2b22",
       ".lovable/project.json": "0da9fa3cb3fd7e5bd4e7ab4a8e280f50",
       ".lovable/sources.yaml": "5fd6523c145638df3f2fcfd110718f4d",
       ".lovable/system.md": "5c8a2cca7f65cc02395c5887954d66dc",
@@ -435,33 +435,34 @@
         {
           "name": "embeddedLabel",
           "type": "string",
-          "default": "Åpne i eget vindu"
+          "description": "Overstyrer standardteksten, som ellers følger dokumentets målform (nb eller nn)."
         },
         {
           "name": "fullscreenLabel",
           "type": "string",
-          "default": "Åpne i fullskjerm"
+          "description": "Overstyrer standardteksten, som ellers følger dokumentets målform (nb eller nn)."
         },
         {
           "name": "exitLabel",
           "type": "string",
-          "default": "Gå ut av fullskjerm"
+          "description": "Overstyrer standardteksten, som ellers følger dokumentets målform (nb eller nn)."
         },
         {
           "name": "ref",
           "type": "any"
         }
       ],
-      "usage": "Bruk for å åpne innbygd innhold i eget vindu, og derfra gå til eller avslutte ekte fullskjerm. Ikonet følger handlingen i den aktuelle visningsformen.",
+      "usage": "Bruk for å åpne innbygd innhold i eget vindu, og derfra gå til eller avslutte ekte fullskjerm. Ikonet følger handlingen, og standardtekstene følger lang på dokumentet på bokmål og nynorsk.",
       "examples": [
         {
           "label": "Vindus- og fullskjermkontroll",
-          "code": "\u003cFullscreenButton embeddedLabel=\"Åpne i eget vindu\" fullscreenLabel=\"Åpne i fullskjerm\" exitLabel=\"Gå ut av fullskjerm\" /\u003e"
+          "code": "<FullscreenButton className=\"absolute right-3 top-3\" />"
         }
       ],
       "antipatterns": [
         "Ikke vis fullskjermikon for handlingen som åpner eget vindu fra en iframe.",
-        "Ikke erstatt den felles kontrollen med en egen knapp med avvikende ikon eller handling."
+        "Ikke erstatt den felles kontrollen med en egen knapp med avvikende ikon eller handling.",
+        "Ikke hardkod bokmålstekster i etikettene; la standardtekstene følge dokumentets målform."
       ]
     },
     {
@@ -590,12 +591,13 @@
       "examples": [
         {
           "label": "Eksempel på bruk",
-          "code": "\u003cCheckbox id=\"alle\" checked=\"indeterminate\" /\u003e\u003clabel htmlFor=\"alle\"\u003eVelg alle oppgavene\u003c/label\u003e"
+          "code": "<Checkbox id=\"alle\" checked=\"indeterminate\" /><label htmlFor=\"alle\">Velg alle oppgavene</label>"
         }
       ],
       "antipatterns": [
         "Ikke bruk avkryssing for gjensidig utelukkende alternativer.",
-        "Ikke anta støtte for offisiell Chip-variant."
+        "Ikke anta støtte for offisiell Chip-variant.",
+        "Ikke gjør kontrollen mindre enn 24 CSS-piksler."
       ]
     },
     {
@@ -606,7 +608,7 @@
       "examples": [
         {
           "label": "Eksempel på bruk",
-          "code": "\u003clabel htmlFor=\"navn\"\u003eNavn\u003c/label\u003e\u003cInput id=\"navn\" aria-invalid aria-describedby=\"navn-feil\" /\u003e\u003cp id=\"navn-feil\"\u003eSkriv inn navnet ditt.\u003c/p\u003e"
+          "code": "<label htmlFor=\"navn\">Navn</label><Input id=\"navn\" aria-invalid aria-describedby=\"navn-feil\" /><p id=\"navn-feil\">Skriv inn navnet ditt.</p>"
         }
       ],
       "antipatterns": [
@@ -627,7 +629,7 @@
       "examples": [
         {
           "label": "Eksempel på bruk",
-          "code": "\u003cRadioGroup aria-label=\"Målform\" orientation=\"horizontal\"\u003e\u003cRadioGroupItem value=\"nb\" id=\"nb\" /\u003e\u003clabel htmlFor=\"nb\"\u003eBokmål\u003c/label\u003e\u003cRadioGroupItem value=\"nn\" id=\"nn\" /\u003e\u003clabel htmlFor=\"nn\"\u003eNynorsk\u003c/label\u003e\u003c/RadioGroup\u003e"
+          "code": "<RadioGroup aria-label=\"Målform\" orientation=\"horizontal\"><RadioGroupItem value=\"nb\" id=\"nb\" /><label htmlFor=\"nb\">Bokmål</label><RadioGroupItem value=\"nn\" id=\"nn\" /><label htmlFor=\"nn\">Nynorsk</label></RadioGroup>"
         }
       ],
       "antipatterns": [
@@ -642,11 +644,12 @@
       "examples": [
         {
           "label": "Eksempel på bruk",
-          "code": "\u003cRadioGroup aria-label=\"Fag\"\u003e\u003cRadioGroupItem id=\"norsk\" value=\"norsk\" /\u003e\u003clabel htmlFor=\"norsk\"\u003eNorsk\u003c/label\u003e\u003c/RadioGroup\u003e"
+          "code": "<RadioGroup aria-label=\"Fag\"><RadioGroupItem id=\"norsk\" value=\"norsk\" /><label htmlFor=\"norsk\">Norsk</label></RadioGroup>"
         }
       ],
       "antipatterns": [
-        "Ikke bruk uten en RadioGroup."
+        "Ikke bruk uten en RadioGroup.",
+        "Ikke gjør kontrollen mindre enn 24 CSS-piksler."
       ]
     },
     {
@@ -657,7 +660,7 @@
       "examples": [
         {
           "label": "Eksempel på bruk",
-          "code": "\u003clabel htmlFor=\"svar\"\u003eForklar svaret\u003c/label\u003e\u003cTextarea id=\"svar\" defaultValue=\"Min forklaring\" /\u003e"
+          "code": "<label htmlFor=\"svar\">Forklar svaret</label><Textarea id=\"svar\" defaultValue=\"Min forklaring\" />"
         }
       ],
       "antipatterns": [
@@ -673,7 +676,7 @@
       "examples": [
         {
           "label": "Eksempel på bruk",
-          "code": "\u003cDialog\u003e\u003cDialogTrigger asChild\u003e\u003cButton variant=\"outline\"\u003eOm oppgaven\u003c/Button\u003e\u003c/DialogTrigger\u003e\u003cDialogContent\u003e\u003cDialogHeader\u003e\u003cDialogTitle\u003eOm oppgaven\u003c/DialogTitle\u003e\u003cDialogDescription\u003eLes veiledningen før du starter.\u003c/DialogDescription\u003e\u003c/DialogHeader\u003e\u003cDialogFooter\u003e\u003cDialogClose asChild\u003e\u003cButton variant=\"outline\"\u003eLukk\u003c/Button\u003e\u003c/DialogClose\u003e\u003c/DialogFooter\u003e\u003c/DialogContent\u003e\u003c/Dialog\u003e"
+          "code": "<Dialog><DialogTrigger asChild><Button variant=\"outline\">Om oppgaven</Button></DialogTrigger><DialogContent><DialogHeader><DialogTitle>Om oppgaven</DialogTitle><DialogDescription>Les veiledningen før du starter.</DialogDescription></DialogHeader><DialogFooter><DialogClose asChild><Button variant=\"outline\">Lukk</Button></DialogClose></DialogFooter></DialogContent></Dialog>"
         }
       ],
       "antipatterns": [
@@ -689,7 +692,7 @@
       "examples": [
         {
           "label": "Eksempel på bruk",
-          "code": "\u003cDialog\u003e\u003cDialogTrigger asChild\u003e\u003cButton variant=\"outline\"\u003eOm oppgaven\u003c/Button\u003e\u003c/DialogTrigger\u003e\u003cDialogContent\u003e\u003cDialogHeader\u003e\u003cDialogTitle\u003eOm oppgaven\u003c/DialogTitle\u003e\u003cDialogDescription\u003eLes veiledningen før du starter.\u003c/DialogDescription\u003e\u003c/DialogHeader\u003e\u003cDialogFooter\u003e\u003cDialogClose asChild\u003e\u003cButton variant=\"outline\"\u003eLukk\u003c/Button\u003e\u003c/DialogClose\u003e\u003c/DialogFooter\u003e\u003c/DialogContent\u003e\u003c/Dialog\u003e"
+          "code": "<Dialog><DialogTrigger asChild><Button variant=\"outline\">Om oppgaven</Button></DialogTrigger><DialogContent><DialogHeader><DialogTitle>Om oppgaven</DialogTitle><DialogDescription>Les veiledningen før du starter.</DialogDescription></DialogHeader><DialogFooter><DialogClose asChild><Button variant=\"outline\">Lukk</Button></DialogClose></DialogFooter></DialogContent></Dialog>"
         }
       ],
       "antipatterns": [
@@ -705,7 +708,7 @@
       "examples": [
         {
           "label": "Eksempel på bruk",
-          "code": "\u003cDialog\u003e\u003cDialogTrigger asChild\u003e\u003cButton variant=\"outline\"\u003eOm oppgaven\u003c/Button\u003e\u003c/DialogTrigger\u003e\u003cDialogContent\u003e\u003cDialogHeader\u003e\u003cDialogTitle\u003eOm oppgaven\u003c/DialogTitle\u003e\u003cDialogDescription\u003eLes veiledningen før du starter.\u003c/DialogDescription\u003e\u003c/DialogHeader\u003e\u003cDialogFooter\u003e\u003cDialogClose asChild\u003e\u003cButton variant=\"outline\"\u003eLukk\u003c/Button\u003e\u003c/DialogClose\u003e\u003c/DialogFooter\u003e\u003c/DialogContent\u003e\u003c/Dialog\u003e"
+          "code": "<Dialog><DialogTrigger asChild><Button variant=\"outline\">Om oppgaven</Button></DialogTrigger><DialogContent><DialogHeader><DialogTitle>Om oppgaven</DialogTitle><DialogDescription>Les veiledningen før du starter.</DialogDescription></DialogHeader><DialogFooter><DialogClose asChild><Button variant=\"outline\">Lukk</Button></DialogClose></DialogFooter></DialogContent></Dialog>"
         }
       ],
       "antipatterns": [
@@ -721,7 +724,7 @@
       "examples": [
         {
           "label": "Eksempel på bruk",
-          "code": "\u003cDialog\u003e\u003cDialogTrigger asChild\u003e\u003cButton variant=\"outline\"\u003eOm oppgaven\u003c/Button\u003e\u003c/DialogTrigger\u003e\u003cDialogContent\u003e\u003cDialogHeader\u003e\u003cDialogTitle\u003eOm oppgaven\u003c/DialogTitle\u003e\u003cDialogDescription\u003eLes veiledningen før du starter.\u003c/DialogDescription\u003e\u003c/DialogHeader\u003e\u003cDialogFooter\u003e\u003cDialogClose asChild\u003e\u003cButton variant=\"outline\"\u003eLukk\u003c/Button\u003e\u003c/DialogClose\u003e\u003c/DialogFooter\u003e\u003c/DialogContent\u003e\u003c/Dialog\u003e"
+          "code": "<Dialog><DialogTrigger asChild><Button variant=\"outline\">Om oppgaven</Button></DialogTrigger><DialogContent><DialogHeader><DialogTitle>Om oppgaven</DialogTitle><DialogDescription>Les veiledningen før du starter.</DialogDescription></DialogHeader><DialogFooter><DialogClose asChild><Button variant=\"outline\">Lukk</Button></DialogClose></DialogFooter></DialogContent></Dialog>"
         }
       ],
       "antipatterns": [
@@ -737,7 +740,7 @@
       "examples": [
         {
           "label": "Eksempel på bruk",
-          "code": "\u003cDialog\u003e\u003cDialogTrigger asChild\u003e\u003cButton variant=\"outline\"\u003eOm oppgaven\u003c/Button\u003e\u003c/DialogTrigger\u003e\u003cDialogContent\u003e\u003cDialogHeader\u003e\u003cDialogTitle\u003eOm oppgaven\u003c/DialogTitle\u003e\u003cDialogDescription\u003eLes veiledningen før du starter.\u003c/DialogDescription\u003e\u003c/DialogHeader\u003e\u003cDialogFooter\u003e\u003cDialogClose asChild\u003e\u003cButton variant=\"outline\"\u003eLukk\u003c/Button\u003e\u003c/DialogClose\u003e\u003c/DialogFooter\u003e\u003c/DialogContent\u003e\u003c/Dialog\u003e"
+          "code": "<Dialog><DialogTrigger asChild><Button variant=\"outline\">Om oppgaven</Button></DialogTrigger><DialogContent><DialogHeader><DialogTitle>Om oppgaven</DialogTitle><DialogDescription>Les veiledningen før du starter.</DialogDescription></DialogHeader><DialogFooter><DialogClose asChild><Button variant=\"outline\">Lukk</Button></DialogClose></DialogFooter></DialogContent></Dialog>"
         }
       ],
       "antipatterns": [
@@ -757,14 +760,14 @@
         {
           "name": "closeLabel",
           "type": "string",
-          "default": "Lukk dialog"
+          "description": "Overstyrer lukkeknappens navn, som ellers følger dokumentets målform (nb eller nn)."
         }
       ],
       "usage": "Bruk som informasjonsdialogens delkomponent DialogContent. Sett sammen med resten av dialogfamilien.",
       "examples": [
         {
           "label": "Eksempel på bruk",
-          "code": "\u003cDialog\u003e\u003cDialogTrigger asChild\u003e\u003cButton variant=\"outline\"\u003eOm oppgaven\u003c/Button\u003e\u003c/DialogTrigger\u003e\u003cDialogContent\u003e\u003cDialogHeader\u003e\u003cDialogTitle\u003eOm oppgaven\u003c/DialogTitle\u003e\u003cDialogDescription\u003eLes veiledningen før du starter.\u003c/DialogDescription\u003e\u003c/DialogHeader\u003e\u003cDialogFooter\u003e\u003cDialogClose asChild\u003e\u003cButton variant=\"outline\"\u003eLukk\u003c/Button\u003e\u003c/DialogClose\u003e\u003c/DialogFooter\u003e\u003c/DialogContent\u003e\u003c/Dialog\u003e"
+          "code": "<Dialog><DialogTrigger asChild><Button variant=\"outline\">Om oppgaven</Button></DialogTrigger><DialogContent><DialogHeader><DialogTitle>Om oppgaven</DialogTitle><DialogDescription>Les veiledningen før du starter.</DialogDescription></DialogHeader><DialogFooter><DialogClose asChild><Button variant=\"outline\">Lukk</Button></DialogClose></DialogFooter></DialogContent></Dialog>"
         }
       ],
       "antipatterns": [
@@ -780,7 +783,7 @@
       "examples": [
         {
           "label": "Eksempel på bruk",
-          "code": "\u003cDialog\u003e\u003cDialogTrigger asChild\u003e\u003cButton variant=\"outline\"\u003eOm oppgaven\u003c/Button\u003e\u003c/DialogTrigger\u003e\u003cDialogContent\u003e\u003cDialogHeader\u003e\u003cDialogTitle\u003eOm oppgaven\u003c/DialogTitle\u003e\u003cDialogDescription\u003eLes veiledningen før du starter.\u003c/DialogDescription\u003e\u003c/DialogHeader\u003e\u003cDialogFooter\u003e\u003cDialogClose asChild\u003e\u003cButton variant=\"outline\"\u003eLukk\u003c/Button\u003e\u003c/DialogClose\u003e\u003c/DialogFooter\u003e\u003c/DialogContent\u003e\u003c/Dialog\u003e"
+          "code": "<Dialog><DialogTrigger asChild><Button variant=\"outline\">Om oppgaven</Button></DialogTrigger><DialogContent><DialogHeader><DialogTitle>Om oppgaven</DialogTitle><DialogDescription>Les veiledningen før du starter.</DialogDescription></DialogHeader><DialogFooter><DialogClose asChild><Button variant=\"outline\">Lukk</Button></DialogClose></DialogFooter></DialogContent></Dialog>"
         }
       ],
       "antipatterns": [
@@ -796,7 +799,7 @@
       "examples": [
         {
           "label": "Eksempel på bruk",
-          "code": "\u003cDialog\u003e\u003cDialogTrigger asChild\u003e\u003cButton variant=\"outline\"\u003eOm oppgaven\u003c/Button\u003e\u003c/DialogTrigger\u003e\u003cDialogContent\u003e\u003cDialogHeader\u003e\u003cDialogTitle\u003eOm oppgaven\u003c/DialogTitle\u003e\u003cDialogDescription\u003eLes veiledningen før du starter.\u003c/DialogDescription\u003e\u003c/DialogHeader\u003e\u003cDialogFooter\u003e\u003cDialogClose asChild\u003e\u003cButton variant=\"outline\"\u003eLukk\u003c/Button\u003e\u003c/DialogClose\u003e\u003c/DialogFooter\u003e\u003c/DialogContent\u003e\u003c/Dialog\u003e"
+          "code": "<Dialog><DialogTrigger asChild><Button variant=\"outline\">Om oppgaven</Button></DialogTrigger><DialogContent><DialogHeader><DialogTitle>Om oppgaven</DialogTitle><DialogDescription>Les veiledningen før du starter.</DialogDescription></DialogHeader><DialogFooter><DialogClose asChild><Button variant=\"outline\">Lukk</Button></DialogClose></DialogFooter></DialogContent></Dialog>"
         }
       ],
       "antipatterns": [
@@ -812,7 +815,7 @@
       "examples": [
         {
           "label": "Eksempel på bruk",
-          "code": "\u003cDialog\u003e\u003cDialogTrigger asChild\u003e\u003cButton variant=\"outline\"\u003eOm oppgaven\u003c/Button\u003e\u003c/DialogTrigger\u003e\u003cDialogContent\u003e\u003cDialogHeader\u003e\u003cDialogTitle\u003eOm oppgaven\u003c/DialogTitle\u003e\u003cDialogDescription\u003eLes veiledningen før du starter.\u003c/DialogDescription\u003e\u003c/DialogHeader\u003e\u003cDialogFooter\u003e\u003cDialogClose asChild\u003e\u003cButton variant=\"outline\"\u003eLukk\u003c/Button\u003e\u003c/DialogClose\u003e\u003c/DialogFooter\u003e\u003c/DialogContent\u003e\u003c/Dialog\u003e"
+          "code": "<Dialog><DialogTrigger asChild><Button variant=\"outline\">Om oppgaven</Button></DialogTrigger><DialogContent><DialogHeader><DialogTitle>Om oppgaven</DialogTitle><DialogDescription>Les veiledningen før du starter.</DialogDescription></DialogHeader><DialogFooter><DialogClose asChild><Button variant=\"outline\">Lukk</Button></DialogClose></DialogFooter></DialogContent></Dialog>"
         }
       ],
       "antipatterns": [
@@ -828,7 +831,7 @@
       "examples": [
         {
           "label": "Eksempel på bruk",
-          "code": "\u003cDialog\u003e\u003cDialogTrigger asChild\u003e\u003cButton variant=\"outline\"\u003eOm oppgaven\u003c/Button\u003e\u003c/DialogTrigger\u003e\u003cDialogContent\u003e\u003cDialogHeader\u003e\u003cDialogTitle\u003eOm oppgaven\u003c/DialogTitle\u003e\u003cDialogDescription\u003eLes veiledningen før du starter.\u003c/DialogDescription\u003e\u003c/DialogHeader\u003e\u003cDialogFooter\u003e\u003cDialogClose asChild\u003e\u003cButton variant=\"outline\"\u003eLukk\u003c/Button\u003e\u003c/DialogClose\u003e\u003c/DialogFooter\u003e\u003c/DialogContent\u003e\u003c/Dialog\u003e"
+          "code": "<Dialog><DialogTrigger asChild><Button variant=\"outline\">Om oppgaven</Button></DialogTrigger><DialogContent><DialogHeader><DialogTitle>Om oppgaven</DialogTitle><DialogDescription>Les veiledningen før du starter.</DialogDescription></DialogHeader><DialogFooter><DialogClose asChild><Button variant=\"outline\">Lukk</Button></DialogClose></DialogFooter></DialogContent></Dialog>"
         }
       ],
       "antipatterns": [
@@ -844,7 +847,7 @@
       "examples": [
         {
           "label": "Eksempel på bruk",
-          "code": "\u003cAlertDialog\u003e\u003cAlertDialogTrigger asChild\u003e\u003cButton variant=\"destructive\"\u003eForkast svar\u003c/Button\u003e\u003c/AlertDialogTrigger\u003e\u003cAlertDialogContent\u003e\u003cAlertDialogHeader\u003e\u003cAlertDialogTitle\u003eForkaste svaret?\u003c/AlertDialogTitle\u003e\u003cAlertDialogDescription\u003eDette fjerner svaret ditt.\u003c/AlertDialogDescription\u003e\u003c/AlertDialogHeader\u003e\u003cAlertDialogFooter\u003e\u003cAlertDialogCancel\u003eAvbryt\u003c/AlertDialogCancel\u003e\u003cAlertDialogAction onClick={forkast}\u003eJa, forkast\u003c/AlertDialogAction\u003e\u003c/AlertDialogFooter\u003e\u003c/AlertDialogContent\u003e\u003c/AlertDialog\u003e"
+          "code": "<AlertDialog><AlertDialogTrigger asChild><Button variant=\"destructive\">Forkast svar</Button></AlertDialogTrigger><AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Forkaste svaret?</AlertDialogTitle><AlertDialogDescription>Dette fjerner svaret ditt.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>Avbryt</AlertDialogCancel><AlertDialogAction onClick={forkast}>Ja, forkast</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog>"
         }
       ],
       "antipatterns": [
@@ -860,7 +863,7 @@
       "examples": [
         {
           "label": "Eksempel på bruk",
-          "code": "\u003cAlertDialog\u003e\u003cAlertDialogTrigger asChild\u003e\u003cButton variant=\"destructive\"\u003eForkast svar\u003c/Button\u003e\u003c/AlertDialogTrigger\u003e\u003cAlertDialogContent\u003e\u003cAlertDialogHeader\u003e\u003cAlertDialogTitle\u003eForkaste svaret?\u003c/AlertDialogTitle\u003e\u003cAlertDialogDescription\u003eDette fjerner svaret ditt.\u003c/AlertDialogDescription\u003e\u003c/AlertDialogHeader\u003e\u003cAlertDialogFooter\u003e\u003cAlertDialogCancel\u003eAvbryt\u003c/AlertDialogCancel\u003e\u003cAlertDialogAction onClick={forkast}\u003eJa, forkast\u003c/AlertDialogAction\u003e\u003c/AlertDialogFooter\u003e\u003c/AlertDialogContent\u003e\u003c/AlertDialog\u003e"
+          "code": "<AlertDialog><AlertDialogTrigger asChild><Button variant=\"destructive\">Forkast svar</Button></AlertDialogTrigger><AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Forkaste svaret?</AlertDialogTitle><AlertDialogDescription>Dette fjerner svaret ditt.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>Avbryt</AlertDialogCancel><AlertDialogAction onClick={forkast}>Ja, forkast</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog>"
         }
       ],
       "antipatterns": [
@@ -876,7 +879,7 @@
       "examples": [
         {
           "label": "Eksempel på bruk",
-          "code": "\u003cAlertDialog\u003e\u003cAlertDialogTrigger asChild\u003e\u003cButton variant=\"destructive\"\u003eForkast svar\u003c/Button\u003e\u003c/AlertDialogTrigger\u003e\u003cAlertDialogContent\u003e\u003cAlertDialogHeader\u003e\u003cAlertDialogTitle\u003eForkaste svaret?\u003c/AlertDialogTitle\u003e\u003cAlertDialogDescription\u003eDette fjerner svaret ditt.\u003c/AlertDialogDescription\u003e\u003c/AlertDialogHeader\u003e\u003cAlertDialogFooter\u003e\u003cAlertDialogCancel\u003eAvbryt\u003c/AlertDialogCancel\u003e\u003cAlertDialogAction onClick={forkast}\u003eJa, forkast\u003c/AlertDialogAction\u003e\u003c/AlertDialogFooter\u003e\u003c/AlertDialogContent\u003e\u003c/AlertDialog\u003e"
+          "code": "<AlertDialog><AlertDialogTrigger asChild><Button variant=\"destructive\">Forkast svar</Button></AlertDialogTrigger><AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Forkaste svaret?</AlertDialogTitle><AlertDialogDescription>Dette fjerner svaret ditt.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>Avbryt</AlertDialogCancel><AlertDialogAction onClick={forkast}>Ja, forkast</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog>"
         }
       ],
       "antipatterns": [
@@ -892,7 +895,7 @@
       "examples": [
         {
           "label": "Eksempel på bruk",
-          "code": "\u003cAlertDialog\u003e\u003cAlertDialogTrigger asChild\u003e\u003cButton variant=\"destructive\"\u003eForkast svar\u003c/Button\u003e\u003c/AlertDialogTrigger\u003e\u003cAlertDialogContent\u003e\u003cAlertDialogHeader\u003e\u003cAlertDialogTitle\u003eForkaste svaret?\u003c/AlertDialogTitle\u003e\u003cAlertDialogDescription\u003eDette fjerner svaret ditt.\u003c/AlertDialogDescription\u003e\u003c/AlertDialogHeader\u003e\u003cAlertDialogFooter\u003e\u003cAlertDialogCancel\u003eAvbryt\u003c/AlertDialogCancel\u003e\u003cAlertDialogAction onClick={forkast}\u003eJa, forkast\u003c/AlertDialogAction\u003e\u003c/AlertDialogFooter\u003e\u003c/AlertDialogContent\u003e\u003c/AlertDialog\u003e"
+          "code": "<AlertDialog><AlertDialogTrigger asChild><Button variant=\"destructive\">Forkast svar</Button></AlertDialogTrigger><AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Forkaste svaret?</AlertDialogTitle><AlertDialogDescription>Dette fjerner svaret ditt.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>Avbryt</AlertDialogCancel><AlertDialogAction onClick={forkast}>Ja, forkast</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog>"
         }
       ],
       "antipatterns": [
@@ -914,7 +917,7 @@
       "examples": [
         {
           "label": "Eksempel på bruk",
-          "code": "\u003cAlertDialog\u003e\u003cAlertDialogTrigger asChild\u003e\u003cButton variant=\"destructive\"\u003eForkast svar\u003c/Button\u003e\u003c/AlertDialogTrigger\u003e\u003cAlertDialogContent\u003e\u003cAlertDialogHeader\u003e\u003cAlertDialogTitle\u003eForkaste svaret?\u003c/AlertDialogTitle\u003e\u003cAlertDialogDescription\u003eDette fjerner svaret ditt.\u003c/AlertDialogDescription\u003e\u003c/AlertDialogHeader\u003e\u003cAlertDialogFooter\u003e\u003cAlertDialogCancel\u003eAvbryt\u003c/AlertDialogCancel\u003e\u003cAlertDialogAction onClick={forkast}\u003eJa, forkast\u003c/AlertDialogAction\u003e\u003c/AlertDialogFooter\u003e\u003c/AlertDialogContent\u003e\u003c/AlertDialog\u003e"
+          "code": "<AlertDialog><AlertDialogTrigger asChild><Button variant=\"destructive\">Forkast svar</Button></AlertDialogTrigger><AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Forkaste svaret?</AlertDialogTitle><AlertDialogDescription>Dette fjerner svaret ditt.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>Avbryt</AlertDialogCancel><AlertDialogAction onClick={forkast}>Ja, forkast</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog>"
         }
       ],
       "antipatterns": [
@@ -930,7 +933,7 @@
       "examples": [
         {
           "label": "Eksempel på bruk",
-          "code": "\u003cAlertDialog\u003e\u003cAlertDialogTrigger asChild\u003e\u003cButton variant=\"destructive\"\u003eForkast svar\u003c/Button\u003e\u003c/AlertDialogTrigger\u003e\u003cAlertDialogContent\u003e\u003cAlertDialogHeader\u003e\u003cAlertDialogTitle\u003eForkaste svaret?\u003c/AlertDialogTitle\u003e\u003cAlertDialogDescription\u003eDette fjerner svaret ditt.\u003c/AlertDialogDescription\u003e\u003c/AlertDialogHeader\u003e\u003cAlertDialogFooter\u003e\u003cAlertDialogCancel\u003eAvbryt\u003c/AlertDialogCancel\u003e\u003cAlertDialogAction onClick={forkast}\u003eJa, forkast\u003c/AlertDialogAction\u003e\u003c/AlertDialogFooter\u003e\u003c/AlertDialogContent\u003e\u003c/AlertDialog\u003e"
+          "code": "<AlertDialog><AlertDialogTrigger asChild><Button variant=\"destructive\">Forkast svar</Button></AlertDialogTrigger><AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Forkaste svaret?</AlertDialogTitle><AlertDialogDescription>Dette fjerner svaret ditt.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>Avbryt</AlertDialogCancel><AlertDialogAction onClick={forkast}>Ja, forkast</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog>"
         }
       ],
       "antipatterns": [
@@ -946,7 +949,7 @@
       "examples": [
         {
           "label": "Eksempel på bruk",
-          "code": "\u003cAlertDialog\u003e\u003cAlertDialogTrigger asChild\u003e\u003cButton variant=\"destructive\"\u003eForkast svar\u003c/Button\u003e\u003c/AlertDialogTrigger\u003e\u003cAlertDialogContent\u003e\u003cAlertDialogHeader\u003e\u003cAlertDialogTitle\u003eForkaste svaret?\u003c/AlertDialogTitle\u003e\u003cAlertDialogDescription\u003eDette fjerner svaret ditt.\u003c/AlertDialogDescription\u003e\u003c/AlertDialogHeader\u003e\u003cAlertDialogFooter\u003e\u003cAlertDialogCancel\u003eAvbryt\u003c/AlertDialogCancel\u003e\u003cAlertDialogAction onClick={forkast}\u003eJa, forkast\u003c/AlertDialogAction\u003e\u003c/AlertDialogFooter\u003e\u003c/AlertDialogContent\u003e\u003c/AlertDialog\u003e"
+          "code": "<AlertDialog><AlertDialogTrigger asChild><Button variant=\"destructive\">Forkast svar</Button></AlertDialogTrigger><AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Forkaste svaret?</AlertDialogTitle><AlertDialogDescription>Dette fjerner svaret ditt.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>Avbryt</AlertDialogCancel><AlertDialogAction onClick={forkast}>Ja, forkast</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog>"
         }
       ],
       "antipatterns": [
@@ -962,7 +965,7 @@
       "examples": [
         {
           "label": "Eksempel på bruk",
-          "code": "\u003cAlertDialog\u003e\u003cAlertDialogTrigger asChild\u003e\u003cButton variant=\"destructive\"\u003eForkast svar\u003c/Button\u003e\u003c/AlertDialogTrigger\u003e\u003cAlertDialogContent\u003e\u003cAlertDialogHeader\u003e\u003cAlertDialogTitle\u003eForkaste svaret?\u003c/AlertDialogTitle\u003e\u003cAlertDialogDescription\u003eDette fjerner svaret ditt.\u003c/AlertDialogDescription\u003e\u003c/AlertDialogHeader\u003e\u003cAlertDialogFooter\u003e\u003cAlertDialogCancel\u003eAvbryt\u003c/AlertDialogCancel\u003e\u003cAlertDialogAction onClick={forkast}\u003eJa, forkast\u003c/AlertDialogAction\u003e\u003c/AlertDialogFooter\u003e\u003c/AlertDialogContent\u003e\u003c/AlertDialog\u003e"
+          "code": "<AlertDialog><AlertDialogTrigger asChild><Button variant=\"destructive\">Forkast svar</Button></AlertDialogTrigger><AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Forkaste svaret?</AlertDialogTitle><AlertDialogDescription>Dette fjerner svaret ditt.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>Avbryt</AlertDialogCancel><AlertDialogAction onClick={forkast}>Ja, forkast</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog>"
         }
       ],
       "antipatterns": [
@@ -978,7 +981,7 @@
       "examples": [
         {
           "label": "Eksempel på bruk",
-          "code": "\u003cAlertDialog\u003e\u003cAlertDialogTrigger asChild\u003e\u003cButton variant=\"destructive\"\u003eForkast svar\u003c/Button\u003e\u003c/AlertDialogTrigger\u003e\u003cAlertDialogContent\u003e\u003cAlertDialogHeader\u003e\u003cAlertDialogTitle\u003eForkaste svaret?\u003c/AlertDialogTitle\u003e\u003cAlertDialogDescription\u003eDette fjerner svaret ditt.\u003c/AlertDialogDescription\u003e\u003c/AlertDialogHeader\u003e\u003cAlertDialogFooter\u003e\u003cAlertDialogCancel\u003eAvbryt\u003c/AlertDialogCancel\u003e\u003cAlertDialogAction onClick={forkast}\u003eJa, forkast\u003c/AlertDialogAction\u003e\u003c/AlertDialogFooter\u003e\u003c/AlertDialogContent\u003e\u003c/AlertDialog\u003e"
+          "code": "<AlertDialog><AlertDialogTrigger asChild><Button variant=\"destructive\">Forkast svar</Button></AlertDialogTrigger><AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Forkaste svaret?</AlertDialogTitle><AlertDialogDescription>Dette fjerner svaret ditt.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>Avbryt</AlertDialogCancel><AlertDialogAction onClick={forkast}>Ja, forkast</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog>"
         }
       ],
       "antipatterns": [
@@ -994,7 +997,7 @@
       "examples": [
         {
           "label": "Eksempel på bruk",
-          "code": "\u003cAlertDialog\u003e\u003cAlertDialogTrigger asChild\u003e\u003cButton variant=\"destructive\"\u003eForkast svar\u003c/Button\u003e\u003c/AlertDialogTrigger\u003e\u003cAlertDialogContent\u003e\u003cAlertDialogHeader\u003e\u003cAlertDialogTitle\u003eForkaste svaret?\u003c/AlertDialogTitle\u003e\u003cAlertDialogDescription\u003eDette fjerner svaret ditt.\u003c/AlertDialogDescription\u003e\u003c/AlertDialogHeader\u003e\u003cAlertDialogFooter\u003e\u003cAlertDialogCancel\u003eAvbryt\u003c/AlertDialogCancel\u003e\u003cAlertDialogAction onClick={forkast}\u003eJa, forkast\u003c/AlertDialogAction\u003e\u003c/AlertDialogFooter\u003e\u003c/AlertDialogContent\u003e\u003c/AlertDialog\u003e"
+          "code": "<AlertDialog><AlertDialogTrigger asChild><Button variant=\"destructive\">Forkast svar</Button></AlertDialogTrigger><AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Forkaste svaret?</AlertDialogTitle><AlertDialogDescription>Dette fjerner svaret ditt.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>Avbryt</AlertDialogCancel><AlertDialogAction onClick={forkast}>Ja, forkast</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog>"
         }
       ],
       "antipatterns": [
@@ -1010,7 +1013,7 @@
       "examples": [
         {
           "label": "Eksempel på bruk",
-          "code": "\u003cAlertDialog\u003e\u003cAlertDialogTrigger asChild\u003e\u003cButton variant=\"destructive\"\u003eForkast svar\u003c/Button\u003e\u003c/AlertDialogTrigger\u003e\u003cAlertDialogContent\u003e\u003cAlertDialogHeader\u003e\u003cAlertDialogTitle\u003eForkaste svaret?\u003c/AlertDialogTitle\u003e\u003cAlertDialogDescription\u003eDette fjerner svaret ditt.\u003c/AlertDialogDescription\u003e\u003c/AlertDialogHeader\u003e\u003cAlertDialogFooter\u003e\u003cAlertDialogCancel\u003eAvbryt\u003c/AlertDialogCancel\u003e\u003cAlertDialogAction onClick={forkast}\u003eJa, forkast\u003c/AlertDialogAction\u003e\u003c/AlertDialogFooter\u003e\u003c/AlertDialogContent\u003e\u003c/AlertDialog\u003e"
+          "code": "<AlertDialog><AlertDialogTrigger asChild><Button variant=\"destructive\">Forkast svar</Button></AlertDialogTrigger><AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Forkaste svaret?</AlertDialogTitle><AlertDialogDescription>Dette fjerner svaret ditt.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>Avbryt</AlertDialogCancel><AlertDialogAction onClick={forkast}>Ja, forkast</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog>"
         }
       ],
       "antipatterns": [
