@@ -5,7 +5,7 @@
 - La inn alle språkvaskede tekster fra `Bananfluer_-_sprakvaska_tekster.pages` i `src/i18n/nb.json` (43 endringer) og `src/i18n/nn.json` (41 endringer), inkludert «med fotledd» / «antenner med fotledd», «svart», «hunn»/«ho», kolon etter overskrifter, små bokstaver i nedtrekksvalg og tabellhoder, ny feilmeldingsmal og oppdaterte dialog- og feilsidetekster.
 - Oppdaterte enhetstest og nettlesertester (`BananflueApp.test.tsx`, `kreditering.spec.ts`, `meny.spec.ts`, `valg.spec.ts`) som sjekket konkrete gamle formuleringer.
 - Kontroll: alle 27 enhetstester, alle 28 nettlesertester (23 i første samlede kjøring + de 5 rettede i `meny.spec.ts` og `valg.spec.ts`) og lint på appens egne filer består. Samlet `npm run verify` stopper fortsatt på 24 urelaterte `@typescript-eslint/no-empty-object-type`-feil i den oppdaterte kopien av designsystemet under `src/design-system/ndla-designsystem-2be42c/components/ui/`.
-- Åpent: `TODO(nn-språkvask)` gjenstår bare for de tre nye knappetekstene som kom til etter at språkvaskdokumentet ble laget (`visning.egetVindu`, `visning.fullskjerm`, `visning.avsluttFullskjerm`). Merk også at `melding.harTo` og `melding.motsatt` har stor forbokstav etter «fordi » i `melding.feil` slik de står i språkvaskdokumentet.
+- De tre knappetekstene `visning.egetVindu`, `visning.fullskjerm` og `visning.avsluttFullskjerm` er bekreftet på nynorsk av Johannes Leiknes Nag (17.12.2026) og var allerede like i `nn.json`; ingen `TODO(nn-språkvask)` gjenstår for appens egne tekster. Merk også at `melding.harTo` og `melding.motsatt` har stor forbokstav etter «fordi » i `melding.feil` slik de står i språkvaskdokumentet.
 
 ## Blå streker tilbake – 17. desember 2026
 
