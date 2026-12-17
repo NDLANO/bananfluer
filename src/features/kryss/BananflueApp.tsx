@@ -335,11 +335,16 @@ export function BananflueApp({ lang }: { lang: Lang }) {
   const gjeldende = alleKryss[aktiv];
 
   return (
-    <div data-testid="app-frame" className="flex min-h-screen bg-muted py-2">
+    <div data-testid="app-frame" className="flex min-h-screen bg-background">
       <div
         data-testid="app-surface"
         className={`flex w-full flex-1 flex-col gap-6 bg-card py-6 pr-4 sm:pr-6${romsligVisning ? " pl-4 sm:pl-6" : ""}`}
       >
+        <div
+          data-testid="top-stripe"
+          aria-hidden="true"
+          className="h-1 w-full shrink-0 bg-primary"
+        />
         <header className="flex flex-col gap-4 pl-0.5">
           {side === "velg" && (
             <div className="flex flex-col gap-1">
@@ -748,6 +753,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
         </main>
         <footer className="sticky bottom-0 z-10 mt-auto shrink-0 bg-background">
           <div className="flex w-full items-center justify-end gap-2">
+            <div data-testid="bottom-stripe" aria-hidden="true" className="h-1 flex-1 bg-primary" />
             <FullscreenButton
               embeddedLabel={t("visning.egetVindu")}
               fullscreenLabel={t("visning.fullskjerm")}

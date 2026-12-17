@@ -1,5 +1,8 @@
 # Oppgaver
 
+- [x] Gjeninnfør tydelige blå streker og fjern lys lilla topp og bunn
+- [ ] Kontroller strekene og kjør harnessen
+
 - [x] Gi innholdet venstreluft i eget vindu og fullskjerm, men ikke i vanlig iframe
 - [x] Kjør samlet harnesstest for venstreavstanden
 

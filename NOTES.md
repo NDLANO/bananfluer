@@ -1,5 +1,11 @@
 # Endringsnotat
 
+## Blå streker tilbake – 17. desember 2026
+
+- Gjeninnfører de tydelige topp- og bunnstrekene med `bg-primary` og `h-1` fra designsystemet, slik de var før forsøket med lys lilla innramming. Den lyse lilla topp- og bunnbakgrunnen fjernes.
+- Beholder venstreluften i eget vindu og fullskjerm, kompakt iframe-visning og copyrightknappen lengst til høyre. Ingen tekster, fokusregler, komponentutseender eller arveregler endres.
+- Nettleserkontroll består på alle tre sider på bokmål og nynorsk ved 1280, 632 og 320 px: begge streker er synlige, lys lilla topp og bunn er fjernet, og det er ingen vannrett rulling.
+
 ## Venstreluft i eget vindu og fullskjerm – 17. desember 2026
 
 - Innholdet får `pl-4 sm:pl-6` fra designsystemets avstandsskala i eget vindu eller fullskjerm, tilsvarende eksisterende høyreavstand. I vanlig iframe beholdes bare det lille tekstinnrykket.
