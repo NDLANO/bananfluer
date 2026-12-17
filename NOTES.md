@@ -1,5 +1,13 @@
 # Endringsnotat
 
+## Satoshi hentes fra Fontshare – 17. desember 2026
+
+- NDLA har ikke lisens til å distribuere Satoshi. ndla.no laster fonten med `<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap">` og tillater `*.fontshare.com` i CSP (`style-src`, `font-src`); kontrollert mot ndla.no 17.12.2026. Appen gjør nå det samme i `src/routes/__root.tsx`, med samme adresse slik at nettleserens hurtiglager kan gjenbrukes.
+- Slettet `public/fonts/satoshi-*.woff2`. Designsystemkopien har fortsatt filene og egne `@font-face`-regler; den er leverandørkode og er ikke endret. En liten byggeregel i `vite.config.ts` fjerner disse reglene, slik at filene ikke havner i `dist/` (kontrollert: ingen Satoshi-filer i bygget). Bør rettes i designsystemprosjektet, så kan byggeregelen slettes.
+- Avvik fra fast regel 2 (ingen tredjepartsressurser) er ført i `PROSJEKT.md`. Besluttet av Johannes Leiknes Nag; godkjenning fra Thomas Bedin er ikke bekreftet. Personvern: elevens IP-adresse går til Fontshare, slik den allerede gjør fra artikkelen rundt.
+- Testen for eksterne kall i `tests/e2e/tilgjengelighet.spec.ts` tillater nå bare `api.fontshare.com` og `cdn.fontshare.com` i tillegg til appen selv. Testkravet er endret på grunn av det besluttede avviket.
+- Kontroll i nettleser: Satoshi (variabel 300–900) lastes fra Fontshare og brukes i overskriften; ingen lokale Satoshi-regler igjen.
+
 ## Språkvaskede tekster – 17. desember 2026
 
 - La inn alle språkvaskede tekster fra `Bananfluer_-_sprakvaska_tekster.pages` i `src/i18n/nb.json` (43 endringer) og `src/i18n/nn.json` (41 endringer), inkludert «med fotledd» / «antenner med fotledd», «svart», «hunn»/«ho», kolon etter overskrifter, små bokstaver i nedtrekksvalg og tabellhoder, ny feilmeldingsmal og oppdaterte dialog- og feilsidetekster.

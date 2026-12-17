@@ -20,6 +20,6 @@ Behandler appen personopplysninger?   Nei / Ja:
 Godkjente NDLA-tjenester på andre opphav (f.eks. KI-tjeneste):
 Lisens for koden:
 
-Avvik fra AGENTS.md (hva, begrunnelse og hvem som godkjente):
+Avvik fra AGENTS.md (hva, begrunnelse og hvem som godkjente): Skrifttypen Satoshi hentes fra Fontshare (`api.fontshare.com` og `cdn.fontshare.com`) mens appen kjører, på samme måte som ndla.no. Begrunnelse: NDLA har ikke lisens til å distribuere Satoshi selv, og artikkelen rundt iframen henter allerede fonten derfra. Elevens IP-adresse sendes dermed til Fontshare. Besluttet av Johannes Leiknes Nag 17.12.2026; godkjenning fra ansvarlig hos NDLA (Thomas Bedin) er ikke bekreftet. CSP for appen må tillate `*.fontshare.com` i `style-src` og `font-src`.
 Andre kommandoer:
 ```

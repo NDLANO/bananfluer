@@ -59,6 +59,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
+      // Satoshi hentes fra Fontshare på samme måte som ndla.no gjør. NDLA har ikke lisens til å
+      // distribuere fonten selv. Avviket fra «ingen tredjepartsressurser» står i PROSJEKT.md.
+      { rel: "preconnect", href: "https://api.fontshare.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap",
+      },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),

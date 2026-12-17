@@ -8,8 +8,9 @@ const eksterneKall: string[] = [];
 test.beforeEach(async ({ page }) => {
   page.on("request", (r) => {
     const u = new URL(r.url());
-    if (!["localhost", "127.0.0.1"].includes(u.hostname) && u.protocol.startsWith("http"))
-      eksterneKall.push(r.url());
+    // Satoshi hentes fra Fontshare slik ndla.no gjør (godkjent avvik, se PROSJEKT.md).
+    const tillatt = ["localhost", "127.0.0.1", "api.fontshare.com", "cdn.fontshare.com"];
+    if (!tillatt.includes(u.hostname) && u.protocol.startsWith("http")) eksterneKall.push(r.url());
   });
 });
 
