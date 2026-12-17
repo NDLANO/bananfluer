@@ -52,6 +52,7 @@ for (const lang of ["nb", "nn"]) {
     const fsButton = page.getByRole("button", { name: fullskjerm });
     const lisensButton = page.getByRole("button", { name: "Opphav og lisens" });
     await expect(fsButton).toBeVisible();
+    await expect(page.getByTestId("app-surface")).toHaveCSS("padding-left", "24px");
     const boks = await fsButton.boundingBox();
     const lisensBoks = await lisensButton.boundingBox();
     expect(boks?.width).toBeGreaterThanOrEqual(24);
@@ -67,9 +68,17 @@ for (const lang of ["nb", "nn"]) {
     const frame = embedPage.frameLocator('iframe[title="Bananfluer"]');
     const embedButton = frame.getByRole("button", { name: egetVindu });
     await expect(embedButton).toBeVisible();
+    await expect(frame.getByTestId("app-surface")).toHaveCSS("padding-left", "0px");
     const [popup] = await Promise.all([context.waitForEvent("page"), embedButton.click()]);
     await expect(popup).toHaveURL(new RegExp(`[?&]lang=${lang}(?:&|$)`));
     await expect(popup.getByRole("button", { name: fullskjerm })).toBeVisible();
+    await expect(popup.getByTestId("app-surface")).toHaveCSS("padding-left", "24px");
+    await popup.getByRole("button", { name: fullskjerm, exact: true }).click();
+    const avslutt = "Gå ut av fullskjerm";
+    await expect(popup.getByRole("button", { name: avslutt, exact: true })).toBeVisible();
+    await expect(popup.getByTestId("app-surface")).toHaveCSS("padding-left", "24px");
+    await popup.getByRole("button", { name: avslutt, exact: true }).click();
+    await expect(popup.getByRole("button", { name: fullskjerm, exact: true })).toBeVisible();
     await popup.close();
     await embedPage.close();
   });

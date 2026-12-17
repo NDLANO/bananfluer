@@ -72,6 +72,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
   const [ignorerKjonn, setIgnorerKjonn] = useState(false);
   const [melding, setMelding] = useState<Melding>(null);
   const [bekreftÅpen, setBekreftÅpen] = useState(false);
+  const [romsligVisning, setRomsligVisning] = useState(false);
   const startKnapp = useRef<HTMLButtonElement>(null);
   const avbrytKnapp = useRef<HTMLButtonElement>(null);
   const omstartDialog = useRef<HTMLDialogElement>(null);
@@ -83,6 +84,15 @@ export function BananflueApp({ lang }: { lang: Lang }) {
   const meldingRef = useRef<HTMLDivElement>(null);
   const valgstatusRef = useRef<HTMLDivElement>(null);
   const startKryssKnapp = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const oppdaterVisning = () => {
+      setRomsligVisning(window.self === window.top || document.fullscreenElement !== null);
+    };
+    oppdaterVisning();
+    document.addEventListener("fullscreenchange", oppdaterVisning);
+    return () => document.removeEventListener("fullscreenchange", oppdaterVisning);
+  }, []);
 
   useEffect(() => {
     if (neste.length === 2) (valgstatusRef.current ?? startKryssKnapp.current)?.focus();
@@ -328,7 +338,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
     <div data-testid="app-frame" className="flex min-h-screen bg-muted py-2">
       <div
         data-testid="app-surface"
-        className="flex w-full flex-1 flex-col gap-6 bg-card py-6 pr-4 sm:pr-6"
+        className={`flex w-full flex-1 flex-col gap-6 bg-card py-6 pr-4 sm:pr-6${romsligVisning ? " pl-4 sm:pl-6" : ""}`}
       >
         <header className="flex flex-col gap-4 pl-0.5">
           {side === "velg" && (

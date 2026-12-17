@@ -1,5 +1,8 @@
 # Oppgaver
 
+- [x] Gi innholdet venstreluft i eget vindu og fullskjerm, men ikke i vanlig iframe
+- [ ] Kjør samlet harnesstest for venstreavstanden
+
 - [x] Erstatt stripene med hvit boks og lys lilla over og under, uten sideinnramming eller ekstra sidemarg
 - [x] Kontroller innrammingen på tre sider og kjør harnessen
 
