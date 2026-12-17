@@ -5,6 +5,7 @@
 - Innholdet får `pl-4 sm:pl-6` fra designsystemets avstandsskala i eget vindu eller fullskjerm, tilsvarende eksisterende høyreavstand. I vanlig iframe beholdes bare det lille tekstinnrykket.
 - Visningsformen leses etter at appen er startet i nettleseren og oppdateres ved fullskjermendring. Bakgrunnsflaten går fortsatt helt ut til sidene; ingen komponenter er omskinnet.
 - Fire nettlesertester består på bokmål og nynorsk: iframe uten ekstra venstreavstand, åpning i nytt vindu med venstreavstand og faktisk inngang og utgang av fullskjerm. Alle tre sider er også kontrollert ved 1280, 632 og 320 px uten vannrett rulling.
+- Samlet `CHROMIUM_PATH=/usr/bin/chromium npm run verify` besto: 27 enhetstester, 28 nettlesertester inkludert tilgjengelighet og 200 % tekst, typekontroll, produksjonsbygg og avhengighetskontroll. Ingen lintfeil; to eksisterende advarsler i designsystemkopien.
 - Ingen nye tekster, avhengigheter eller endringer i genetikk og fokusregler. Eksisterende åpne punkter om språkvask, fagsjekk og menneskelig skjermlesertest gjelder fortsatt.
 
 ## Hvit flate med lilla over og under – 17. desember 2026
