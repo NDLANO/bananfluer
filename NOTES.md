@@ -413,3 +413,19 @@ Ekstra sluttkontroll. Ingen endring i appen eller i `src/features/kryss/genetikk
 - Resultat: 0 avvik. Levende avkom per krysning lå mellom 89 og 165 (lavest der begge foreldre har Aristapedia og AA-avkom faller bort).
 - Kontroll av selve kontrollen: da rekombinasjonen i en kopi av originalen ble endret fra 0,2 til 0,25, ga sammenligningen 116 452 avvik.
 - Sammenligningen ble kjørt som et engangsskript utenfor repoet, fordi originalens kode ikke er lagt inn her. Den dekker beregningene, ikke hvordan appen viser resultatene (det dekkes av nettlesertestene).
+
+## Plan: angre foreldrevalg – 18. desember 2026
+
+Som elev vil jeg kunne angre valgt hann eller hunn til neste krysning uten å endre gjennomførte krysninger. Endring i BananflueApp, begge tekstfiler og tester. Bruk designsystemets Button uten stiloverstyring. Knappene vises bare for valgte kjønn ved valgstatusen. Angre fjerner bare riktig individ, oppdaterer valgmarkering og tilgjengelige valg, og skjuler Gjennomfør krysning når færre enn to er valgt. Bekreftelsen får fokus slik at den fjernede knappen ikke etterlater fokus uten mål. Ingen nye avhengigheter, lagring eller modellendringer. Test begge kjønn, begge kilder, begge målformer, historikk, nytt valg, tastatur og smal bredde.
+
+### Angrevalg: gjennomført og kontrollert
+
+- «Angre hann» og «Angre hunn» vises ved valgstatusen bare når det aktuelle kjønnet er valgt. På nynorsk: «Angre hann» og «Angre ho». Designsystemets eksisterende sekundærknapp, liten variant, uten overstyring av utseendet; ingen nye stilverdier.
+- Bare det aktuelle valget fjernes. Den andre forelderen beholdes, korrekt kjønn kan velges på nytt, og Gjennomfør krysning skjules til to er valgt igjen. Eksisterende forskjell mellom skjult foreldreknapp og inaktiv avkomsknapp beholdes.
+- Angre gir én fokusert bekreftelse med «Utført», uten samtidig automatisk live-opplesning. Førstevalgseffekten får ikke flytte fokus til den gjenværende forelderens merke etter angre.
+- 8 nye enhetstester feilet først på manglende angreknapp. Etter endringen består alle 35 enhetstester. Testene dekker begge kjønn, begge kilder, begge målformer, nytt valg, fokus og uendret avkom.
+- Python Playwright: begge målformer og kilder består med tastatur, nytt valg og uendret historikk. Skjermbilder ved 1280, 530 og 320 piksler; ingen vannrett rulling. Med ett valg står angreknappen ved siden av valgstatusen ved 530 piksler; på smale skjermer brytes rekken ved behov. Gjennomfør krysning beholdes som første Tab-stopp etter valgstatusen.
+- Appens endrede filer består lint. Plattformens siste typekontroll er grønn. `npm run verify` stopper fremdeles på 24 eksisterende `no-empty-object-type`-feil i den vedlagte designsystemkopien. Ingen leverandørfiler eller beregninger er endret. Designsystemet må oppdateres med rettingene fra bibliotekprosjektet for at samlet kontroll skal bli grønn.
+- TODO(nn-språkvask): de tre nye tekstnøklene for angre; manuell NVDA-stikkprøve av den nye bekreftelsen gjenstår.
+
+- Alle 32 nettlesertester består, inkludert 4 nye tastatur-/axe-tester av angrevalg og eksisterende generasjons-, valg-, meny- og 200 %-tester.

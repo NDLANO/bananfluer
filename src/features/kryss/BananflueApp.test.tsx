@@ -6,6 +6,65 @@ import { BananflueApp } from "./BananflueApp";
 afterEach(cleanup);
 
 for (const lang of ["nb", "nn"] as const) {
+  for (const kilde of ["foreldre", "avkom"] as const) {
+    for (const kjønn of ["Hunn", "Hann"] as const) {
+      it(`angrer bare valgt ${kjønn} fra ${kilde} og bevarer krysningen (${lang})`, () => {
+        render(<BananflueApp lang={lang} />);
+        const t = (key: Parameters<typeof oversett>[1], params?: Record<string, string | number>) =>
+          oversett(lang, key, params);
+        const angreNavn =
+          kjønn === "Hann" ? "Angre hann" : lang === "nb" ? "Angre hunn" : "Angre ho";
+        const andreAngreNavn =
+          kjønn === "Hann" ? (lang === "nb" ? "Angre hunn" : "Angre ho") : "Angre hann";
+        expect(screen.queryByRole("button", { name: angreNavn })).toBeNull();
+        fireEvent.click(screen.getByRole("button", { name: t("velg.leggTil") }));
+        fireEvent.click(screen.getByRole("radio", { name: t("kjonn.Hann") }));
+        fireEvent.click(screen.getByRole("button", { name: t("velg.leggTil") }));
+        fireEvent.click(screen.getByRole("button", { name: t("nav.krysning") }));
+        const avkom = screen.getByRole("region", { name: t("resultater.avkom", { nr: 1 }) });
+        const historikk = avkom.textContent;
+        const seksjon =
+          kilde === "avkom"
+            ? avkom
+            : screen.getByRole("region", {
+                name: t("resultater.foreldreBrukt", { nr: 1 }),
+              });
+        const velg = (k: "Hunn" | "Hann") =>
+          within(seksjon).getAllByRole("button", {
+            name: new RegExp(
+              `^${t(k === "Hunn" ? "resultater.velgHunn" : "resultater.velgHann")}:`,
+            ),
+          })[0]!;
+        fireEvent.click(velg(kjønn));
+        expect(screen.getByRole("button", { name: angreNavn })).toBeEnabled();
+        expect(screen.queryByRole("button", { name: andreAngreNavn })).toBeNull();
+        fireEvent.click(velg(kjønn === "Hunn" ? "Hann" : "Hunn"));
+        fireEvent.click(screen.getByRole("button", { name: angreNavn }));
+        expect(screen.queryByRole("button", { name: angreNavn })).toBeNull();
+        expect(screen.getByRole("button", { name: andreAngreNavn })).toBeEnabled();
+        expect(
+          screen.getByText(t("resultater.valgtTilNeste", { antall: 1 }), { exact: true }),
+        ).toBeVisible();
+        expect(screen.queryByRole("button", { name: t("nav.krysning") })).toBeNull();
+        expect(velg(kjønn)).toBeEnabled();
+        expect(document.activeElement).toHaveTextContent(
+          t("melding.ok", {
+            tekst: t("melding.angretNeste", { kjonn: t(`kjonn.${kjønn}`) }),
+          }),
+        );
+        fireEvent.click(velg(kjønn));
+        expect(screen.getByRole("button", { name: t("nav.krysning") })).toBeEnabled();
+        fireEvent.click(screen.getByRole("button", { name: angreNavn }));
+        fireEvent.click(screen.getByRole("button", { name: andreAngreNavn }));
+        expect(
+          screen.getByText(t("resultater.valgtTilNeste", { antall: 0 }), { exact: true }),
+        ).toBeVisible();
+        expect(avkom.textContent).toBe(historikk);
+        expect(screen.queryByRole("button", { name: /^Angre / })).toBeNull();
+      });
+    }
+  }
+
   it(`formidler valgt alternativ uten ekstra beskrivelse i nedtrekksmenyene (${lang})`, () => {
     render(<BananflueApp lang={lang} />);
     for (const [felt, standard, alternativ] of [

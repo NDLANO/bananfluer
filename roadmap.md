@@ -64,3 +64,6 @@
 - [ ] Avklar resterende felt i PROSJEKT.md, blant annet iframe-attributter og høydemelding (venter på NDLA)
 - [x] Sett opp test:e2e og verify
 - [x] Kreditering i appen (samme opphav og lisens som prosjektet Populasjonsgenetikk)
+
+- [x] Legg til Angre hann / Angre hunn ved valgstatus, med uendret krysningshistorikk
+- [x] Test angre fra foreldre og avkom på begge målformer og kontroller smal visning (35 enhetstester og 32 nettlesertester består; verify stopper på eksisterende designsystemfeil)

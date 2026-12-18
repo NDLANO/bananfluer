@@ -84,6 +84,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
   const meldingRef = useRef<HTMLDivElement>(null);
   const valgstatusRef = useRef<HTMLDivElement>(null);
   const startKryssKnapp = useRef<HTMLButtonElement>(null);
+  const angretValg = useRef(false);
 
   useEffect(() => {
     const oppdaterVisning = () => {
@@ -106,6 +107,10 @@ export function BananflueApp({ lang }: { lang: Lang }) {
 
   // After the first choice the chosen button is disabled, so focus its green label (runs after the message effect).
   useEffect(() => {
+    if (angretValg.current) {
+      angretValg.current = false;
+      return;
+    }
     if (neste.length === 1) document.querySelector<HTMLElement>("[data-sist-valgt]")?.focus();
   }, [neste]);
 
@@ -230,6 +235,12 @@ export function BananflueApp({ lang }: { lang: Lang }) {
     setNeste([...neste, ind]);
     // The chosen button becomes disabled; focus moves to the green label or the selection status instead.
     vis(t("melding.valgtNeste", { kjonn: t(`kjonn.${ind.kjonn}` as Key) }), "ok", "annet");
+  };
+
+  const angreNeste = (kjønn: Kjonn) => {
+    angretValg.current = true;
+    setNeste(neste.filter((ind) => ind.kjonn !== kjønn));
+    vis(t("melding.angretNeste", { kjonn: t(`kjonn.${kjønn}` as Key) }), "ok", true);
   };
 
   const symbol = (k: Kjonn) => {
@@ -509,6 +520,19 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                       </Badge>
                     </div>
                     {neste.length === 2 && <Button onClick={utfør}>{t("nav.krysning")}</Button>}
+                    {(["Hann", "Hunn"] as const).map(
+                      (kjønn) =>
+                        neste.some((ind) => ind.kjonn === kjønn) && (
+                          <Button
+                            key={kjønn}
+                            variant="secondary"
+                            size="sm"
+                            onClick={() => angreNeste(kjønn)}
+                          >
+                            {t(kjønn === "Hann" ? "resultater.angreHann" : "resultater.angreHunn")}
+                          </Button>
+                        ),
+                    )}
                   </div>
                   <div className="flex flex-wrap items-center gap-3 px-1">
                     <Kryssvelger />
