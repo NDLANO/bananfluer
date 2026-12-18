@@ -1,5 +1,13 @@
 # Endringsnotat
 
+## Bilder følger Git – 18. desember 2026
+
+- Alle 16 fluebilder på 500 × 500 piksler og oppstartsillustrasjonen ligger nå som faktiske WebP-filer i `src/features/kryss/`. Appen importerer dem direkte, slik at de følger bygget og Git uten avhengighet av Lovables bildelager.
+- Ubrukte bildepekere er tatt ut av prosjektet. Bildene i Lovables lager er ikke slettet, siden eldre publiserte versjoner fortsatt kan bruke dem. Det nye prosjektet bruker dem ikke.
+- Opphav, lisens, bildekvalitet, genetikk, tekst og utforming er uendret. README og innholdslisensen beskriver de nye filplasseringene.
+- Nettleserkontroll bekrefter at alle 17 bilder lastes fra prosjektets egne filer, at fluebildene fortsatt er 500 × 500 piksler, og at foreldre og avkom vises uten Lovable-bildeadresser. Plattformens byggkontroll er grønn.
+- `npm run verify` stopper på de samme 24 eksisterende feilene i designsystemkopien; disse må rettes i bibliotekprosjektet. Separat kontroll består: alle 27 enhetstester, begge krysningsprøvene på bokmål og nynorsk og produksjonsbygget. Alle 17 WebP-filer er funnet med identisk filinnhold i `dist/client/assets/`. Lint av de to endrede appfilene er grønn.
+
 ## Fluebilder i 500 piksler – 18. desember 2026
 
 - Tilpasser alle 16 fluebildene direkte fra originalenes 1024 × 1024 til 500 × 500 piksler etter brukerens siste ønske, som erstatter 1000-pikslersmålet. Beholder hele motivet, sideforholdet, krediteringen og tapsfri WebP-lagring etter skalering.

@@ -1,5 +1,8 @@
 # Oppgaver
 
+- [x] Lagre alle bilder som WebP-filer i Git og fjern appens bruk av Lovables bildepekere
+- [x] Kontroller lokale bilder i appen og kjør kvalitetskontrollen (bilder, tester og bygg består; verify stopper på eksisterende feil i designsystemkopien)
+
 - [x] Bytt alle 16 fluebilder til 500 piksler bredde
 - [x] Kontroller bildene i appen og kjør kvalitetskontrollen (verify stopper på eksisterende feil i designsystemkopien; se NOTES.md)
 

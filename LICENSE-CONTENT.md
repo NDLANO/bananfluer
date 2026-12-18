@@ -7,10 +7,11 @@ https://creativecommons.org/licenses/by-sa/4.0/deed.no
 De nye fluebildene er laget av Johan Vikan / NDLA og deles under CC BY-SA 4.0,
 med samme kreditering og lisens som tekstinnholdet (bekreftet 15. desember 2026).
 Kilde: https://github.com/johanrei78/bananflueweb/tree/main/images
-Bildene brukes via pekere i `src/features/kryss/fluebilder/`.
+Bildene ligger som WebP-filer i `src/features/kryss/fluebilder/` og lagres i Git sammen med koden.
 
 Kildekoden er lisensiert under GPL-3.0 (se `LICENSE`).
 
 Oppstartsillustrasjonen «Fluer og arv» er laget med KI i Lovable (OpenAI),
 og deles under CC BY-SA 4.0. Den er dekorativ og viser ikke forventede
-arvefordelinger. Illustrasjonen krediteres separat fra fluebildene.
+arvefordelinger. Illustrasjonen krediteres separat fra fluebildene og ligger som
+`src/features/kryss/fluer-og-arv.webp` i Git.

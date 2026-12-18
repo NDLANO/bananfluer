@@ -29,7 +29,7 @@ import {
 } from "./genetikk";
 
 import { kanÅpneSide, type Side } from "./navigasjon";
-import illustrasjon from "./fluer-og-arv.webp.asset.json";
+import illustrasjon from "./fluer-og-arv.webp";
 import { fluebilder } from "./fluebilder";
 const SIDER: Side[] = ["resultater", "oppsummering"];
 type Melding = {
@@ -741,7 +741,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
             <div aria-hidden="true" className="relative min-h-0 flex-1 overflow-hidden">
               <img
                 data-testid="start-illustration"
-                src={illustrasjon.url}
+                src={illustrasjon}
                 alt=""
                 width={1200}
                 height={319}
