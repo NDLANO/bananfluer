@@ -199,30 +199,11 @@
   }
 }
 
-/* Satoshi er lagret lokalt, slik at siden ikke kontakter eksterne fonttjenester. */
-@font-face {
-  font-family: "Satoshi";
-  src: url("./assets/fonts/satoshi-400.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Satoshi";
-  src: url("./assets/fonts/satoshi-500.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Satoshi";
-  src: url("./assets/fonts/satoshi-700.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
+/*
+ * Satoshi følger ikke med biblioteket: NDLA har ikke lisens til å distribuere skriften.
+ * Appen henter den fra Fontshare med en <link> i dokumentets head, slik ndla.no gjør.
+ * Uten den lenken, eller uten nett til Fontshare, vises Arial.
+ */
 
 @keyframes kviss-in {
   from {
