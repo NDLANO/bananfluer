@@ -1,11 +1,12 @@
 # Endringsnotat
 
-## Fluebilder i 1000 piksler – 18. desember 2026
+## Fluebilder i 500 piksler – 18. desember 2026
 
-- Tilpasser alle 16 fluebildene fra 1024 × 1024 til 1000 × 1000 piksler etter brukerens ønske. Beholder hele motivet, sideforholdet, krediteringen og tapsfri WebP-lagring etter skalering.
-- Samlet bildestørrelse går fra 7 448 802 til 7 263 126 byte (omtrent 2,5 % reduksjon). Oppstartsillustrasjonen er uendret.
+- Tilpasser alle 16 fluebildene direkte fra originalenes 1024 × 1024 til 500 × 500 piksler etter brukerens siste ønske, som erstatter 1000-pikslersmålet. Beholder hele motivet, sideforholdet, krediteringen og tapsfri WebP-lagring etter skalering.
+- Samlet bildestørrelse går fra 7 448 802 til 2 035 516 byte (omtrent 73 % reduksjon). Oppstartsillustrasjonen er uendret.
 - Nye bildepekere erstatter de gamle i appen. De opprinnelige bildene beholdes i bildelageret slik at tidligere versjoner fortsatt virker. Ingen nye avhengigheter, stilendringer eller endringer i genetikk og skjermleseroppførsel.
-- Kontroll av de nye bildene og prosjektets kvalitetskontroll gjenstår.
+- Nettleserkontroll bekrefter at alle 16 nye bilder lastes med naturlig størrelse 500 × 500 piksler. Foreldre og avkom er kontrollert etter en krysning, inkludert skjermbilde. Plattformens byggkontroll er grønn, alle 27 enhetstester består, og begge nettlesertestene av flere generasjoner består på bokmål og nynorsk.
+- `CHROMIUM_PATH=/usr/bin/chromium npm run verify` stopper på de samme 24 eksisterende `@typescript-eslint/no-empty-object-type`-feilene i den vedlagte designsystemkopien. Ingen av disse filene er endret; feilene må rettes i bibliotekprosjektet og leveres med en oppdatering av designsystemet. Resten av den samlede kontrollen kjøres dermed ikke av `verify`.
 
 ## Satoshi hentes fra Fontshare – 17. desember 2026
 

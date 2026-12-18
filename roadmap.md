@@ -1,7 +1,7 @@
 # Oppgaver
 
-- [ ] Bytt alle 16 fluebilder til 1000 piksler bredde
-- [ ] Kontroller bildene i appen og kjør kvalitetskontrollen
+- [x] Bytt alle 16 fluebilder til 500 piksler bredde
+- [x] Kontroller bildene i appen og kjør kvalitetskontrollen (verify stopper på eksisterende feil i designsystemkopien; se NOTES.md)
 
 - [x] Gjeninnfør tydelige blå streker og fjern lys lilla topp og bunn
 - [x] Kontroller strekene og kjør harnessen
