@@ -1,5 +1,8 @@
 # Oppgaver
 
+- [ ] Bytt alle 16 fluebilder til 1000 piksler bredde
+- [ ] Kontroller bildene i appen og kjør kvalitetskontrollen
+
 - [x] Gjeninnfør tydelige blå streker og fjern lys lilla topp og bunn
 - [x] Kontroller strekene og kjør harnessen
 

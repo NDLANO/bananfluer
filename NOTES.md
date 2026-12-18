@@ -1,5 +1,12 @@
 # Endringsnotat
 
+## Fluebilder i 1000 piksler – 18. desember 2026
+
+- Tilpasser alle 16 fluebildene fra 1024 × 1024 til 1000 × 1000 piksler etter brukerens ønske. Beholder hele motivet, sideforholdet, krediteringen og tapsfri WebP-lagring etter skalering.
+- Samlet bildestørrelse går fra 7 448 802 til 7 263 126 byte (omtrent 2,5 % reduksjon). Oppstartsillustrasjonen er uendret.
+- Nye bildepekere erstatter de gamle i appen. De opprinnelige bildene beholdes i bildelageret slik at tidligere versjoner fortsatt virker. Ingen nye avhengigheter, stilendringer eller endringer i genetikk og skjermleseroppførsel.
+- Kontroll av de nye bildene og prosjektets kvalitetskontroll gjenstår.
+
 ## Satoshi hentes fra Fontshare – 17. desember 2026
 
 - NDLA har ikke lisens til å distribuere Satoshi. ndla.no laster fonten med `<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap">` og tillater `*.fontshare.com` i CSP (`style-src`, `font-src`); kontrollert mot ndla.no 17.12.2026. Appen gjør nå det samme i `src/routes/__root.tsx`, med samme adresse slik at nettleserens hurtiglager kan gjenbrukes.
