@@ -39,6 +39,9 @@ for (const lang of ["nb", "nn"] as const) {
         expect(screen.getByRole("button", { name: angreNavn })).toBeEnabled();
         expect(screen.queryByRole("button", { name: andreAngreNavn })).toBeNull();
         fireEvent.click(velg(kjønn === "Hunn" ? "Hann" : "Hunn"));
+        expect(screen.getByRole("button", { name: t("nav.krysning") })).toBeVisible();
+        expect(screen.getByRole("button", { name: angreNavn })).toBeVisible();
+        expect(screen.getByRole("button", { name: andreAngreNavn })).toBeVisible();
         fireEvent.click(screen.getByRole("button", { name: angreNavn }));
         expect(screen.queryByRole("button", { name: angreNavn })).toBeNull();
         expect(screen.getByRole("button", { name: andreAngreNavn })).toBeEnabled();

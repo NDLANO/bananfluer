@@ -429,3 +429,7 @@ Som elev vil jeg kunne angre valgt hann eller hunn til neste krysning uten å en
 - TODO(nn-språkvask): de tre nye tekstnøklene for angre; manuell NVDA-stikkprøve av den nye bekreftelsen gjenstår.
 
 - Alle 32 nettlesertester består, inkludert 4 nye tastatur-/axe-tester av angrevalg og eksisterende generasjons-, valg-, meny- og 200 %-tester.
+
+## Begge angreknapper ved to valg – 18. desember 2026
+
+Brukeren presiserte at begge angreknappene skal bli stående på Krysninger når Gjennomfør krysning vises, ikke på startsiden. Dette var allerede oppførselen etter forrige endring. Ingen endring i appens funksjon eller utseende er nødvendig. Testene har nå eksplisitte kontroller av at alle tre knappene vises samtidig. 16 relevante enhetstester og 4 nettlesertester med axe består. Python Playwright bekrefter samme oppførsel med valg fra både foreldre og avkom, på begge målformer, ved 1280, 530 og 320 piksler. Smal bredde kan bryte knapper til neste linje, men skjuler dem ikke. Plattformens typekontroll er grønn. Samlet verify stopper på de samme 24 eksisterende designsystemfeilene.

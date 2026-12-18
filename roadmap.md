@@ -67,3 +67,5 @@
 
 - [x] Legg til Angre hann / Angre hunn ved valgstatus, med uendret krysningshistorikk
 - [x] Test angre fra foreldre og avkom på begge målformer og kontroller smal visning (35 enhetstester og 32 nettlesertester består; verify stopper på eksisterende designsystemfeil)
+
+- [x] Bekreft at begge angreknappene blir stående på Krysninger når Gjennomfør krysning vises (nettleser og tester på begge målformer)

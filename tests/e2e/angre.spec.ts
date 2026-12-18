@@ -45,6 +45,8 @@ for (const lang of ["nb", "nn"] as const) {
       await expect(angreHann).toHaveCount(0);
       await hann.click();
       await expect(kryss).toBeVisible();
+      await expect(angreHunn).toBeVisible();
+      await expect(angreHann).toBeVisible();
       await angreHann.focus();
       await page.keyboard.press("Enter");
       await expect(angreHann).toHaveCount(0);
