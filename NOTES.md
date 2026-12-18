@@ -402,3 +402,14 @@ Det vedlagte NDLA-designsystemet har ingen dialogkomponent (den eldre pakken `@n
 - Tekster lagt til i `src/i18n/nb.json` og `src/i18n/nn.json` (`visning.egetVindu`, `visning.fullskjerm`, `visning.avsluttFullskjerm`). `TODO(nn-språkvask)` for de tre nye nynorsktekstene.
 - I iframe viser knappen ikon for å åpne i eget vindu og åpner samme adresse med valgt målform i ny fane. I eget vindu viser den fullskjermikon og veksler mellom fullskjerm og vanlig visning.
 - Dekket av enhetstester (`src/features/kryss/BananflueApp.test.tsx`) og nettlesertester (`tests/e2e/kreditering.spec.ts`) på bokmål og nynorsk, inkludert visuell kontroll i eget vindu og i iframe.
+
+## Direkte sammenligning av beregningene mot originalen – 18. desember 2026
+
+Ekstra sluttkontroll. Ingen endring i appen eller i `src/features/kryss/genetikk.ts`.
+
+- Originalen: `app.js` fra johanrei78/bananflueweb, commit `fe9653e` (sha256 `b71dcd1e…`), funksjonene `lagPForelder`, `lagGamet`, `kryss`, `genotypeTilFenotype` og `phenotypeToImageCode` kjørt uendret.
+- Begge versjoner fikk nøyaktig samme rekke tilfeldige tall (samme frø), og resultatene ble sammenlignet individ for individ, inkludert antall tilfeldige tall som ble brukt.
+- Omfang: alle 32 P-foreldre (16 fenotyper × 2 kjønn), 57 600 enkeltgameter fra alle mulige genotyper, og 12 800 krysninger: alle 256 foreldrekombinasjoner, begge foreldrerekkefølger, fem frø og fem generasjoner videre med tilfeldig valgte avkom. Til sammen 1 824 540 avkom med genotype, kjønn, fenotype og bildekode.
+- Resultat: 0 avvik. Levende avkom per krysning lå mellom 89 og 165 (lavest der begge foreldre har Aristapedia og AA-avkom faller bort).
+- Kontroll av selve kontrollen: da rekombinasjonen i en kopi av originalen ble endret fra 0,2 til 0,25, ga sammenligningen 116 452 avvik.
+- Sammenligningen ble kjørt som et engangsskript utenfor repoet, fordi originalens kode ikke er lagt inn her. Den dekker beregningene, ikke hvordan appen viser resultatene (det dekkes av nettlesertestene).
