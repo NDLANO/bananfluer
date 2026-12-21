@@ -99,7 +99,8 @@ Eventuelle videre rettinger skal gjøres og publiseres i designsystemprosjektet.
 - [x] Språkvask av bokmål og nynorsk, inkludert feilsider, er gjennomført (17.12.2026).
 - [x] Manuell test med tastatur og skjermleser er gjennomført (17.12.2026).
 - [x] Ekstern henting av Satoshi er bekreftet godkjent (21.12.2026).
-- Kodekontroll 21.12.2026: 0 feil og 2 advarsler. Typekontrollen og alle 35 enhetstester består. Dette alene bekrefter ikke hele `verify`-kjeden.
+- [x] Hele `verify`-kjeden består (21.12.2026): kodekontroll uten feil, typekontroll, 35 enhetstester, 32 nettlesertester, produksjonsbygg og pakkesikkerhetskontroll. To kodekontrolladvarsler i designsystemet og én ikke-blokkerende advarsel fra byggeverktøyet gjenstår.
+- [x] Utvidet `bun audit` av både produksjons- og utviklingspakker finner ingen kjente sårbarheter etter avgrensede sikkerhetsoppdateringer (21.12.2026).
 - [x] Rammestørrelse 700 × 900 px og tillatelse til åpning i eget vindu er avklart. Eget-vindu-knappen er kontrollert i NDLA-testinnbyggingen (21.12.2026).
 - Endelig statisk NDLA-innbygging, ressursstier, sikkerhetsheadere, driftsoppsett og tekniske avvik må fortsatt kontrolleres hos NDLA; se `PROSJEKT.md`.
 

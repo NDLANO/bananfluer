@@ -1,6 +1,6 @@
 # Oppgaver
 
-- [ ] Kjør hele verify-kjeden med produksjonsbygg og sikkerhetskontroll, rett feil og dokumenter resultatet
+- [x] Kjør hele verify-kjeden med produksjonsbygg og sikkerhetskontroll, rett feil og dokumenter resultatet (35 enhetstester, 32 nettlesertester, bygg og sikkerhetskontroll består)
 
 - [x] Lagre alle bilder som WebP-filer i Git og fjern appens bruk av Lovables bildepekere
 - [x] Kontroller lokale bilder i appen og kjør kvalitetskontrollen (bilder, tester og bygg består; verify stopper på eksisterende feil i designsystemkopien)
