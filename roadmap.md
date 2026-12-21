@@ -77,3 +77,5 @@
 - [x] Før inn bekreftet NDLA-rammestørrelse: 700 px bredde og 900 px høyde
 
 - [x] Dokumenter tillatelse til å åpne appen ut av rammen i eget vindu
+
+- [x] Kontroller «Åpne i eget vindu» i faktisk NDLA-testinnbygging: nytt vindu med startsiden og fullskjermknappen er bekreftet

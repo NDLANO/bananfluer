@@ -453,3 +453,8 @@ Johannes Leiknes Nag oppgir 700 px bredde og 900 px høyde for innbyggingen. Det
 ## Åpning ut av rammen er tillatt – 21. desember 2026
 
 Johannes Leiknes Nag bekrefter at appen har tillatelse til å åpne ut av rammen via knappen nederst. Tillatelsen er avklart og skal ikke etterspørres igjen. Konkrete iframe-attributter er ikke dokumentert; dette er et teknisk kontrollpunkt for endelig innbygging, ikke en åpen godkjenning. Ingen appkode er endret eller ny nettlesertest kjørt.
+
+
+## Kontroll av eget vindu i NDLA-innbyggingen – 21. desember 2026
+
+Python Playwright åpnet https://ed.test.ndla.no/preview/42636/nb og klikket «Åpne i eget vindu» i den faktiske iframen. Nytt vindu åpnet https://bananfluer.lovable.app/?lang=nb; «Velg foreldre:» og «Åpne i fullskjerm» var synlige. Skjermbilde bekrefter startsiden. Iframen har ingen sandbox-attributt og allow="autoplay; encrypted-media; fullscreen". Målt ytre iframe ved 1280 px nettleserbredde: 744 × 956,5625 px; dette erstatter ikke brukerens oppgitte artikkelinnstilling 700 × 900 px. En ressursforespørsel på vertssiden ga HTTP 400 uten å hindre vindusåpningen. Fullskjerm ble ikke aktivert i denne kontrollen. Ingen appkode er endret.
