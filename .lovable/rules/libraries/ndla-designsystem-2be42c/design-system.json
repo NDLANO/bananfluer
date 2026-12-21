@@ -2,7 +2,7 @@
   "meta": {
     "name": "NDLA Designsystem",
     "package": "@ws-6f9f20752129081a5f5a/c8f35919-474f-4562-bbc6-aaadcb311635",
-    "version": "1.5.0",
+    "version": "1.6.0",
     "framework": "react",
     "css_framework": "tailwind",
     "starter_template": "custom_design_system",
@@ -11,7 +11,7 @@
     ],
     "source_type": "local",
     "source_manifest": {
-      "#enrichment": "a6ff68ca5d33208eb11e287150b3984b28e6c5252576f7be4e305011f42410f0",
+      "#enrichment": "a4bb90131a28ed3b53d1bb5582d88bd6615d428a96b6035d542a4341e22fdc35",
       ".agents/skills/ndla-nytt-prosjekt/SKILL.md": "3f140ee6abf6034f7b3b32228d12f3c1",
       ".agents/skills/ndla-nytt-prosjekt/assets/harness/AGENTS.md": "3ec28ae37945da7701b75940e35dead5",
       ".agents/skills/ndla-nytt-prosjekt/assets/harness/CLAUDE.md": "c6f4dd16eec8b3b44fda740429b4e6aa",
@@ -40,11 +40,11 @@
       "README.md": "15ccc2c959c0bff2136261ce044c418f",
       "bunfig.toml": "02c11aa7752f7340eb381baf51963668",
       "components.json": "30d3d035361ce807021f5c54620962e9",
-      "eslint.config.js": "653b9933038bf5dcf6fcfd0889774f99",
+      "eslint.config.js": "a7cd11d19c3b7730baac4dc590d07148",
       "package.json": "abaf30f54f3fec10b7f5b05999ff3555",
       "public/favicon.ico": "9f504444f85a5af2eef9264b02ae40be",
       "public/robots.txt": "f9dff89adf98833e676de2205921996a",
-      "roadmap.md": "a24befed3e98b7eac334bdde7423b9bc",
+      "roadmap.md": "bf4a860efae9b4ee89f5b09007eb43de",
       "src/assets/fonts/source-code-pro-LICENSE.txt": "4538a5afdd18ccebd224405ffe3dee4b",
       "src/assets/fonts/source-code-pro-cyrillic-400-normal.woff2": "ae2e56362358f1a74b9d0dcf496243d8",
       "src/assets/fonts/source-code-pro-cyrillic-600-normal.woff2": "74147a9d776eef5d4ce208dcc5d7546d",
@@ -80,7 +80,7 @@
       "src/assets/fonts/source-serif-4-vietnamese-600-normal.woff2": "e307d662edbcf8821a35b01d59526cb8",
       "src/assets/fonts/source-serif-4-vietnamese-700-normal.woff2": "ef7be1c7c0f866a626afe7f8959e488a",
       "src/components/kviss/fullscreen-button.test.tsx": "d2cbe4592936c6fa9f1782a48cdae28d",
-      "src/components/kviss/fullscreen-button.tsx": "04fb1d231b30139b7c9a7e65e7705671",
+      "src/components/kviss/fullscreen-button.tsx": "5ebddf0d681bab7975921804f0ed7bbd",
       "src/components/ui/accordion.tsx": "55f9dda62b4e3913c9b23e5015a86aef",
       "src/components/ui/alert-dialog.tsx": "eb125ec814aae5740c7b28dd2c89ddc2",
       "src/components/ui/alert.tsx": "ef0df752019372e0a5172493ae10d0a5",
@@ -131,7 +131,7 @@
       "src/components/ui/use-dialog-container.ts": "44973975cbca3bb290670139bcda8818",
       "src/hooks/use-mobile.tsx": "c0a0bdd4638c391a1dd06ac82074e60b",
       "src/hooks/use-presentation-mode.test.tsx": "40ee20e8ecee645979f8537889135394",
-      "src/hooks/use-presentation-mode.ts": "8b7d2e3f715ec31d093d6a52443042c1",
+      "src/hooks/use-presentation-mode.ts": "a4ea17142767239118a7137bcb5b4dd1",
       "src/index.ts": "2fe68114483036260745490f759892f3",
       "src/lib/error-capture.ts": "f630d9686a9a989170f22eff4de7b30d",
       "src/lib/error-page.ts": "8da0ddd7569bac2676b9a5c8edff8a36",
@@ -146,6 +146,7 @@
       "src/start.ts": "9030f90d3c25adb1524fe659ea1eb42b",
       "src/styles.css": "7ea823f466486400406d7778c02d332f",
       "src/test/app-routing.test.tsx": "dda0393c89450a1e5b7874b424dca80d",
+      "src/test/font-distribution.test.ts": "d1179c892a01c4e5d8b130cdeb1e2fbf",
       "src/test/maalform.test.tsx": "34324e2d3dbb7b36b35f79113908e8d4",
       "src/test/ndla-components.test.tsx": "a24508bb9107c6ec4dbe097fd7a18df6",
       "src/test/setup.ts": "ef5807c07db57482ab718e40246688a2",
@@ -303,33 +304,68 @@
         "source": "src/styles.css"
       },
       {
+        "name": "--chart-1",
+        "raw": "#2D1B62",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--chart-2",
+        "raw": "oklch(0.77 0.13 305)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--chart-3",
+        "raw": "oklch(0.86 0.18 152)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--chart-4",
+        "raw": "oklch(0.75 0.12 225)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--chart-5",
+        "raw": "oklch(0.72 0.15 10)",
+        "source": "src/styles.css"
+      },
+      {
         "name": "--sidebar",
         "raw": "oklch(0.965 0.01 300)",
         "source": "src/styles.css"
       },
       {
-        "name": "--chart-1",
-        "raw": "oklch(0.77 0.13 305)",
+        "name": "--sidebar-foreground",
+        "raw": "#18181B",
         "source": "src/styles.css"
       },
       {
-        "name": "--chart-2",
-        "raw": "oklch(0.86 0.18 152)",
+        "name": "--sidebar-primary",
+        "raw": "#2D1B62",
         "source": "src/styles.css"
       },
       {
-        "name": "--chart-3",
-        "raw": "oklch(0.75 0.12 225)",
+        "name": "--sidebar-primary-foreground",
+        "raw": "oklch(1 0 0)",
         "source": "src/styles.css"
       },
       {
-        "name": "--chart-4",
-        "raw": "oklch(0.72 0.15 10)",
+        "name": "--sidebar-accent",
+        "raw": "#F2EBFC",
         "source": "src/styles.css"
       },
       {
-        "name": "--chart-5",
-        "raw": "oklch(0.93 0.14 100)",
+        "name": "--sidebar-accent-foreground",
+        "raw": "#2D1B62",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--sidebar-border",
+        "raw": "#94949E",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--sidebar-ring",
+        "raw": "#2D1B62",
         "source": "src/styles.css"
       }
     ],
