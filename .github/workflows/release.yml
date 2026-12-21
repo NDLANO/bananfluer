@@ -9,5 +9,3 @@ jobs:
   release:
     uses: NDLANO/ndla/.github/workflows/release-static-site.yml@main
     secrets: inherit
-    with:
-      build-script: "build:statisk"
