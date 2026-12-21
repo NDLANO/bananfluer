@@ -32,7 +32,8 @@ Modellen er portert fra https://github.com/johanrei78/bananflueweb. Den bruker b
 - Nynorsk: `?lang=nn`.
 - Ukjent målform gir bokmål. Feilsidene beholder målform ved retur til start.
 - Endelig adresse: https://statisk.ndla.no/simulering/bananfluer/ (ikke bekreftet satt i drift).
-- Ingen begrensning på hvem som kan bygge inn appen. Endelige iframe-attributter og eventuell høydemelding er ikke avklart.
+- Ingen begrensning på hvem som kan bygge inn appen. Avklart rammestørrelse hos NDLA er 700 px bredde og 900 px høyde. Appen sender ingen høydemelding; høyden settes i artikkelen.
+- Åpning i eget vindu er tillatt og kontrollert i NDLA-testartikkelen 21.12.2026. Testinnbyggingen har ingen `sandbox`-attributt og har `allow="autoplay; encrypted-media; fullscreen"`. Dette bekrefter testinnbyggingen, ikke endelig statisk NDLA-drift. Fullskjerm ble ikke aktivert i denne kontrollen.
 - Innholdet har ingen ekstra venstremarg. Ved smal bredde stables foreldre og avkom; den brede oppsummeringstabellen rulles vannrett i sitt eget område, som kan fokuseres med tastatur.
 
 Appen har ingen innlogging eller serverlagring av elevsvar. Bilder lastes fra eget opphav; Satoshi hentes fra Fontshare som et godkjent unntak. Ingen nye tjenester eller sporingsverktøy skal legges til uten NDLA-avklaring.
@@ -66,13 +67,38 @@ Testene dekker arvereglene, begge målformer, flere generasjoner, valgte og lås
 
 Opphav og lisens vises under © i appen. Den tilknyttede designsystemkopien er leverandørkode og skal ikke endres lokalt.
 
+## Kodekontroll av designsystemet
+
+Siste kodekontroll 21.12.2026 rapporterer **0 feil og 2 advarsler**. De tidligere 24 feilene rapporteres ikke lenger; den lokale designsystemkopien bruker nå typealias for de aktuelle typebeskrivelsene. Kontrollregelen er fortsatt aktiv. Ingen feil rapporteres i appens egne filer.
+
+Det vedlagte biblioteket er en lokal React/Tailwind-implementasjon med NDLA-designmanualen som referanse, ikke den offisielle NDLA-pakken. De rapporterte feilene finnes i bibliotekets kode her; kontrollen undersøker ikke kildekoden bak designmanual.ndla.no.
+
+De tidligere 24 feilene gjaldt samme regel: `@typescript-eslint/no-empty-object-type`. Typebeskrivelsene var tomme grensesnitt som bare arvet en annen type uten å legge til egne felt. Tabellen viser den tidligere rapporten, ikke gjeldende feil:
+
+| Fil under designsystemets `components/ui/` | Antall feil | Linjer                                   |
+| ------------------------------------------ | ----------: | ---------------------------------------- |
+| `alert-dialog.tsx`                         |          10 | 9, 14, 19, 24, 64, 76, 88, 103, 118, 129 |
+| `dialog.tsx`                               |           9 | 12, 15, 20, 25, 30, 68, 83, 95, 110      |
+| `checkbox.tsx`                             |           1 | 7                                        |
+| `input.tsx`                                |           1 | 5                                        |
+| `radio-group.tsx`                          |           2 | 7, 10                                    |
+| `textarea.tsx`                             |           1 | 5                                        |
+| **Totalt**                                 |      **24** |                                          |
+
+Feilene gjaldt skrivemåten i koden og dokumenterte ikke i seg selv funksjonsfeil for eleven. De stoppet tidligere samlet `verify`; denne sperren er nå borte.
+
+De to advarslene gjelder `react-refresh/only-export-components` i `badge.tsx` (linje 36) og `button.tsx` (linje 52): filene eksporterer hjelpeverdier sammen med komponentene. Dette gjelder automatisk oppdatering under utvikling; advarslene stopper ikke kontrollen alene.
+
+Eventuelle videre rettinger skal gjøres og publiseres i designsystemprosjektet. Deretter oppdateres det vedlagte biblioteket i Lovable, og kontrollen kjøres på nytt. Leverandørkopien her skal ikke håndredigeres, og kontrollreglene skal ikke slås av for å skjule feilene.
+
 ## Før endelig leveranse
 
 - [x] Fagsjekk av genetisk modell, biologiske forenklinger og fagtekst er gjennomført (17.12.2026).
 - [x] Språkvask av bokmål og nynorsk, inkludert feilsider, er gjennomført (17.12.2026).
 - [x] Manuell test med tastatur og skjermleser er gjennomført (17.12.2026).
 - [x] Ekstern henting av Satoshi er bekreftet godkjent (21.12.2026).
-- Kodekontroll 21.12.2026: 24 feil og 2 advarsler i designsystemkopien, ingen feil i appens egne filer. Retting må leveres fra designsystemprosjektet før samlet `verify` kan bli grønn.
-- Endelige iframe-attributter, rammehøyde, driftsoppsett og tekniske avvik samt kontroll av endelig NDLA-hosting venter på NDLA; se `PROSJEKT.md`.
+- Kodekontroll 21.12.2026: 0 feil og 2 advarsler. Typekontrollen og alle 35 enhetstester består. Dette alene bekrefter ikke hele `verify`-kjeden.
+- [x] Rammestørrelse 700 × 900 px og tillatelse til åpning i eget vindu er avklart. Eget-vindu-knappen er kontrollert i NDLA-testinnbyggingen (21.12.2026).
+- Endelig statisk NDLA-innbygging, ressursstier, sikkerhetsheadere, driftsoppsett og tekniske avvik må fortsatt kontrolleres hos NDLA; se `PROSJEKT.md`.
 
 Se `NOTES.md` for kontrollresultater og `roadmap.md` for åpne oppgaver.
