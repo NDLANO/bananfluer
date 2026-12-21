@@ -50,6 +50,7 @@ for (const lang of ["nb", "nn"]) {
     await expect(button).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole("button", { name: "Lukk", exact: true })).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(dialog).toHaveCount(0);
     await expect(button).toBeFocused();

@@ -494,3 +494,15 @@ Produksjonsscannen fant to moderate varsler via semver 6.3.1. En utvidet bun aud
 Sluttresultat: CHROMIUM_PATH=/usr/bin/chromium npm run verify avsluttet med kode 0 etter 1 minutt og 32 sekunder. Lint: 0 feil, 2 advarsler i designsystemets Badge og Button. Typekontroll består. Alle 35 enhetstester og 32 nettlesertester består. Produksjonsbygget består. Verify-kjedens bun audit finner ingen kjente sårbarheter i 287 pakker; separat utvidet audit finner ingen i 549 pakker. Testene er uendret. Første kjøring ble avbrutt i én nettlesertest mens pakkeendringer og automatisk omstart pågikk; ny kjøring med ferdig oppdatert oppsett består uten å svekke testen.
 
 Produksjonsbygget gir én ikke-blokkerende advarsel: inlineDynamicImports ignoreres fordi codeSplitting er angitt. Vite-oppsettet i appen setter ingen av disse valgene; de kommer fra byggeverktøyet, og plattformens pålagte byggoppsett er ikke overstyrt for å skjule advarselen. Designsystemets to kodekontrolladvarsler er også beholdt uten å håndredigere leverandørkoden. Endelig statisk NDLA-drift og tilhørende avklaringer står fortsatt åpne i PROSJEKT.md.
+
+## Statisk leveranse – 21. desember 2026
+
+Brukerhistorie: Som NDLA-drift vil jeg ha appen som ren html, js og css, slik at den kan legges på statisk hosting uten server.
+
+`npm run build:statisk` (vite.statisk.config.ts, statisk/index.html, src/statisk.tsx) lager dist/statisk med index.html, ett skript, ett stilark, bilder og fonter. Relative stier, ingen innebygde skript, ingen ruter- eller serverkode. JavaScript er ca. 90 kB komprimert. Målform, dokumentets lang og tittel settes fra ?lang i nettleseren. En enkel feilgrense viser norsk feilmelding. Lovable-forhåndsvisningen beholder TanStack Start fordi plattformen krever det; appkoden er felles. Satoshi-regelen er flyttet til vite.felles.ts og brukes av begge bygg. Ingen nye avhengigheter.
+
+Kontrollert: åpnet fra en ren filserver under /simulering/bananfluer/ med ?lang=nn: ingen feilende forespørsler, bare Fontshare som eksternt opphav. Hele verify består, nå også med test:e2e:statisk: lint 0 feil og 2 advarsler, typekontroll, 35 enhetstester, 32 nettlesertester (Lovable-versjon), 30 nettlesertester mot statisk bygg (feilsidetestene utelatt: filserveren eier 404), produksjonsbygg og bun audit.
+
+Feil funnet og rettet underveis: «Lukk» i lisensboksen fikk fokus via autofocus-attributtet fra servervisningen, som ikke finnes i statisk bygg; fokus settes nå eksplisitt. Fokus tilbake til ©-knappen ble satt i dialogens forsinkede close-hendelse og kunne ta fokus fra «Lukk» ved rask gjenåpning; fokus flyttes nå straks ved lukking. Testen krever nå fokus på «Lukk» også ved andre åpning.
+
+Åpent: NDLA må legge mappen på endelig adresse og sette sikkerhetsheadere (CSP med *.fontshare.com i style-src og font-src). 404-side og headere følger ikke med i mappen. robots.txt fra Lovable-oppsettet kopieres med av bygget og kan utelates.

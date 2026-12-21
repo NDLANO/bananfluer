@@ -82,6 +82,12 @@ export function BananflueApp({ lang }: { lang: Lang }) {
   const lisensDialog = useRef<HTMLDialogElement>(null);
   const lisensLukk = useRef<HTMLButtonElement>(null);
   const lisensPanelId = useId();
+  // Fokus flyttes straks, ikke i close-hendelsen: den kommer forsinket og kunne ta fokus
+  // fra «Lukk» hvis boksen ble åpnet igjen med en gang.
+  const lukkLisens = () => {
+    lisensDialog.current?.close();
+    lisensKnapp.current?.focus();
+  };
   const meldingRef = useRef<HTMLDivElement>(null);
   const valgstatusRef = useRef<HTMLDivElement>(null);
   const startKryssKnapp = useRef<HTMLButtonElement>(null);
@@ -802,11 +808,10 @@ export function BananflueApp({ lang }: { lang: Lang }) {
           <dialog
             ref={lisensDialog}
             aria-labelledby={`${lisensPanelId}-tittel`}
-            onClose={() => lisensKnapp.current?.focus()}
             onKeyDown={(event) => {
               if (event.key === "Escape") {
                 event.preventDefault();
-                lisensDialog.current?.close();
+                lukkLisens();
               }
             }}
             className="absolute bottom-full right-0 top-auto left-auto m-0 mb-2 w-full max-w-xs border-0 bg-background p-0 text-foreground"
@@ -837,11 +842,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                 ))}
               </CardHeader>
               <CardFooter>
-                <Button
-                  ref={lisensLukk}
-                  variant="outline"
-                  onClick={() => lisensDialog.current?.close()}
-                >
+                <Button ref={lisensLukk} variant="outline" onClick={() => lukkLisens()}>
                   {t("kreditering.lukk")}
                 </Button>
               </CardFooter>
