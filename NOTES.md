@@ -67,7 +67,6 @@
 - `npm run verify` består med installert Chromium via `CHROMIUM_PATH`: 25 enhetstester, 26 nettlesertester, lint (0 feil, 2 eksisterende advarsler), typekontroll, produksjonsbygg og audit uten sårbarheter. Lisensdialogtesten venter nå på klientens aktive knapp i stedet for networkidle. Ingen endring i appens fokus eller dialogoppførsel.
 - Endringen er ikke publisert. Tidligere åpne krav om fagsjekk, nynorsk språkvask, menneskelig skjermlesertest og NDLA-hosting gjelder fortsatt.
 
-
 ## Samme opplesningsgrunnlag i alle egenskapsmenyer
 
 - Brukeren bekrefter at Øyefarge-prøven er best fordi verdien ikke gjentas, og ber om samme løsning i Antenner, Kropp og Vinger. Alle fire standard HTML-menyer bruker nå den synlige feltetiketten som navn og menyens egen valgt-tilstand. Ingen ekstra verdi i navnet eller sluttbeskrivelse.
@@ -444,36 +443,29 @@ Endelige iframe-attributter, rammehøyde, ressursstier, sikkerhetsheadere, drift
 
 Ny `npm run lint` finner 24 feil og 2 advarsler, alle i leverandørkopien av designsystemet. Feilene er `@typescript-eslint/no-empty-object-type`: AlertDialog 10, Dialog 9, Checkbox 1, Input 1, RadioGroup 2 og Textarea 1. De tomme grensesnittene utvider bare en annen type. Anbefalt retting i bibliotekprosjektet er typealias der ingen nye felt tilføyes. Badge og Button har hver én `react-refresh/only-export-components`-advarsel. Ingen feil rapporteres i appens egne filer. Leverandørfiler og kontrollregler er urørt. Appens funksjon, stil og beregninger er ikke endret.
 
-
 ## Bekreftet rammestørrelse – 21. desember 2026
 
 Johannes Leiknes Nag oppgir 700 px bredde og 900 px høyde for innbyggingen. Dette er ført inn i PROSJEKT.md og prosjektminnet. Sandbox- og allow-attributter er ikke oppgitt og står fortsatt åpne. Ingen appkode eller utforming er endret; størrelsen settes i artikkelen.
-
 
 ## Åpning ut av rammen er tillatt – 21. desember 2026
 
 Johannes Leiknes Nag bekrefter at appen har tillatelse til å åpne ut av rammen via knappen nederst. Tillatelsen er avklart og skal ikke etterspørres igjen. Konkrete iframe-attributter er ikke dokumentert; dette er et teknisk kontrollpunkt for endelig innbygging, ikke en åpen godkjenning. Ingen appkode er endret eller ny nettlesertest kjørt.
 
-
 ## Kontroll av eget vindu i NDLA-innbyggingen – 21. desember 2026
 
 Python Playwright åpnet https://ed.test.ndla.no/preview/42636/nb og klikket «Åpne i eget vindu» i den faktiske iframen. Nytt vindu åpnet https://bananfluer.lovable.app/?lang=nb; «Velg foreldre:» og «Åpne i fullskjerm» var synlige. Skjermbilde bekrefter startsiden. Iframen har ingen sandbox-attributt og allow="autoplay; encrypted-media; fullscreen". Målt ytre iframe ved 1280 px nettleserbredde: 744 × 956,5625 px; dette erstatter ikke brukerens oppgitte artikkelinnstilling 700 × 900 px. En ressursforespørsel på vertssiden ga HTTP 400 uten å hindre vindusåpningen. Fullskjerm ble ikke aktivert i denne kontrollen. Ingen appkode er endret.
-
 
 ## Lisensnavn og lenke – 21. desember 2026
 
 CC BY-SA bruker kort bindestrek på begge målformer. Begge forekomstene i lisensdialogen lenker til https://creativecommons.org/licenses/by-sa/4.0/deed.no. Lenker bruker designsystemets primary-token og understreking. Første test viste at nye lenker tok startfokus; autoFocus på Lukk bevarer eksisterende fokusoppførsel. Begge relevante nettlesertester med tastatur og axe består, og plattformens byggkontroll er grønn. Ingen beregninger er endret.
 
-
 ## Liten lisensoverlay som i Populasjonsgenetikk – 21. desember 2026
 
 Leste referanseprosjektets faktiske lisenskort: plassert rett over copyrightknappen, max-w-xs, uten mørk bakgrunn over hele appen. Bananfluer bruker samme plassering og designsystemets Card, CardHeader og CardFooter i en ikke-modal native dialog. Lukk, Escape, fokusretur og de nye lisenslenkene beholdes. Dialogens plassering er appens layout; kortets utseende kommer fra designsystemet uten overstyring. Begge målformers tastatur-/axe-tester består. Python Playwright bekrefter liten boks over knappen ved 1280, 700 og 320 px; skjermbilde ved 700 × 900 viser bakgrunnen uendret.
 
-
 ## Kort kreditering av oppstartsillustrasjonen – 21. desember 2026
 
 Teksten er forkortet til «Oppstartsillustrasjon: KI-generert i Lovable» på begge målformer etter brukerens ønske. Lisenslenken for tekst og fluebilder er beholdt. Nettlesertestens forventede antall lisenslenker er endret fra to til én fordi illustrasjonsteksten ikke lenger inneholder lisensnavnet.
-
 
 ## Gjennomgang av ubrukt kode – 21. desember 2026
 
