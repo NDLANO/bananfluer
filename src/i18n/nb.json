@@ -2,7 +2,6 @@
   "app.tittel": "Arv hos bananfluer",
   "app.ingress": "Kryss bananfluer og se hvordan fire egenskaper arves gjennom flere generasjoner.",
   "nav.label": "Hovedmeny",
-  "nav.velg": "Velg foreldre",
   "nav.startPaNytt": "Start på nytt",
   "omstart.advarsel": "Er du sikker på at du vil starte på nytt?",
   "omstart.forklaring": "Alle krysninger og alle valgte foreldre blir fjernet.",

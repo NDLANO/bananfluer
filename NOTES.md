@@ -473,3 +473,10 @@ Leste referanseprosjektets faktiske lisenskort: plassert rett over copyrightknap
 ## Kort kreditering av oppstartsillustrasjonen – 21. desember 2026
 
 Teksten er forkortet til «Oppstartsillustrasjon: KI-generert i Lovable» på begge målformer etter brukerens ønske. Lisenslenken for tekst og fluebilder er beholdt. Nettlesertestens forventede antall lisenslenker er endret fra to til én fordi illustrasjonsteksten ikke lenger inneholder lisensnavnet.
+
+
+## Gjennomgang av ubrukt kode – 21. desember 2026
+
+Kontrollerte appens 23 TypeScript-filer utenfor designsystemkopien, importreferanser, eksporterte funksjoner, språkoppføringer og konfigurasjon. Ekstra lint med no-unused-vars finner én ubrukt import: CardDescription i BananflueApp. Den er fjernet. nav.velg er fjernet fra begge målformer: menyen itererer bare resultater og oppsummering, mens startsiden bruker velg.tittel. Andre dynamiske tekstnøkler er bevart. Alle appens kildefiler har inngang via kjøring, tester eller plattformkonvensjoner; ingen sikre foreldreløse kodefiler funnet. Genetikkmodellen, feilhåndtering, plattformoppsett og leverandørkopien er urørt. Avhengigheter er ikke fjernet på grunnlag av bare manglende appimport: designsystem og byggeoppsett kan bruke dem.
+
+Kontrollresultat: appens lint med ekstra kontroll av ubrukte variabler er grønn; alle 35 enhetstester består, inkludert genetikk og begge målformer. Plattformens byggkontroll er grønn. npm run verify stopper fortsatt på 24 kjente feil og 2 advarsler i designsystemkopien. Ingen nye feil i appens egne filer.
