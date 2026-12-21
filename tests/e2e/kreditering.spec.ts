@@ -21,7 +21,7 @@ for (const lang of ["nb", "nn"]) {
     await expect(dialog).toContainText("CC BY-SA 4.0");
     await expect(dialog).not.toContainText("CC BY–SA");
     const licenseLinks = dialog.getByRole("link", { name: "CC BY-SA", exact: true });
-    await expect(licenseLinks).toHaveCount(2);
+    await expect(licenseLinks).toHaveCount(1);
     for (const link of await licenseLinks.all()) {
       await expect(link).toHaveAttribute(
         "href",

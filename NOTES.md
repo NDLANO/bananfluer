@@ -468,3 +468,8 @@ CC BY-SA bruker kort bindestrek på begge målformer. Begge forekomstene i lisen
 ## Liten lisensoverlay som i Populasjonsgenetikk – 21. desember 2026
 
 Leste referanseprosjektets faktiske lisenskort: plassert rett over copyrightknappen, max-w-xs, uten mørk bakgrunn over hele appen. Bananfluer bruker samme plassering og designsystemets Card, CardHeader og CardFooter i en ikke-modal native dialog. Lukk, Escape, fokusretur og de nye lisenslenkene beholdes. Dialogens plassering er appens layout; kortets utseende kommer fra designsystemet uten overstyring. Begge målformers tastatur-/axe-tester består. Python Playwright bekrefter liten boks over knappen ved 1280, 700 og 320 px; skjermbilde ved 700 × 900 viser bakgrunnen uendret.
+
+
+## Kort kreditering av oppstartsillustrasjonen – 21. desember 2026
+
+Teksten er forkortet til «Oppstartsillustrasjon: KI-generert i Lovable» på begge målformer etter brukerens ønske. Lisenslenken for tekst og fluebilder er beholdt. Nettlesertestens forventede antall lisenslenker er endret fra to til én fordi illustrasjonsteksten ikke lenger inneholder lisensnavnet.
