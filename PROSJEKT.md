@@ -12,14 +12,24 @@ Ansvarlig hos NDLA (godkjenner avvik): Læremiddelansvarlig Thomas Bedin.
 
 Produksjons-URL og hosting: https://statisk.ndla.no/simulering/bananfluer/ – statisk hosting hos NDLA (endelig adresse, ikke bekreftet satt i drift).
 Tillatte innbyggere (frame-ancestors): Ingen begrensning på hvem som kan bygge inn appen.
-Innbygging hos NDLA (sandbox- og allow-attributter, høydemelding):
-Hvordan appen får målform (nb/nn):
-Unntak fra bokmål og nynorsk (hva og hvorfor):
+Innbygging hos NDLA (sandbox- og allow-attributter, høydemelding): Endelige attributter og rammehøyde venter på bekreftelse fra NDLA. Appen sender ingen høydemelding (postMessage). Høyden settes i artikkelen. JavaScript må kunne kjøre; åpning i eget vindu krever at popup fra brukerklikk tillates. Fullskjerm tilbys i eget vindu. Endelig innbygging, ressursstier under /simulering/bananfluer/ og sikkerhetsheadere må kontrolleres hos NDLA før lansering. Ingen begrensning på innbyggere skal legges til.
+Hvordan appen får målform (nb/nn): URL-parameter ?lang=nb eller ?lang=nn. Bokmål brukes når parameteren mangler eller er ugyldig. Dokumentets lang følger målformen, også på feilsider og ved retur til start.
+Unntak fra bokmål og nynorsk (hva og hvorfor): Ingen unntak for appens elevtekster. Begge målformer finnes; språkvask er meldt gjennomført.
 
-Behandler appen personopplysninger?   Nei / Ja: 
-Godkjente NDLA-tjenester på andre opphav (f.eks. KI-tjeneste):
-Lisens for koden:
+Behandler appen personopplysninger? Ingen navn, elevsvar eller identitet samles inn av simuleringen. Ingen innlogging, database eller lagring av simuleringen på server eller i nettleserlagring; valg og resultater holdes i minnet. Ekstern henting av Satoshi sender nettverksforespørsler, inkludert IP-adresse, til Fontshare (godkjent avvik nedenfor). Logging, besøksmåling og sikkerhetsheadere for endelig NDLA-drift må bekreftes av driftsansvarlig; Lovable-versjonen har kroker for plattformens feilrapportering og er ikke bevis for endelig NDLA-oppsett.
+Godkjente NDLA-tjenester på andre opphav (f.eks. KI-tjeneste): Ingen KI-tjeneste eller andre NDLA-API-er brukes i appen. Fontshare er den godkjente eksterne ressursen for Satoshi. Bilder følger prosjektet i Git og lastes fra appens eget opphav.
+Lisens for koden: GPL-3.0, se LICENSE og package.json. Tekster og fluebilder: Johan Vikan / NDLA, CC BY-SA 4.0. Dekorativ oppstartsillustrasjon: laget med KI i Lovable (OpenAI), CC BY-SA 4.0. Se LICENSE-CONTENT.md for kreditering og kilder.
 
-Avvik fra AGENTS.md (hva, begrunnelse og hvem som godkjente): Skrifttypen Satoshi hentes fra Fontshare (`api.fontshare.com` og `cdn.fontshare.com`) mens appen kjører, på samme måte som ndla.no. Begrunnelse: NDLA har ikke lisens til å distribuere Satoshi selv, og artikkelen rundt iframen henter allerede fonten derfra. Elevens IP-adresse sendes dermed til Fontshare. Besluttet av Johannes Leiknes Nag 17.12.2026; godkjenning fra ansvarlig hos NDLA (Thomas Bedin) er ikke bekreftet. CSP for appen må tillate `*.fontshare.com` i `style-src` og `font-src`.
-Andre kommandoer:
+Avvik fra AGENTS.md (hva, begrunnelse og hvem som godkjente): Skrifttypen Satoshi hentes fra Fontshare (`api.fontshare.com` og `cdn.fontshare.com`) mens appen kjører, på samme måte som ndla.no. Begrunnelse: NDLA har ikke lisens til å distribuere Satoshi selv, og artikkelen rundt iframen henter allerede fonten derfra. Elevens IP-adresse sendes dermed til Fontshare. Besluttet av Johannes Leiknes Nag 17.12.2026; Johannes bekreftet 21.12.2026 at valget er godkjent. CSP for appen må tillate `*.fontshare.com` i `style-src` og `font-src`.
+Tekniske avvik fra harnessens standard: Lovable-prosjektet bruker TanStack Start (med serverbasert visning), React 19, Tailwind 4, den lokale Radix-baserte designsystemkopien og Bun-låsefil. Plattformens typekontroll bruker oj, ikke tsc. Dette er gjeldende utviklingsoppsett, ikke dokumentasjon på godkjent statisk NDLA-drift. Godkjenning av disse tekniske avvikene er ikke bekreftet; overgang til og kontroll av endelig statisk leveranse må avklares med NDLA.
+Andre kommandoer: bun install --frozen-lockfile; npm run dev; npm run lint; npm run typecheck (oj typecheck -b --noEmit); npm test -- --maxWorkers=2; CHROMIUM_PATH=/usr/bin/chromium npm run test:e2e -- --workers=2; npm run build; npm run verify. Verify kjører lint, typekontroll, enhetstester, nettlesertester, bygg og bun audit, og stopper på første feil.
 ```
+
+## Sluttstatus – 21. desember 2026
+
+- Bokmål/nynorsk språkvask, fagsjekk og manuell tastatur-/skjermlesertest er meldt gjennomført av brukeren.
+- Ekstern henting av Satoshi er bekreftet godkjent. Dette punktet er lukket.
+- Ny kodekontroll finner 24 feil og 2 advarsler, alle i designsystemkopien. Ingen feil rapporteres i appens egne filer. Samlet verify er derfor ikke grønn.
+- Feilene er tomme grensesnitt som bare utvider en annen type: AlertDialog (10), Dialog (9), Checkbox (1), Input (1), RadioGroup (2) og Textarea (1). Regelen er @typescript-eslint/no-empty-object-type. Rett dem i designsystemprosjektet, typisk ved å bruke typealias for disse typebeskrivelsene, og publiser en oppdatert bibliotekversjon. Kopien her skal ikke håndredigeres, og kontrollregelen er ikke slått av.
+- Advarslene gjelder eksport av varianter sammen med komponenter i Badge og Button (react-refresh/only-export-components); de stopper ikke kontrollen alene.
+- Endelige iframe-attributter/rammehøyde, statisk leveranse på NDLA-adressen, driftsoppsett og tekniske avvik ovenfor står åpne til NDLA har bekreftet dem.

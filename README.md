@@ -35,7 +35,7 @@ Modellen er portert fra https://github.com/johanrei78/bananflueweb. Den bruker b
 - Ingen begrensning på hvem som kan bygge inn appen. Endelige iframe-attributter og eventuell høydemelding er ikke avklart.
 - Innholdet har ingen ekstra venstremarg. Ved smal bredde stables foreldre og avkom; den brede oppsummeringstabellen rulles vannrett i sitt eget område, som kan fokuseres med tastatur.
 
-Appen har ingen innlogging eller serverlagring av elevsvar. Bilder og fonter skal lastes fra eget opphav. Ingen nye tjenester eller sporingsverktøy skal legges til uten NDLA-avklaring.
+Appen har ingen innlogging eller serverlagring av elevsvar. Bilder lastes fra eget opphav; Satoshi hentes fra Fontshare som et godkjent unntak. Ingen nye tjenester eller sporingsverktøy skal legges til uten NDLA-avklaring.
 
 ## Kjøring og kontroller
 
@@ -71,6 +71,8 @@ Opphav og lisens vises under © i appen. Den tilknyttede designsystemkopien er l
 - [x] Fagsjekk av genetisk modell, biologiske forenklinger og fagtekst er gjennomført (17.12.2026).
 - [x] Språkvask av bokmål og nynorsk, inkludert feilsider, er gjennomført (17.12.2026).
 - [x] Manuell test med tastatur og skjermleser er gjennomført (17.12.2026).
-- Resterende avklaringer i `PROSJEKT.md`, dokumentasjon av tredjepartsrettigheter og kontroll av endelig NDLA-hosting.
+- [x] Ekstern henting av Satoshi er bekreftet godkjent (21.12.2026).
+- Kodekontroll 21.12.2026: 24 feil og 2 advarsler i designsystemkopien, ingen feil i appens egne filer. Retting må leveres fra designsystemprosjektet før samlet `verify` kan bli grønn.
+- Endelige iframe-attributter, rammehøyde, driftsoppsett og tekniske avvik samt kontroll av endelig NDLA-hosting venter på NDLA; se `PROSJEKT.md`.
 
 Se `NOTES.md` for kontrollresultater og `roadmap.md` for åpne oppgaver.

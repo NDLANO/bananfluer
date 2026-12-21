@@ -61,7 +61,7 @@
 - [x] Sett opp NDLA-designsystemet
 - [x] Bygg appen fra github.com/johanrei78/bananflueweb
 - [x] Før inn KM6283, målgruppe, Thomas Bedin, endelig adresse og fri innbygging i PROSJEKT.md
-- [ ] Avklar resterende felt i PROSJEKT.md, blant annet iframe-attributter og høydemelding (venter på NDLA)
+- [ ] Bekreft endelige iframe-attributter, rammehøyde, driftsoppsett og tekniske avvik for statisk NDLA-leveranse (venter på NDLA; øvrige felt i PROSJEKT.md er utfylt)
 - [x] Sett opp test:e2e og verify
 - [x] Kreditering i appen (samme opphav og lisens som prosjektet Populasjonsgenetikk)
 
@@ -69,3 +69,7 @@
 - [x] Test angre fra foreldre og avkom på begge målformer og kontroller smal visning (35 enhetstester og 32 nettlesertester består; verify stopper på eksisterende designsystemfeil)
 
 - [x] Bekreft at begge angreknappene blir stående på Krysninger når Gjennomfør krysning vises (nettleser og tester på begge målformer)
+
+- [x] Før inn godkjenningen av ekstern Satoshi og ferdigstill prosjektbeskrivelsen med dokumenterte opplysninger
+- [x] Sjekk designsystemets kodekontroll på nytt: 24 feil og 2 advarsler, ingen feil i appens egne filer
+- [ ] Få rettede typebeskrivelser fra designsystemprosjektet og oppdater biblioteket (venter på publisert retting og oppdatering i editoren)

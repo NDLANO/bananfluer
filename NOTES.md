@@ -433,3 +433,13 @@ Som elev vil jeg kunne angre valgt hann eller hunn til neste krysning uten å en
 ## Begge angreknapper ved to valg – 18. desember 2026
 
 Brukeren presiserte at begge angreknappene skal bli stående på Krysninger når Gjennomfør krysning vises, ikke på startsiden. Dette var allerede oppførselen etter forrige endring. Ingen endring i appens funksjon eller utseende er nødvendig. Testene har nå eksplisitte kontroller av at alle tre knappene vises samtidig. 16 relevante enhetstester og 4 nettlesertester med axe består. Python Playwright bekrefter samme oppførsel med valg fra både foreldre og avkom, på begge målformer, ved 1280, 530 og 320 piksler. Smal bredde kan bryte knapper til neste linje, men skjuler dem ikke. Plattformens typekontroll er grønn. Samlet verify stopper på de samme 24 eksisterende designsystemfeilene.
+
+## Prosjektbeskrivelse og designsystemkontroll – 21. desember 2026
+
+Johannes Leiknes Nag bekreftet at ekstern henting av Satoshi er godkjent. Godkjenningen er ført inn i PROSJEKT.md, README og prosjektminnet; ingen ny godkjenning av dette valget etterspørres.
+
+Prosjektbeskrivelsen er fylt ut med verifiserte opplysninger om målform (?lang=nb|nn, bokmål som standard), ingen målformsunntak, minnebasert simulering uten innlogging eller lagring av elevsvar, ingen KI-kall, bilder i Git, GPL-3.0 for kode og CC BY-SA 4.0 for innhold. Personvernfeltet skiller mellom simuleringens egne data, Fontshare-forespørsler og drifts-/plattformlogging. Nåværende Lovable-oppsett og tekniske avvik er dokumentert uten å fremstille dem som godkjent statisk NDLA-drift.
+
+Endelige iframe-attributter, rammehøyde, ressursstier, sikkerhetsheadere, driftslogging og tekniske avvik venter på NDLA. Spørsmål om iframe-attributter og høyde er stilt til brukeren; ingen verdier er funnet på.
+
+Ny `npm run lint` finner 24 feil og 2 advarsler, alle i leverandørkopien av designsystemet. Feilene er `@typescript-eslint/no-empty-object-type`: AlertDialog 10, Dialog 9, Checkbox 1, Input 1, RadioGroup 2 og Textarea 1. De tomme grensesnittene utvider bare en annen type. Anbefalt retting i bibliotekprosjektet er typealias der ingen nye felt tilføyes. Badge og Button har hver én `react-refresh/only-export-components`-advarsel. Ingen feil rapporteres i appens egne filer. Leverandørfiler og kontrollregler er urørt. Appens funksjon, stil og beregninger er ikke endret.
