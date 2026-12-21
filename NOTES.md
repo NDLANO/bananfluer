@@ -443,3 +443,8 @@ Prosjektbeskrivelsen er fylt ut med verifiserte opplysninger om målform (?lang=
 Endelige iframe-attributter, rammehøyde, ressursstier, sikkerhetsheadere, driftslogging og tekniske avvik venter på NDLA. Spørsmål om iframe-attributter og høyde er stilt til brukeren; ingen verdier er funnet på.
 
 Ny `npm run lint` finner 24 feil og 2 advarsler, alle i leverandørkopien av designsystemet. Feilene er `@typescript-eslint/no-empty-object-type`: AlertDialog 10, Dialog 9, Checkbox 1, Input 1, RadioGroup 2 og Textarea 1. De tomme grensesnittene utvider bare en annen type. Anbefalt retting i bibliotekprosjektet er typealias der ingen nye felt tilføyes. Badge og Button har hver én `react-refresh/only-export-components`-advarsel. Ingen feil rapporteres i appens egne filer. Leverandørfiler og kontrollregler er urørt. Appens funksjon, stil og beregninger er ikke endret.
+
+
+## Bekreftet rammestørrelse – 21. desember 2026
+
+Johannes Leiknes Nag oppgir 700 px bredde og 900 px høyde for innbyggingen. Dette er ført inn i PROSJEKT.md og prosjektminnet. Sandbox- og allow-attributter er ikke oppgitt og står fortsatt åpne. Ingen appkode eller utforming er endret; størrelsen settes i artikkelen.
