@@ -448,3 +448,8 @@ Ny `npm run lint` finner 24 feil og 2 advarsler, alle i leverandørkopien av des
 ## Bekreftet rammestørrelse – 21. desember 2026
 
 Johannes Leiknes Nag oppgir 700 px bredde og 900 px høyde for innbyggingen. Dette er ført inn i PROSJEKT.md og prosjektminnet. Sandbox- og allow-attributter er ikke oppgitt og står fortsatt åpne. Ingen appkode eller utforming er endret; størrelsen settes i artikkelen.
+
+
+## Åpning ut av rammen er tillatt – 21. desember 2026
+
+Johannes Leiknes Nag bekrefter at appen har tillatelse til å åpne ut av rammen via knappen nederst. Tillatelsen er avklart og skal ikke etterspørres igjen. Konkrete iframe-attributter er ikke dokumentert; dette er et teknisk kontrollpunkt for endelig innbygging, ikke en åpen godkjenning. Ingen appkode er endret eller ny nettlesertest kjørt.
