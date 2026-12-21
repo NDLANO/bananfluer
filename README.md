@@ -47,12 +47,14 @@ Avhengighetene håndteres med Bun og prosjektets Bun-låsefil:
 ```sh
 bun install --frozen-lockfile
 npm run dev
-npm test -- --maxWorkers=2
-npm run test:e2e
-npm run verify
+npm test
+CHROMIUM_PATH=/usr/bin/chromium npm run test:e2e
+CHROMIUM_PATH=/usr/bin/chromium npm run verify
 ```
 
 `verify` kjører lint, plattformens typekontroll, enhetstester, Playwright med axe, produksjonsbygg og sikkerhetskontroll (`bun audit --omit=dev --audit-level=high`). I Lovable brukes `oj typecheck -b --noEmit`; dette verktøyet må være tilgjengelig for hele kontrollkjeden. Playwright kan bruke en eksisterende Chromium via `CHROMIUM_PATH`.
+
+Begge testkommandoene bruker maksimalt to parallelle arbeidere. Chromium-stien i eksemplene gjelder Lovable-miljøet; bruk den faktiske nettleserstien i andre miljøer. `bun audit` uten `--omit=dev` kontrollerer også utviklings- og testverktøyene.
 
 Testene dekker arvereglene, begge målformer, flere generasjoner, valgte og låste fluer, bekreftet omstart, norske feilsider, tastatur og axe. Visningskontrollene omfatter 320 og 744 px, normal tekst og 200 % tekst på start-, resultat- og oppsummeringssiden. De automatiserte testene erstatter ikke en menneskelig skjermlesertest.
 

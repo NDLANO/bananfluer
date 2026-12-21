@@ -29,7 +29,7 @@ Andre kommandoer: bun install --frozen-lockfile; npm run dev; npm run lint; npm 
 
 - Bokmål/nynorsk språkvask, fagsjekk og manuell tastatur-/skjermlesertest er meldt gjennomført av brukeren.
 - Ekstern henting av Satoshi er bekreftet godkjent. Dette punktet er lukket.
-- Ny kodekontroll finner 24 feil og 2 advarsler, alle i designsystemkopien. Ingen feil rapporteres i appens egne filer. Samlet verify er derfor ikke grønn.
-- Feilene er tomme grensesnitt som bare utvider en annen type: AlertDialog (10), Dialog (9), Checkbox (1), Input (1), RadioGroup (2) og Textarea (1). Regelen er @typescript-eslint/no-empty-object-type. Rett dem i designsystemprosjektet, typisk ved å bruke typealias for disse typebeskrivelsene, og publiser en oppdatert bibliotekversjon. Kopien her skal ikke håndredigeres, og kontrollregelen er ikke slått av.
+- Ny kodekontroll finner 0 feil og 2 advarsler. Ingen feil rapporteres i appens egne filer.
+- De tidligere 24 feilene er borte: designsystemkopien bruker nå typealias der grensesnittene bare arvet en annen type. Regelen @typescript-eslint/no-empty-object-type er fortsatt aktiv. Kopien her er ikke håndredigert i kontrollarbeidet.
 - Advarslene gjelder eksport av varianter sammen med komponenter i Badge og Button (react-refresh/only-export-components); de stopper ikke kontrollen alene.
 - Rammestørrelsen 700 × 900 px er bekreftet. Åpning ut av rammen er tillatt. Teknisk kontroll av innbyggingen, statisk leveranse på NDLA-adressen, driftsoppsett og tekniske avvik ovenfor står åpne til NDLA har bekreftet dem.

@@ -1,5 +1,7 @@
 # Oppgaver
 
+- [ ] Kjør hele verify-kjeden med produksjonsbygg og sikkerhetskontroll, rett feil og dokumenter resultatet
+
 - [x] Lagre alle bilder som WebP-filer i Git og fjern appens bruk av Lovables bildepekere
 - [x] Kontroller lokale bilder i appen og kjør kvalitetskontrollen (bilder, tester og bygg består; verify stopper på eksisterende feil i designsystemkopien)
 
@@ -72,7 +74,7 @@
 
 - [x] Før inn godkjenningen av ekstern Satoshi og ferdigstill prosjektbeskrivelsen med dokumenterte opplysninger
 - [x] Sjekk designsystemets kodekontroll på nytt: 24 feil og 2 advarsler, ingen feil i appens egne filer
-- [ ] Få rettede typebeskrivelser fra designsystemprosjektet og oppdater biblioteket (venter på publisert retting og oppdatering i editoren)
+- [x] Bekreft rettede typebeskrivelser i designsystemkopien: typealias er på plass, og kodekontrollen finner ikke lenger de 24 feilene
 
 - [x] Før inn bekreftet NDLA-rammestørrelse: 700 px bredde og 900 px høyde
 
