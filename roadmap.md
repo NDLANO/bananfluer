@@ -1,5 +1,8 @@
 # Oppgaver
 
+- [x] Bygg statisk leveranse (html, js og css) i dist/statisk og test den på NDLA-stien
+- [ ] NDLA: legg dist/statisk på https://statisk.ndla.no/simulering/bananfluer/ og kontroller sikkerhetsheadere (CSP med *.fontshare.com) og innbygging der
+
 - [x] Kjør hele verify-kjeden med produksjonsbygg og sikkerhetskontroll, rett feil og dokumenter resultatet (35 enhetstester, 32 nettlesertester, bygg og sikkerhetskontroll består)
 
 - [x] Lagre alle bilder som WebP-filer i Git og fjern appens bruk av Lovables bildepekere

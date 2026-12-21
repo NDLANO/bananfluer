@@ -40,7 +40,9 @@ Appen har ingen innlogging eller serverlagring av elevsvar. Bilder lastes fra eg
 
 ## Kjøring og kontroller
 
-Dette prosjektet bruker React, TypeScript og TanStack Start med Vite og det lokalt tilknyttede NDLA-designsystemet. Det følger Lovables pålagte prosjektstruktur; overgang til NDLAs endelige statiske drift må kontrolleres separat, inkludert undermappe, ressursstier og sikkerhetsheadere. Ikke anta at Lovables publisering er en ferdig NDLA-leveranse.
+Appen leveres til NDLA som **statisk html, js og css**. `npm run build:statisk` lager mappen `dist/statisk/` med `index.html`, `favicon.ico` og `assets/` (ett skript, ett stilark, bilder og fonter). Mappen trenger ingen server og kopieres som den er til NDLAs statiske hosting. Alle stier er relative, så den virker både i rota og under `/simulering/bananfluer/`. `index.html` har ingen innebygde skript. Målform leses fra `?lang=nb|nn` i nettleseren.
+
+Samme React-kode (`src/features/`, `src/i18n/`) brukes også av Lovable-forhåndsvisningen, som av plattformhensyn kjører TanStack Start med servervisning (`vite.config.ts`, `src/routes/`). Den statiske inngangen er `statisk/index.html` og `src/statisk.tsx`, bygget med `vite.statisk.config.ts`. Lovables publisering er ikke NDLA-leveransen. Den statiske mappen har ingen egen «fant ikke siden»-side og setter ingen sikkerhetsheadere: det gjør NDLAs filserver.
 
 Avhengighetene håndteres med Bun og prosjektets Bun-låsefil:
 
@@ -49,10 +51,12 @@ bun install --frozen-lockfile
 npm run dev
 npm test
 CHROMIUM_PATH=/usr/bin/chromium npm run test:e2e
+npm run build:statisk
+CHROMIUM_PATH=/usr/bin/chromium npm run test:e2e:statisk
 CHROMIUM_PATH=/usr/bin/chromium npm run verify
 ```
 
-`verify` kjører lint, plattformens typekontroll, enhetstester, Playwright med axe, produksjonsbygg og sikkerhetskontroll (`bun audit --omit=dev --audit-level=high`). I Lovable brukes `oj typecheck -b --noEmit`; dette verktøyet må være tilgjengelig for hele kontrollkjeden. Playwright kan bruke en eksisterende Chromium via `CHROMIUM_PATH`.
+`verify` kjører lint, plattformens typekontroll, enhetstester, Playwright med axe, produksjonsbygg, de samme nettlesertestene mot den statiske leveransen (`test:e2e:statisk`, uten feilsidetestene) og sikkerhetskontroll (`bun audit --omit=dev --audit-level=high`). I Lovable brukes `oj typecheck -b --noEmit`; dette verktøyet må være tilgjengelig for hele kontrollkjeden. Playwright kan bruke en eksisterende Chromium via `CHROMIUM_PATH`.
 
 Begge testkommandoene bruker maksimalt to parallelle arbeidere. Chromium-stien i eksemplene gjelder Lovable-miljøet; bruk den faktiske nettleserstien i andre miljøer. `bun audit` uten `--omit=dev` kontrollerer også utviklings- og testverktøyene.
 
@@ -65,7 +69,7 @@ Testene dekker arvereglene, begge målformer, flere generasjoner, valgte og lås
 - Kildekode: GPL-3.0, se `LICENSE`.
 - Oppstartsillustrasjon «Fluer og arv»: laget med KI i Lovable (OpenAI), CC BY-SA 4.0. Dekorativ, ikke en faglig framstilling av arvefordeling.
 - Alle 16 fluebilder (500 × 500 piksler) og oppstartsillustrasjonen er WebP-filer i `src/features/kryss/`, lagret i Git sammen med koden. Bildene følger appens bygg og trenger ikke Lovables bildelager.
-- Satoshi følger ikke med appen, fordi NDLA ikke har lisens til å distribuere den. Fonten hentes fra Fontshare slik ndla.no gjør (se avvik i `PROSJEKT.md`). Uten nett til Fontshare vises Arial. `vite.config.ts` fjerner de lokale Satoshi-reglene i designsystemkopien ved bygging.
+- Satoshi følger ikke med appen, fordi NDLA ikke har lisens til å distribuere den. Fonten hentes fra Fontshare slik ndla.no gjør (se avvik i `PROSJEKT.md`). Uten nett til Fontshare vises Arial. `vite.felles.ts` fjerner de lokale Satoshi-reglene i designsystemkopien ved bygging.
 
 Opphav og lisens vises under © i appen. Den tilknyttede designsystemkopien er leverandørkode og skal ikke endres lokalt.
 

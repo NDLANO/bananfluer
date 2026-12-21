@@ -80,6 +80,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
   const omstartId = useId();
   const lisensKnapp = useRef<HTMLButtonElement>(null);
   const lisensDialog = useRef<HTMLDialogElement>(null);
+  const lisensLukk = useRef<HTMLButtonElement>(null);
   const lisensPanelId = useId();
   const meldingRef = useRef<HTMLDivElement>(null);
   const valgstatusRef = useRef<HTMLDivElement>(null);
@@ -788,7 +789,11 @@ export function BananflueApp({ lang }: { lang: Lang }) {
               type="button"
               variant="outline"
               size="icon"
-              onClick={() => lisensDialog.current?.show()}
+              onClick={() => {
+                lisensDialog.current?.show();
+                // Eksplisitt fokus: autofocus-attributtet finnes ikke når siden tegnes i nettleseren.
+                lisensLukk.current?.focus();
+              }}
             >
               <Copyright aria-hidden="true" />
               <span className="sr-only">{t("kreditering.knapp")}</span>
@@ -832,7 +837,11 @@ export function BananflueApp({ lang }: { lang: Lang }) {
                 ))}
               </CardHeader>
               <CardFooter>
-                <Button autoFocus variant="outline" onClick={() => lisensDialog.current?.close()}>
+                <Button
+                  ref={lisensLukk}
+                  variant="outline"
+                  onClick={() => lisensDialog.current?.close()}
+                >
                   {t("kreditering.lukk")}
                 </Button>
               </CardFooter>

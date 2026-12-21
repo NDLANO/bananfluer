@@ -3,6 +3,8 @@
     "src/**/*.ts",
     "src/**/*.tsx",
     "vite.config.ts",
+    "vite.statisk.config.ts",
+    "vite.felles.ts",
     "vitest.config.ts",
     "eslint.config.js"
   ],

@@ -90,6 +90,8 @@
   "scripts": {
     "build": "vite build",
     "build:dev": "vite build --mode development",
+    "build:statisk": "vite build --config vite.statisk.config.ts",
+    "preview:statisk": "vite preview --config vite.statisk.config.ts",
     "dev": "vite dev",
     "format": "prettier --write .",
     "lint": "eslint .",
@@ -98,7 +100,8 @@
     "test:watch": "vitest",
     "typecheck": "oj typecheck -b --noEmit",
     "test:e2e": "playwright test --workers=2",
-    "verify": "npm run lint && npm run typecheck && npm test && npm run test:e2e && npm run build && bun audit --omit=dev --audit-level=high"
+    "test:e2e:statisk": "STATISK=1 playwright test --workers=2",
+    "verify": "npm run lint && npm run typecheck && npm test && npm run test:e2e && npm run build && npm run test:e2e:statisk && bun audit --omit=dev --audit-level=high"
   },
   "sideEffects": false,
   "type": "module",
