@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { Fragment, useEffect, useId, useRef, useState } from "react";
 import { ChevronDown, Copyright, Mars, Venus } from "lucide-react";
 import {
   Alert,
@@ -9,6 +9,7 @@ import {
   CardContent,
   CardDescription,
   CardHeader,
+  CardFooter,
   Checkbox,
   FullscreenButton,
   RadioGroup,
@@ -788,7 +789,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
               type="button"
               variant="outline"
               size="icon"
-              onClick={() => lisensDialog.current?.showModal()}
+              onClick={() => lisensDialog.current?.show()}
             >
               <Copyright aria-hidden="true" />
               <span className="sr-only">{t("kreditering.knapp")}</span>
@@ -798,18 +799,45 @@ export function BananflueApp({ lang }: { lang: Lang }) {
             ref={lisensDialog}
             aria-labelledby={`${lisensPanelId}-tittel`}
             onClose={() => lisensKnapp.current?.focus()}
-            className="fixed m-auto w-full max-w-md rounded-md border border-border bg-popover p-6 text-popover-foreground backdrop:bg-muted"
+            onKeyDown={(event) => {
+              if (event.key === "Escape") {
+                event.preventDefault();
+                lisensDialog.current?.close();
+              }
+            }}
+            className="absolute bottom-full right-0 top-auto left-auto m-0 mb-2 w-full max-w-xs border-0 bg-background p-0 text-foreground"
           >
-            <h2 id={`${lisensPanelId}-tittel`} className="mb-4 font-display text-xl font-semibold">
-              {t("kreditering.knapp")}
-            </h2>
-            <p className="mt-2 leading-relaxed">{t("kreditering")}</p>
-            <p className="mt-2 leading-relaxed">{t("kreditering.illustrasjon")}</p>
-            <div className="mt-6 flex justify-end">
-              <Button variant="outline" onClick={() => lisensDialog.current?.close()}>
-                {t("kreditering.lukk")}
-              </Button>
-            </div>
+            <Card>
+              <CardHeader>
+                <h2 id={`${lisensPanelId}-tittel`} className="font-display text-xl font-semibold">
+                  {t("kreditering.knapp")}
+                </h2>
+                {(["kreditering", "kreditering.illustrasjon"] as const).map((key) => (
+                  <p key={key} className="mt-2 leading-relaxed">
+                    {t(key)
+                      .split("CC BY-SA")
+                      .map((text, index) => (
+                        <Fragment key={index}>
+                          {index > 0 && (
+                            <a
+                              href="https://creativecommons.org/licenses/by-sa/4.0/deed.no"
+                              className="text-primary underline"
+                            >
+                              CC BY-SA
+                            </a>
+                          )}
+                          {text}
+                        </Fragment>
+                      ))}
+                  </p>
+                ))}
+              </CardHeader>
+              <CardFooter>
+                <Button autoFocus variant="outline" onClick={() => lisensDialog.current?.close()}>
+                  {t("kreditering.lukk")}
+                </Button>
+              </CardFooter>
+            </Card>
           </dialog>
         </footer>
       </div>

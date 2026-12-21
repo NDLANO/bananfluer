@@ -458,3 +458,13 @@ Johannes Leiknes Nag bekrefter at appen har tillatelse til å åpne ut av rammen
 ## Kontroll av eget vindu i NDLA-innbyggingen – 21. desember 2026
 
 Python Playwright åpnet https://ed.test.ndla.no/preview/42636/nb og klikket «Åpne i eget vindu» i den faktiske iframen. Nytt vindu åpnet https://bananfluer.lovable.app/?lang=nb; «Velg foreldre:» og «Åpne i fullskjerm» var synlige. Skjermbilde bekrefter startsiden. Iframen har ingen sandbox-attributt og allow="autoplay; encrypted-media; fullscreen". Målt ytre iframe ved 1280 px nettleserbredde: 744 × 956,5625 px; dette erstatter ikke brukerens oppgitte artikkelinnstilling 700 × 900 px. En ressursforespørsel på vertssiden ga HTTP 400 uten å hindre vindusåpningen. Fullskjerm ble ikke aktivert i denne kontrollen. Ingen appkode er endret.
+
+
+## Lisensnavn og lenke – 21. desember 2026
+
+CC BY-SA bruker kort bindestrek på begge målformer. Begge forekomstene i lisensdialogen lenker til https://creativecommons.org/licenses/by-sa/4.0/deed.no. Lenker bruker designsystemets primary-token og understreking. Første test viste at nye lenker tok startfokus; autoFocus på Lukk bevarer eksisterende fokusoppførsel. Begge relevante nettlesertester med tastatur og axe består, og plattformens byggkontroll er grønn. Ingen beregninger er endret.
+
+
+## Liten lisensoverlay som i Populasjonsgenetikk – 21. desember 2026
+
+Leste referanseprosjektets faktiske lisenskort: plassert rett over copyrightknappen, max-w-xs, uten mørk bakgrunn over hele appen. Bananfluer bruker samme plassering og designsystemets Card, CardHeader og CardFooter i en ikke-modal native dialog. Lukk, Escape, fokusretur og de nye lisenslenkene beholdes. Dialogens plassering er appens layout; kortets utseende kommer fra designsystemet uten overstyring. Begge målformers tastatur-/axe-tester består. Python Playwright bekrefter liten boks over knappen ved 1280, 700 og 320 px; skjermbilde ved 700 × 900 viser bakgrunnen uendret.

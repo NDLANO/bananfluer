@@ -79,3 +79,5 @@
 - [x] Dokumenter tillatelse til å åpne appen ut av rammen i eget vindu
 
 - [x] Kontroller «Åpne i eget vindu» i faktisk NDLA-testinnbygging: nytt vindu med startsiden og fullskjermknappen er bekreftet
+
+- [x] Gjør lisensboksen til en liten overlay ved copyrightknappen, som i Populasjonsgenetikk, og test begge målformer

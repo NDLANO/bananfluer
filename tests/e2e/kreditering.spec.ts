@@ -18,8 +18,24 @@ for (const lang of ["nb", "nn"]) {
     await expect(dialog).toBeVisible();
     await expect(dialog).toContainText("Johan Vikan / NDLA");
     await expect(dialog).not.toContainText("BioRender");
-    await expect(dialog).toContainText("CC BY–SA 4.0");
+    await expect(dialog).toContainText("CC BY-SA 4.0");
+    await expect(dialog).not.toContainText("CC BY–SA");
+    const licenseLinks = dialog.getByRole("link", { name: "CC BY-SA", exact: true });
+    await expect(licenseLinks).toHaveCount(2);
+    for (const link of await licenseLinks.all()) {
+      await expect(link).toHaveAttribute(
+        "href",
+        "https://creativecommons.org/licenses/by-sa/4.0/deed.no",
+      );
+    }
     await expect(dialog).toBeInViewport();
+    expect(await dialog.evaluate((element) => element.matches(":modal"))).toBe(false);
+    const panelBox = await dialog.boundingBox();
+    const triggerBox = await button.boundingBox();
+    expect(panelBox).not.toBeNull();
+    expect(triggerBox).not.toBeNull();
+    expect(panelBox!.y + panelBox!.height).toBeLessThanOrEqual(triggerBox!.y);
+    expect(panelBox!.width).toBeLessThanOrEqual(320);
     await expect(dialog.getByRole("button", { name: "Lukk", exact: true })).toBeFocused();
     await page.waitForFunction(() => document.getAnimations().length === 0);
     const axe = await new AxeBuilder({ page })
