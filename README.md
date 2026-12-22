@@ -51,12 +51,12 @@ bun install --frozen-lockfile
 npm run dev
 npm test
 CHROMIUM_PATH=/usr/bin/chromium npm run test:e2e
-npm run build:statisk
-CHROMIUM_PATH=/usr/bin/chromium npm run test:e2e:statisk
+npm run build:static
+CHROMIUM_PATH=/usr/bin/chromium npm run test:e2e:static
 CHROMIUM_PATH=/usr/bin/chromium npm run verify
 ```
 
-`verify` kjører lint, plattformens typekontroll, enhetstester, Playwright med axe, produksjonsbygg, de samme nettlesertestene mot den statiske leveransen (`test:e2e:statisk`, uten feilsidetestene) og sikkerhetskontroll (`bun audit --omit=dev --audit-level=high`). I Lovable brukes `oj typecheck -b --noEmit`; dette verktøyet må være tilgjengelig for hele kontrollkjeden. Playwright kan bruke en eksisterende Chromium via `CHROMIUM_PATH`.
+`verify` kjører lint, plattformens typekontroll, enhetstester, Playwright med axe, produksjonsbygg, de samme nettlesertestene mot den statiske leveransen (`test:e2e:static`, uten feilsidetestene) og sikkerhetskontroll (`bun audit --omit=dev --audit-level=high`). I Lovable brukes `oj typecheck -b --noEmit`; dette verktøyet må være tilgjengelig for hele kontrollkjeden. Playwright kan bruke en eksisterende Chromium via `CHROMIUM_PATH`.
 
 Begge testkommandoene bruker maksimalt to parallelle arbeidere. Chromium-stien i eksemplene gjelder Lovable-miljøet; bruk den faktiske nettleserstien i andre miljøer. `bun audit` uten `--omit=dev` kontrollerer også utviklings- og testverktøyene.
 
