@@ -11,6 +11,10 @@ Bildene ligger som WebP-filer i `src/features/kryss/fluebilder/` og lagres i Git
 
 Kildekoden er lisensiert under GPL-3.0 (se `LICENSE`).
 
+Nettleserikonet er NDLAs originale «N»-ikon, hentet fra
+https://ndla.no/static/favicon-prod-32x32.png og lagret i `public/ndla-favicon.png`.
+Ikonet brukes som NDLAs merke, uten endringer.
+
 Oppstartsillustrasjonen «Fluer og arv» er laget med KI i Lovable (OpenAI),
 og deles under CC BY-SA 4.0. Den er dekorativ og viser ikke forventede
 arvefordelinger. Illustrasjonen krediteres separat fra fluebildene og ligger som

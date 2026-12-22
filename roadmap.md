@@ -1,5 +1,7 @@
 # Oppgaver
 
+- [ ] Bytt Lovable-ikonet til det offisielle NDLA-ikonet fra ndla.no; kontroller begge leveranser
+
 - [x] Bevar hele simuleringen ved åpning i eget vindu og fullskjerm; begge målformer og statisk leveranse består samlet kvalitetskontroll (22.12.2026)
 
 - [x] Bygg statisk leveranse (html, js og css) i dist/statisk og test den på NDLA-stien

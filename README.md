@@ -42,7 +42,7 @@ Appen har ingen innlogging eller serverlagring av elevsvar. Bilder lastes fra eg
 
 ## Kjøring og kontroller
 
-Appen leveres til NDLA som **statisk html, js og css**. `npm run build:statisk` lager mappen `dist/statisk/` med `index.html`, `favicon.ico` og `assets/` (ett skript, ett stilark, bilder og fonter). Mappen trenger ingen server og kopieres som den er til NDLAs statiske hosting. Alle stier er relative, så den virker både i rota og under `/simulering/bananfluer/`. `index.html` har ingen innebygde skript. Målform leses fra `?lang=nb|nn` i nettleseren.
+Appen leveres til NDLA som **statisk html, js og css**. `npm run build:statisk` lager mappen `dist/statisk/` med `index.html`, `ndla-favicon.png` og `assets/` (ett skript, ett stilark, bilder og fonter). Mappen trenger ingen server og kopieres som den er til NDLAs statiske hosting. Alle stier er relative, så den virker både i rota og under `/simulering/bananfluer/`. `index.html` har ingen innebygde skript. Målform leses fra `?lang=nb|nn` i nettleseren. Nettleserikonet er NDLAs originale «N»-ikon fra ndla.no, lagret lokalt i `public/`; både forhåndsvisningen og den statiske leveransen bruker dette i stedet for Lovable-ikonet.
 
 Samme React-kode (`src/features/`, `src/i18n/`) brukes også av Lovable-forhåndsvisningen, som av plattformhensyn kjører TanStack Start med servervisning (`vite.config.ts`, `src/routes/`). Den statiske inngangen er `statisk/index.html` og `src/statisk.tsx`, bygget med `vite.statisk.config.ts`. Lovables publisering er ikke NDLA-leveransen. Den statiske mappen har ingen egen «fant ikke siden»-side og setter ingen sikkerhetsheadere: det gjør NDLAs filserver.
 
