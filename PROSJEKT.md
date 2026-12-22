@@ -27,6 +27,8 @@ Andre kommandoer: bun install --frozen-lockfile; npm run dev; npm run lint; npm 
 
 ## Sluttstatus – 21. desember 2026
 
+Visningsbytte (22.12.2026): Åpning i eget vindu skal bevare feltene, foreldrene, historikken, valg til neste krysning og gjeldende side. Tilstanden overføres midlertidig i URL-fragmentet, som ikke sendes til serveren og fjernes etter innlesing. Ingen nettleserlagring eller serverlagring legges til. Fullskjerm beholder samme dokument og tilstand.
+
 - Bokmål/nynorsk språkvask, fagsjekk og manuell tastatur-/skjermlesertest er meldt gjennomført av brukeren.
 - Ekstern henting av Satoshi er bekreftet godkjent. Dette punktet er lukket.
 - Ny kodekontroll finner 0 feil og 2 advarsler. Ingen feil rapporteres i appens egne filer.

@@ -1,5 +1,7 @@
 # Oppgaver
 
+- [ ] Bevar hele simuleringen ved åpning i eget vindu og fullskjerm; test begge målformer og statisk leveranse
+
 - [x] Bygg statisk leveranse (html, js og css) i dist/statisk og test den på NDLA-stien
 - [ ] NDLA: legg dist/statisk på https://statisk.ndla.no/simulering/bananfluer/ og kontroller sikkerhetsheadere (CSP med *.fontshare.com) og innbygging der
 

@@ -29,6 +29,7 @@ import {
 } from "./genetikk";
 
 import { kanÅpneSide, type Side } from "./navigasjon";
+import { lesVisning, OVERFORING, pakkVisning } from "./visningstilstand";
 import illustrasjon from "./fluer-og-arv.webp";
 import { fluebilder } from "./fluebilder";
 const SIDER: Side[] = ["resultater", "oppsummering"];
@@ -92,6 +93,27 @@ export function BananflueApp({ lang }: { lang: Lang }) {
   const valgstatusRef = useRef<HTMLDivElement>(null);
   const startKryssKnapp = useRef<HTMLButtonElement>(null);
   const angretValg = useRef(false);
+
+  useEffect(() => {
+    if (!window.location.hash.startsWith(OVERFORING)) return;
+    const tilstand = lesVisning(window.location.hash);
+    // Fragmentet brukes bare til overføring; ingen simulering lagres på server eller enhet.
+    window.history.replaceState(
+      window.history.state,
+      "",
+      window.location.pathname + window.location.search,
+    );
+    if (!tilstand) return;
+    setSide(tilstand.side);
+    setValg(tilstand.valg);
+    setKjonn(tilstand.kjonn);
+    setPForeldre(tilstand.pForeldre);
+    setNeste(tilstand.neste);
+    setAlleKryss(tilstand.alleKryss);
+    setAktiv(tilstand.aktiv);
+    setIgnorerKjonn(tilstand.ignorerKjonn);
+    setMelding(tilstand.melding ?? null);
+  }, []);
 
   useEffect(() => {
     const oppdaterVisning = () => {
@@ -786,6 +808,26 @@ export function BananflueApp({ lang }: { lang: Lang }) {
           <div className="flex w-full items-center justify-end gap-2">
             <div data-testid="bottom-stripe" aria-hidden="true" className="h-1 flex-1 bg-primary" />
             <FullscreenButton
+              onClickCapture={(event) => {
+                if (window.self === window.top) return;
+                // Behold bibliotekets knapp og fullskjermhandling, men ta med tilstanden
+                // når iframe-handlingen ellers ville åpnet en tom startsimulering.
+                event.preventDefault();
+                event.stopPropagation();
+                const url = new URL(window.location.href);
+                url.hash = pakkVisning({
+                  side,
+                  valg,
+                  kjonn,
+                  pForeldre,
+                  neste,
+                  alleKryss,
+                  aktiv,
+                  ignorerKjonn,
+                  melding,
+                });
+                window.open(url.href, "_blank", "noopener");
+              }}
               embeddedLabel={t("visning.egetVindu")}
               fullscreenLabel={t("visning.fullskjerm")}
               exitLabel={t("visning.avsluttFullskjerm")}

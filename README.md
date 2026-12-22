@@ -24,6 +24,8 @@ Ansvarlig hos NDLA: læremiddelansvarlig Thomas Bedin. Avklaringer for drift og 
 
 Eldre krysninger kan åpnes, men er låst for nye foreldrevalg. «Start på nytt» ber om bekreftelse før hele simuleringen tømmes. Resultatene finnes bare i minnet og forsvinner ved ny lasting.
 
+«Åpne i eget vindu» tar med egenskapsfeltene, valgte foreldre, alle krysninger, aktiv krysning og oppsummeringsvalg. Eleven fortsetter på samme side uten nye beregninger. Overføringen bruker et kompakt URL-fragment som ikke sendes til serveren og fjernes straks det er lest. Ingen nettleserlagring brukes. Fullskjerm og retur fra fullskjerm beholder samme simulering i samme dokument.
+
 Modellen er portert fra https://github.com/johanrei78/bananflueweb. Den bruker blant annet X-bundet øyefarge, letalt homozygot Aristapedia og 20 % rekombinasjon for koblede egenskaper. Koden bruker 135–165 levende avkom per kryss; originalens README oppgir et annet intervall. Modell og fagtekst må kvalitetssikres av en fagperson.
 
 ## Målformer og innbygging

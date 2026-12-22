@@ -14,7 +14,7 @@ export default defineConfig({
     launchOptions: { executablePath: process.env["CHROMIUM_PATH"] || undefined },
   },
   webServer: {
-    command: statisk ? "npm run build:statisk && npm run preview:statisk" : "npm run dev",
+    command: statisk ? "npm run build:static && npm run preview:static" : "npm run dev",
     url: adresse,
     reuseExistingServer: true,
   },

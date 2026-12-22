@@ -498,3 +498,7 @@ Kontrollert: åpnet fra en ren filserver under /simulering/bananfluer/ med ?lang
 Feil funnet og rettet underveis: «Lukk» i lisensboksen fikk fokus via autofocus-attributtet fra servervisningen, som ikke finnes i statisk bygg; fokus settes nå eksplisitt. Fokus tilbake til ©-knappen ble satt i dialogens forsinkede close-hendelse og kunne ta fokus fra «Lukk» ved rask gjenåpning; fokus flyttes nå straks ved lukking. Testen krever nå fokus på «Lukk» også ved andre åpning.
 
 Åpent: NDLA må legge mappen på endelig adresse og sette sikkerhetsheadere (CSP med *.fontshare.com i style-src og font-src). 404-side og headere følger ikke med i mappen. robots.txt fra Lovable-oppsettet kopieres med av bygget og kan utelates.
+
+## Bevar simuleringen ved visningsbytte – 22. desember 2026
+
+Plan: Overfør en validert, kompakt kopi av tilstanden i URL-fragmentet ved åpning i eget vindu. Fragmentet sendes ikke til serveren og fjernes etter innlesing. Behold identiteten til hvert individ, slik at valgmarkeringer og genotype følger samme flue. Ingen server, lagring, nye avhengigheter eller endringer i genetikkmodellen. Fullskjerm bruker fortsatt designsystemets knapp på samme dokument. Endrer BananflueApp, legger til overføringslogikk med enhetstester og nettlesertester for felt, historikk, aktive kryss, neste foreldrevalg og oppsummering på begge målformer. Kjør samlet kontroll mot begge innganger.
