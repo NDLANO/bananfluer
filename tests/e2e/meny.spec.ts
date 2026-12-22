@@ -36,6 +36,7 @@ for (const lang of ["nb", "nn"] as const) {
       .getByRole("combobox", { name: t["felt.oyefarge"], exact: true })
       .selectOption("Hvit");
     await leggTil.click();
+    await expect(illustrasjon).toHaveCount(0);
     await expect(krysning).toHaveCount(0);
     await expect(leggTil).toBeVisible();
     await page.getByRole("radio", { name: t["kjonn.Hann"], exact: true }).check();

@@ -6,6 +6,15 @@ import { BananflueApp } from "./BananflueApp";
 afterEach(cleanup);
 
 for (const lang of ["nb", "nn"] as const) {
+  it(`skjuler oppstartsillustrasjonen etter første forelder og viser den etter tilbakestilling (${lang})`, () => {
+    render(<BananflueApp lang={lang} />);
+    expect(screen.getByTestId("start-illustration")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: oversett(lang, "velg.leggTil") }));
+    expect(screen.queryByTestId("start-illustration")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: oversett(lang, "velg.tilbakestill") }));
+    expect(screen.getByTestId("start-illustration")).toBeInTheDocument();
+  });
+
   for (const kilde of ["foreldre", "avkom"] as const) {
     for (const kjønn of ["Hunn", "Hann"] as const) {
       it(`angrer bare valgt ${kjønn} fra ${kilde} og bevarer krysningen (${lang})`, () => {

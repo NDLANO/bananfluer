@@ -790,7 +790,7 @@ export function BananflueApp({ lang }: { lang: Lang }) {
               )}
             </section>
           )}
-          {side === "velg" && alleKryss.length === 0 && (
+          {side === "velg" && alleKryss.length === 0 && pForeldre.length === 0 && (
             <div aria-hidden="true" className="relative min-h-0 flex-1 overflow-hidden">
               <img
                 data-testid="start-illustration"
