@@ -1,6 +1,6 @@
 # Oppgaver
 
-- [ ] Bytt Lovable-ikonet til det offisielle NDLA-ikonet fra ndla.no; kontroller begge leveranser
+- [x] Bytt Lovable-ikonet til det offisielle NDLA-ikonet fra ndla.no; begge leveranser og hele kvalitetskontrollen består (22.12.2026)
 
 - [x] Bevar hele simuleringen ved åpning i eget vindu og fullskjerm; begge målformer og statisk leveranse består samlet kvalitetskontroll (22.12.2026)
 
